@@ -1,0 +1,31 @@
+'use strict';
+const {contextBridge,ipcRenderer} = require('electron');
+contextBridge.exposeInMainWorld('reback',{
+  startup:()=>ipcRenderer.invoke('startup'),
+  locale:lang=>ipcRenderer.invoke('locale',lang),
+  onOnline:callback=>ipcRenderer.on('online',(_,total)=>callback(total)),
+  onProgress:callback=>ipcRenderer.on('progress',(_,event)=>callback(event)),
+  onVersion:callback=>ipcRenderer.on('version',(_,version)=>callback(version)),
+  onRelease:callback=>ipcRenderer.on('release-offer',(_,release)=>callback(release)),
+  onReleaseProgress:callback=>ipcRenderer.on('release-progress',(_,event)=>callback(event)),
+  applyRelease:id=>ipcRenderer.invoke('release-apply',id),
+  minecraft:data=>ipcRenderer.invoke('minecraft',data),
+  onMicrosoft:callback=>ipcRenderer.on('minecraft-code',(_,data)=>callback(data)),
+  cancelMicrosoft:()=>ipcRenderer.invoke('minecraft-cancel'),
+  microsoftBrowser:()=>ipcRenderer.invoke('minecraft-browser'),
+  shop:d=>ipcRenderer.invoke('shop',d),
+  onDismiss:f=>ipcRenderer.on('shop-dismiss',f),
+  onStore:f=>ipcRenderer.on('shop-open',(_,page)=>f(page)),
+  shopClose:()=>ipcRenderer.invoke('shop-close'),
+  skin:()=>ipcRenderer.invoke('skin'),
+  authenticate:(mode,name,password,remember)=>ipcRenderer.invoke('authenticate',mode,name,password,remember),
+  logout:()=>ipcRenderer.invoke('logout'),
+  diagnostics:value=>ipcRenderer.invoke('diagnostics',value),
+  supportLog:action=>ipcRenderer.invoke('support-log',action),
+  remember:value=>ipcRenderer.invoke('remember',value),
+  save:preferences=>ipcRenderer.invoke('save',preferences),
+  game:(command,nickname)=>ipcRenderer.invoke('game',command,nickname),
+  cancelAssets:()=>ipcRenderer.invoke('cancel-assets'),
+  window:action=>ipcRenderer.invoke('window',action),
+  onGame:callback=>ipcRenderer.on('state',(_,state)=>callback(state))
+});

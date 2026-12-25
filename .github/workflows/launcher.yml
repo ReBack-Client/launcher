@@ -1,0 +1,338 @@
+name: Launcher for Windows
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['launcher-v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  REBACK_MS_CLIENT_ID: ${{ vars.REBACK_MS_CLIENT_ID }}
+  ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
+  BUILD_PIN: ${{ vars.SIGNPATH_CERT_SHA256 }}
+  CARGO_TERM_COLOR: never
+jobs:
+  ci:
+    runs-on: windows-2025
+    timeout-minutes: 40
+    steps:
+      - name: Checkout launcher
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.14.0'
+          package-manager-cache: false
+      - name: Check inputs
+        shell: pwsh
+        run: |
+          node tools/audit.cjs
+          if ($LASTEXITCODE) { throw 'Source check failed' }
+          npm ci --ignore-scripts --no-audit --no-fund
+          if ($LASTEXITCODE) { throw 'Dependency install failed' }
+          npm test
+      - name: Compile only the launcher and installer
+        shell: pwsh
+        run: |
+          npm run build
+          if ($LASTEXITCODE) { throw 'Unsigned build failed' }
+          $version = node -p "require('./package.json').version"
+          $setup = Get-Item "out/setup/Reback-Setup-$version.exe"
+          if ($setup.VersionInfo.ProductName -cne 'Reback Launcher' -or $setup.VersionInfo.ProductVersion -ne "$version") { throw 'Unexpected setup metadata' }
+
+  build_helper:
+    needs: ci
+    if: github.event_name != 'pull_request' && github.ref_type == 'tag' && startsWith(github.ref_name, 'launcher-v') && github.ref_protected && vars.FOUNDATION_APPROVED == 'true'
+    runs-on: windows-2025
+    timeout-minutes: 40
+    outputs:
+      artifact: ${{ steps.unsigned.outputs.artifact-id }}
+    steps:
+      - name: Checkout launcher
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.14.0'
+          package-manager-cache: false
+      - name: Check inputs
+        shell: pwsh
+        run: |
+          node tools/audit.cjs
+          if ($LASTEXITCODE) { throw 'Source check failed' }
+          npm ci --ignore-scripts --no-audit --no-fund
+          if ($LASTEXITCODE) { throw 'Dependency install failed' }
+          npm test
+      - name: Verify release tag
+        shell: pwsh
+        run: |
+          if (!$env:REBACK_MS_CLIENT_ID) { throw 'Set the public desktop application ID before signing' }
+          $version = node -p "require('./package.json').version"
+          if ($env:GITHUB_REF_NAME -cne "launcher-v$version") { throw 'Release tag does not match package version' }
+      - name: Compile Microsoft helper
+        shell: pwsh
+        run: |
+          npm run helper
+      - name: Upload unsigned-helper
+        id: unsigned
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: unsigned-helper
+          path: out/helper/reback-identity.exe
+          if-no-files-found: error
+          retention-days: 5
+          compression-level: 0
+
+  sign_helper:
+    needs: build_helper
+    runs-on: windows-2025
+    environment: signpath
+    timeout-minutes: 90
+    steps:
+      - name: Sign identity via SignPath
+        uses: SignPath/github-action-submit-signing-request@f6fab66967157cd0cb21458b70a4dcf0d0c273eb
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
+          artifact-configuration-slug: identity
+          github-artifact-id: ${{ needs.build_helper.outputs.artifact }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 4800
+          output-artifact-directory: verified
+      - name: Verify Authenticode and timestamp
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $files = @(Get-ChildItem verified -Recurse -Force -File)
+          if ($files.Count -ne 1 -or $files[0].Name -notlike 'reback-identity.exe' -or $files[0].Directory.FullName -ne (Resolve-Path verified).Path) { throw 'Unexpected signing output' }
+          if ($env:EXPECTED_SIGNER -notmatch '^[A-Fa-f0-9]{64}$') { throw 'Set the certificate pin' }
+          $sig = Get-AuthenticodeSignature -LiteralPath $files[0].FullName
+          if ($sig.Status -ne 'Valid' -or !$sig.TimeStamperCertificate) { throw 'Invalid signature or missing timestamp' }
+          $version = $env:GITHUB_REF_NAME.Substring('launcher-v'.Length)
+          if ($files[0].VersionInfo.ProductName -cne 'Reback Launcher' -or $files[0].VersionInfo.ProductVersion -ne "$version") { throw 'Wrong product metadata' }
+          $pin = $sig.SignerCertificate.GetCertHashString([System.Security.Cryptography.HashAlgorithmName]::SHA256)
+          if ($pin -ne $env:EXPECTED_SIGNER) { throw 'Certificate mismatch' }
+        env:
+          EXPECTED_SIGNER: ${{ vars.SIGNPATH_CERT_SHA256 }}
+      - name: Upload signed-helper
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: signed-helper
+          path: verified/*
+          if-no-files-found: error
+          retention-days: 5
+          compression-level: 0
+
+  build_app:
+    needs: sign_helper
+    runs-on: windows-2025
+    timeout-minutes: 40
+    outputs:
+      artifact: ${{ steps.unsigned.outputs.artifact-id }}
+    steps:
+      - name: Checkout launcher
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.14.0'
+          package-manager-cache: false
+      - name: Check inputs
+        shell: pwsh
+        run: |
+          node tools/audit.cjs
+          if ($LASTEXITCODE) { throw 'Source check failed' }
+          npm ci --ignore-scripts --no-audit --no-fund
+          if ($LASTEXITCODE) { throw 'Dependency install failed' }
+          npm test
+      - name: Verify release tag
+        shell: pwsh
+        run: |
+          if (!$env:REBACK_MS_CLIENT_ID) { throw 'Set the public desktop application ID before signing' }
+          $version = node -p "require('./package.json').version"
+          if ($env:GITHUB_REF_NAME -cne "launcher-v$version") { throw 'Release tag does not match package version' }
+      - name: Get signed Microsoft helper
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: signed-helper
+          path: out/helper
+      - name: Check signed helper and package Electron
+        shell: pwsh
+        run: |
+          $env:SIGNPATH_CERT_SHA256 = $env:BUILD_PIN
+          $env:RELEASE_VERSION = node -p "require('./package.json').version"
+          ./tools/verify.ps1 out/helper/reback-identity.exe
+          node -e "require('node:fs').writeFileSync('out/config.json',JSON.stringify(require('./tools/settings.cjs')))"
+          if ($LASTEXITCODE) { throw 'Invalid build configuration' }
+          npm run pack
+      - name: Upload unsigned-app
+        id: unsigned
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: unsigned-app
+          path: out/app/Reback.exe
+          if-no-files-found: error
+          retention-days: 5
+          compression-level: 0
+
+  sign_app:
+    needs: build_app
+    runs-on: windows-2025
+    environment: signpath
+    timeout-minutes: 90
+    steps:
+      - name: Sign launcher via SignPath
+        uses: SignPath/github-action-submit-signing-request@f6fab66967157cd0cb21458b70a4dcf0d0c273eb
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
+          artifact-configuration-slug: launcher
+          github-artifact-id: ${{ needs.build_app.outputs.artifact }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 4800
+          output-artifact-directory: verified
+      - name: Verify Authenticode and timestamp
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $files = @(Get-ChildItem verified -Recurse -Force -File)
+          if ($files.Count -ne 1 -or $files[0].Name -notlike 'Reback.exe' -or $files[0].Directory.FullName -ne (Resolve-Path verified).Path) { throw 'Unexpected signing output' }
+          if ($env:EXPECTED_SIGNER -notmatch '^[A-Fa-f0-9]{64}$') { throw 'Set the certificate pin' }
+          $sig = Get-AuthenticodeSignature -LiteralPath $files[0].FullName
+          if ($sig.Status -ne 'Valid' -or !$sig.TimeStamperCertificate) { throw 'Invalid signature or missing timestamp' }
+          $version = $env:GITHUB_REF_NAME.Substring('launcher-v'.Length)
+          if ($files[0].VersionInfo.ProductName -cne 'Reback Launcher' -or $files[0].VersionInfo.ProductVersion -ne "$version") { throw 'Wrong product metadata' }
+          $pin = $sig.SignerCertificate.GetCertHashString([System.Security.Cryptography.HashAlgorithmName]::SHA256)
+          if ($pin -ne $env:EXPECTED_SIGNER) { throw 'Certificate mismatch' }
+        env:
+          EXPECTED_SIGNER: ${{ vars.SIGNPATH_CERT_SHA256 }}
+      - name: Upload signed-app
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: signed-app
+          path: verified/*
+          if-no-files-found: error
+          retention-days: 5
+          compression-level: 0
+
+  build_setup:
+    needs: sign_app
+    runs-on: windows-2025
+    timeout-minutes: 40
+    outputs:
+      artifact: ${{ steps.unsigned.outputs.artifact-id }}
+    steps:
+      - name: Checkout launcher
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.14.0'
+          package-manager-cache: false
+      - name: Check inputs
+        shell: pwsh
+        run: |
+          node tools/audit.cjs
+          if ($LASTEXITCODE) { throw 'Source check failed' }
+          npm ci --ignore-scripts --no-audit --no-fund
+          if ($LASTEXITCODE) { throw 'Dependency install failed' }
+          npm test
+      - name: Verify release tag
+        shell: pwsh
+        run: |
+          if (!$env:REBACK_MS_CLIENT_ID) { throw 'Set the public desktop application ID before signing' }
+          $version = node -p "require('./package.json').version"
+          if ($env:GITHUB_REF_NAME -cne "launcher-v$version") { throw 'Release tag does not match package version' }
+      - name: Get signed Microsoft helper
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: signed-helper
+          path: out/helper
+      - name: Check signed helper and package Electron
+        shell: pwsh
+        run: |
+          $env:SIGNPATH_CERT_SHA256 = $env:BUILD_PIN
+          $env:RELEASE_VERSION = node -p "require('./package.json').version"
+          ./tools/verify.ps1 out/helper/reback-identity.exe
+          node -e "require('node:fs').writeFileSync('out/config.json',JSON.stringify(require('./tools/settings.cjs')))"
+          if ($LASTEXITCODE) { throw 'Invalid build configuration' }
+          npm run pack
+      - name: Get signed launcher
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: signed-app
+          path: out/app
+      - name: Check signed launcher and build NSIS installer
+        shell: pwsh
+        run: |
+          $env:SIGNPATH_CERT_SHA256 = $env:BUILD_PIN
+          $env:RELEASE_VERSION = node -p "require('./package.json').version"
+          ./tools/verify.ps1 out/app/Reback.exe
+          npm run setup
+      - name: Upload unsigned-setup
+        id: unsigned
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: unsigned-setup
+          path: out/setup/Reback-Setup-*.exe
+          if-no-files-found: error
+          retention-days: 5
+          compression-level: 0
+
+  sign_setup:
+    needs: build_setup
+    runs-on: windows-2025
+    environment: signpath
+    timeout-minutes: 90
+    steps:
+      - name: Sign setup via SignPath
+        uses: SignPath/github-action-submit-signing-request@f6fab66967157cd0cb21458b70a4dcf0d0c273eb
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
+          artifact-configuration-slug: setup
+          github-artifact-id: ${{ needs.build_setup.outputs.artifact }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 4800
+          output-artifact-directory: verified
+      - name: Verify Authenticode and timestamp
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $files = @(Get-ChildItem verified -Recurse -Force -File)
+          if ($files.Count -ne 1 -or $files[0].Name -notlike 'Reback-Setup-*.exe' -or $files[0].Directory.FullName -ne (Resolve-Path verified).Path) { throw 'Unexpected signing output' }
+          if ($env:EXPECTED_SIGNER -notmatch '^[A-Fa-f0-9]{64}$') { throw 'Set the certificate pin' }
+          $sig = Get-AuthenticodeSignature -LiteralPath $files[0].FullName
+          if ($sig.Status -ne 'Valid' -or !$sig.TimeStamperCertificate) { throw 'Invalid signature or missing timestamp' }
+          $version = $env:GITHUB_REF_NAME.Substring('launcher-v'.Length)
+          if ($files[0].VersionInfo.ProductName -cne 'Reback Launcher' -or $files[0].VersionInfo.ProductVersion -ne "$version") { throw 'Wrong product metadata' }
+          $pin = $sig.SignerCertificate.GetCertHashString([System.Security.Cryptography.HashAlgorithmName]::SHA256)
+          if ($pin -ne $env:EXPECTED_SIGNER) { throw 'Certificate mismatch' }
+          $hash = (Get-FileHash $files[0].FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  $($files[0].Name)" | Set-Content verified/SHA256SUMS.txt -Encoding ascii
+        env:
+          EXPECTED_SIGNER: ${{ vars.SIGNPATH_CERT_SHA256 }}
+      - name: Upload signed-setup
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: signed-setup
+          path: verified/*
+          if-no-files-found: error
+          retention-days: 5
+          compression-level: 0

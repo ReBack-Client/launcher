@@ -1,0 +1,31 @@
+/* This screen is visible before the game canvas or a network response is ready. */
+#boot:not([hidden]){
+  position:fixed;inset:0;z-index:100;isolation:isolate;display:grid;place-items:center;
+  color:#fff;background:#090e1b;user-select:none;container-type:size
+}
+#boot:before,#boot:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+#boot:before{background:url('background.png') center 46%/cover;filter:blur(4px);transform:scale(1.025)}
+#boot:after{background:linear-gradient(180deg,#060b1899 0%,#080d1ad6 48%,#070b17d9 69%,#060a16ed)}
+.boot-titlebar{position:absolute;top:0;left:0;right:0;height:13cqh;display:flex;justify-content:end;align-items:center;padding-right:2.6cqw;gap:.45cqw;-webkit-app-region:drag}
+.boot-titlebar button,#boot-retry{position:relative;color:white;display:grid;place-items:center;-webkit-app-region:no-drag;background:transparent}
+.boot-titlebar button{width:3.55cqw;height:3.55cqw;border-radius:.6cqw}
+.boot-titlebar button:hover{background:#ffffff24}
+#boot-close:hover{background:#ee1237}
+.boot-titlebar svg{width:1.9cqw;height:1.9cqw;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round}
+#boot button:focus-visible{outline:2px solid white;outline-offset:3px}
+.boot-center{position:relative;width:35cqw;padding-bottom:1cqh}
+.boot-logo,.boot-line{display:flex;align-items:center}
+.boot-logo{justify-content:center;gap:1.4cqw;font-size:3.06cqw;letter-spacing:-.08cqw;white-space:nowrap;margin-bottom:6cqh;line-height:1}
+.boot-logo img{width:6.4cqw;height:auto}
+.boot-line{gap:1em;justify-content:space-between;font-size:clamp(14px,1.35cqw,26px);font-weight:400;line-height:1.4}
+#boot-meter{font-variant-numeric:tabular-nums;color:#c7cfe0;white-space:nowrap}
+#boot-track{height:clamp(4px,.45cqw,10px);background:#ffffff30;border-radius:20px;overflow:hidden;margin-top:1.1cqw}
+#boot-track i{display:block;height:100%;width:100%;background:#ff1744;border-radius:20px;transform-origin:left center}
+#boot-track:not([aria-valuenow]) i{width:36%;animation:waiting 1.45s ease-in-out infinite}
+@keyframes waiting{from{transform:translateX(-104%)}to{transform:translateX(282%)}}
+@media(prefers-reduced-motion:reduce){#boot-track:not([aria-valuenow]) i{animation:none;margin:auto}}
+#boot-note{position:absolute;top:100%;left:-8%;right:-8%;text-align:center;line-height:1.45;margin:1.2cqh 0 0;color:#d4dcef;font-size:clamp(13px,1.08cqw,20px)}
+#boot-retry:not([hidden]){position:absolute;top:calc(100% + 11cqh);left:50%;transform:translateX(-50%);background:#f21039;font-weight:700;font-size:clamp(14px,1.2cqw,23px);border-radius:.7cqw;padding:1cqw 2.2cqw;white-space:nowrap}
+#boot-retry:hover{background:#ff264c}
+#boot [hidden]{display:none}
+@container(max-width:980px){.boot-center{width:45cqw}.boot-logo{font-size:3.65cqw}.boot-logo img{width:7.6cqw}.boot-titlebar button{width:5cqw;height:5cqw}.boot-titlebar svg{width:2.6cqw;height:2.6cqw}}

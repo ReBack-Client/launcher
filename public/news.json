@@ -1,0 +1,47 @@
+[
+  {
+    "id": "reback",
+    "art": "bg",
+    "target": "account",
+    "category": "Лаунчер",
+    "title": "Твой аккаунт Reback",
+    "text": "Зарегистрируйся по нику и паролю. Чтобы входить автоматически, включи «Запомнить вход». На общем компьютере выходи из аккаунта после игры.",
+    "link": "Открыть профиль",
+    "en": {
+      "category": "Launcher",
+      "title": "Your Reback account",
+      "text": "Register with a username and password. Turn on “Remember me” to sign in automatically. On a shared computer, sign out after playing.",
+      "link": "Open profile"
+    }
+  },
+  {
+    "id": "builds",
+    "art": "snow",
+    "target": "version",
+    "category": "Клиент",
+    "title": "Как запустить 1.8.9",
+    "text": "Нажми «Играть». Reback проверит папку .minecraft и скачает недостающие ресурсы 1.8.9 с серверов Mojang. Чтобы восстановить повреждённые файлы, нажми «Проверить файлы».",
+    "link": "Посмотреть версию",
+    "en": {
+      "category": "Client",
+      "title": "Getting started with 1.8.9",
+      "text": "Click “Play”. Reback checks your .minecraft folder and downloads missing 1.8.9 assets from Mojang. To repair damaged files, click “Check files”.",
+      "link": "View version"
+    }
+  },
+  {
+    "id": "skins",
+    "art": "skin",
+    "target": "edit",
+    "category": "Персонаж",
+    "title": "Скин из игры",
+    "text": "Выбери скин в гардеробе клиента и сохрани его. Лаунчер обновит персонажа, когда ты вернёшься из игры. Чтобы повернуть модель, потяни её мышью.",
+    "link": "Посмотреть скин",
+    "en": {
+      "category": "Character",
+      "title": "Your in-game skin",
+      "text": "Choose a skin in the client wardrobe and save it. The launcher updates your character when you return from the game. Drag the model to rotate it.",
+      "link": "View skin"
+    }
+  }
+]

@@ -1,0 +1,124 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path');
+const {randomUUID,createHash}=require('node:crypto');
+const catalog=require('../public/cosmetics/v2/catalog.json');
+const shapes=require('./shapes.json');
+const blank=()=>({revision:0,active:[],favorites:[],owned:[],pending:[],published:false,payments_enabled:false});
+function write(file,value){
+  const tmp=file+'.'+randomUUID();
+  fs.writeFileSync(tmp,Buffer.isBuffer(value)?value:JSON.stringify(value),{flag:'wx',mode:0o600});
+  fs.renameSync(tmp,file);
+}
+function bridge(account,userData,openPayment=url=>require('electron').shell.openExternal(url)){
+  // Only an authenticated response may supply a balance. Local files contain the look only.
+  function cacheLook(file,state){
+    const {revision,active,favorites,owned,published,catalogRevision}=state;
+    write(file,{revision,active,favorites,owned,published,catalogRevision});
+  }
+  const directory=()=>path.join(userData,'cosmetics',account.owner()||'guest');
+  const current=()=>{
+    const dir=directory();fs.mkdirSync(dir,{recursive:true});
+    const cache=path.join(dir,'state.json');
+    let data;
+    try{data=JSON.parse(fs.readFileSync(cache,'utf8'))}catch{}
+    if(!data){
+      const id=['','legacy.reback','legacy.glacier','legacy.eclipse'][account.migrateCape()];
+      data={...blank(),active:id?[[id,'#FFFFFF','#FFFFFF',1,1,1,1,1,0,2,1]]:[]};
+      write(cache,data);
+    }
+    return {dir,cache,data};
+  };
+  function local(dir){
+    try{return JSON.parse(fs.readFileSync(path.join(dir,'visibility.json'),'utf8'))}catch{return {}}
+  }
+  function exportLook(dir,data){
+    const prefs=local(dir),active=data.active.filter(r=>!prefs.custom||!['cape','wings','back'].includes(catalog.items.find(i=>i.id===r[0])?.slot));
+    if(prefs.custom)active.push(prefs.custom);
+    write(path.join(dir,'active.json'),{...prefs,active});
+  }
+  async function sync(){
+    const {dir,data,cache}=current();
+    const owner=account.owner();
+    let remote=owner?await account.cosmetics({action:'list'}):null;
+    if(account.owner()!==owner)return {error:'unauthorized'};
+    if(remote?.revision===0&&!data.revision&&data.active.length&&data.active.every(row=>catalog.items.some(i=>i.slot==='cape'&&i.id===row[0]))){
+      const migrated=await account.cosmetics({action:'save',active:data.active,favorites:[],published:false,revision:0});
+      if(!migrated.error)remote=migrated;
+    }
+    if(account.owner()!==owner)return {error:'unauthorized'};
+    const result=remote&&!remote.error?remote:{...data,coins:null,topups:false,pending:[],payments_enabled:false,offline:true};
+    if(!result.offline)cacheLook(cache,result);
+    exportLook(dir,result);
+    const prefs=local(dir);
+    return {...result,prefs,guest:!owner};
+  }
+  async function handle(d){
+    if(!d)return {error:'invalid'};
+    if(d.action==='sync'){
+      // Polling a shop must not write profile files or run first-start migration.
+      const owner=account.owner();
+      if(!owner)return {error:'unauthorized'};
+      const state=await account.cosmetics({action:'list'});
+      return account.owner()===owner?state:{error:'unauthorized'};
+    }
+    if(d.action==='open'){
+      const state=await sync();
+      if(state.error)return state;
+      return {...state,catalog,shapes};
+    }
+    if(d.action==='asset'){
+      const name=d.name;
+      if(typeof name!=='string'||!Object.hasOwn(catalog.files,name)||!name.endsWith('.png'))return;
+      const b=fs.readFileSync(path.join(__dirname,'../public/cosmetics/v2',name));
+      return createHash('sha256').update(b).digest('hex')===catalog.files[name].sha256?b:null;
+    }
+    const {dir,data,cache}=current();
+    if(d.action==='custom')return fs.existsSync(path.join(dir,'custom.rgba'))?fs.readFileSync(path.join(dir,'custom.rgba')):null;
+    if(d.action==='settings'){
+      const prefs=local(dir);
+      for(const k of ['hideSelf','hideOthers','effectsOff','still','off','pvp','hideF1','noCape','favoriteCustom'])
+        if(typeof d[k]==='boolean')prefs[k]=d[k];
+      write(path.join(dir,'visibility.json'),prefs);exportLook(dir,data);return {ok:true,...Object.fromEntries(Object.entries(prefs).filter(([,v])=>typeof v==='boolean'))};
+    }
+    if(d.action==='save'){
+      const {active,revision,published,favorites}=d;
+      if(!Array.isArray(active)||!Array.isArray(favorites)||!account.owner())return {error:'unauthorized'};
+      const prefs=local(dir);
+      const custom=active.find(r=>r[0]==='local.cape');
+      if(custom&&(!Array.isArray(custom)||custom.length!==11||!prefs.durations&&!d.frames))return {error:'invalid'};
+      if(d.frames&&(!(d.frames instanceof Uint8Array)||!Array.isArray(d.durations)||d.durations.length>120||!d.durations.length||
+        !d.durations.every(x=>Number.isSafeInteger(x)&&x>=10&&x<=60000)||d.frames.length!==d.durations.length*10240))return {error:'invalid'};
+      const body={action:'save',active:active.filter(r=>r!==custom),revision,published,favorites};
+      if(Buffer.byteLength(JSON.stringify(body))>2000)return {error:'invalid'};
+      const owner=account.owner();
+      const result=await account.cosmetics(body);
+      if(account.owner()!==owner)return {error:'unauthorized'};
+      if(result.error)return result;
+      if(d.frames){write(path.join(dir,'custom.rgba'),Buffer.from(d.frames));prefs.durations=d.durations}
+      prefs.custom=custom||null;
+      prefs.noCape=d.noCape===true;
+      write(path.join(dir,'visibility.json'),prefs);cacheLook(cache,result);exportLook(dir,result);
+      return {...result,prefs};
+    }
+    if(['quote','purchase','status','spend','topup','wallet'].includes(d.action)){
+      const owner=account.owner();
+      if(!owner)return {error:'unauthorized'};
+      const {action,amount,item,promo,gift,id}=d;
+      if(action==='topup'&&(!Number.isSafeInteger(amount)||amount<50||amount>5000))return {error:'invalid'};
+      if(['spend','purchase'].includes(action)&&(!Number.isSafeInteger(amount)||amount<1))return {error:'invalid'};
+      const request=d.request??randomUUID();
+      const payload=action==='wallet'?{action}:action==='status'?{action,id}:action==='topup'?{action,amount,request}:
+        {action,item,promo,gift,...(action==='quote'?{}:{amount,request})};
+      const {checkout,...answer}=await account.cosmetics(payload);
+      if(owner!==account.owner())return {error:'unauthorized'};
+      if(['purchase','topup'].includes(action)&&answer.status==='pending'&&/^[a-f0-9]{48}$/.test(checkout)){
+        try{await openPayment('https://api.reback.pro/v1/checkout/'+checkout);answer.opened=true}
+        catch{answer.opened=false}
+      }
+      return answer;
+    }
+    return {error:'invalid'};
+  }
+  return {handle,sync,directory};
+}
+module.exports={bridge};

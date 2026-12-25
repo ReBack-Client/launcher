@@ -1,0 +1,2622 @@
+{
+  "schemaVersion": 2,
+  "pack": "reback-starter",
+  "revision": 6,
+  "items": [
+    {
+      "id": "rb.gyro",
+      "name": "Gyro",
+      "slot": "orbit",
+      "anchor": "spine",
+      "access": "paid",
+      "model": "models/gyro.glb",
+      "triangles": 544,
+      "nodes": [
+        "core",
+        "gimbal_a",
+        "gimbal_b"
+      ],
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "gimbal",
+      "category": "orbit",
+      "price": 199,
+      "discount": 0,
+      "colors": [
+        "#FF4262",
+        "#9FEAFF"
+      ],
+      "release": 1,
+      "rank": 95
+    },
+    {
+      "id": "rb.cinder",
+      "name": "Cinder",
+      "slot": "orbit",
+      "anchor": "spine",
+      "access": "paid",
+      "model": "models/cinder.glb",
+      "triangles": 240,
+      "nodes": [
+        "core",
+        "shell"
+      ],
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "tumble",
+      "category": "orbit",
+      "price": 149,
+      "discount": 0,
+      "colors": [
+        "#FF8E44",
+        "#9FEAFF"
+      ],
+      "release": 1,
+      "rank": 49
+    },
+    {
+      "id": "rb.vesper",
+      "name": "Vesper",
+      "slot": "orbit",
+      "anchor": "spine",
+      "access": "paid",
+      "model": "models/vesper.glb",
+      "triangles": 700,
+      "nodes": [
+        "core",
+        "rings",
+        "moon"
+      ],
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "satellite",
+      "category": "orbit",
+      "price": 249,
+      "discount": 0,
+      "colors": [
+        "#A58AFF",
+        "#9FEAFF"
+      ],
+      "release": 1,
+      "rank": 48
+    },
+    {
+      "id": "rb.halo",
+      "name": "Sixfold",
+      "slot": "head",
+      "anchor": "headTop",
+      "access": "paid",
+      "model": "models/halo.glb",
+      "triangles": 288,
+      "nodes": [
+        "halo"
+      ],
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "hover",
+      "category": "head",
+      "price": 129,
+      "discount": 0,
+      "colors": [
+        "#FFD88A",
+        "#9FEAFF"
+      ],
+      "release": 1,
+      "rank": 47
+    },
+    {
+      "id": "rb.diadem",
+      "name": "Crown of Eight",
+      "slot": "head",
+      "category": "head",
+      "price": 169,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#FEC050",
+        "#9FEAFF"
+      ],
+      "release": 4,
+      "rank": 46,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "rigged",
+      "triangles": 576,
+      "model": "models/diadem.json"
+    },
+    {
+      "id": "rb.kestrel",
+      "name": "Kestrel",
+      "slot": "wings",
+      "anchor": "upperBack",
+      "access": "paid",
+      "model": "models/kestrel.glb",
+      "triangles": 264,
+      "nodes": [
+        "wing_l",
+        "wing_r"
+      ],
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "fold",
+      "category": "wings",
+      "price": 299,
+      "discount": 0,
+      "colors": [
+        "#A4DBFF",
+        "#9FEAFF"
+      ],
+      "release": 1,
+      "rank": 97
+    },
+    {
+      "id": "rb.pip",
+      "name": "Pip",
+      "slot": "companion",
+      "anchor": "shoulder",
+      "access": "paid",
+      "model": "models/pip.glb",
+      "triangles": 132,
+      "nodes": [
+        "body"
+      ],
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "bob",
+      "category": "companion",
+      "price": 149,
+      "discount": 0,
+      "colors": [
+        "#6ADFFF",
+        "#9FEAFF"
+      ],
+      "release": 1,
+      "rank": 44
+    },
+    {
+      "id": "rb.cardinal",
+      "name": "Cardinal",
+      "slot": "cape",
+      "anchor": "upperBack",
+      "access": "free",
+      "model": "capes/cardinal.glb",
+      "triangles": 744,
+      "nodes": [
+        "cloth"
+      ],
+      "dyes": [],
+      "sizePx": [
+        40,
+        64
+      ],
+      "texture": "capes/cardinal.png",
+      "motion": "cloth",
+      "segments": 16,
+      "category": "cape",
+      "price": 0,
+      "discount": 0,
+      "colors": [
+        "#FFFFFF",
+        "#FFFFFF"
+      ],
+      "release": 1,
+      "rank": 91
+    },
+    {
+      "id": "rb.alpine",
+      "name": "Alpine",
+      "slot": "cape",
+      "anchor": "upperBack",
+      "access": "free",
+      "model": "capes/alpine.glb",
+      "triangles": 744,
+      "nodes": [
+        "cloth"
+      ],
+      "dyes": [],
+      "sizePx": [
+        40,
+        64
+      ],
+      "texture": "capes/alpine.png",
+      "motion": "cloth",
+      "segments": 16,
+      "category": "cape",
+      "price": 0,
+      "discount": 0,
+      "colors": [
+        "#FFFFFF",
+        "#FFFFFF"
+      ],
+      "release": 1,
+      "rank": 42
+    },
+    {
+      "id": "rb.meridian",
+      "name": "Meridian",
+      "slot": "cape",
+      "anchor": "upperBack",
+      "access": "free",
+      "model": "capes/meridian.glb",
+      "triangles": 744,
+      "nodes": [
+        "cloth"
+      ],
+      "dyes": [],
+      "sizePx": [
+        40,
+        64
+      ],
+      "texture": "capes/meridian.png",
+      "motion": "cloth",
+      "segments": 16,
+      "category": "cape",
+      "price": 0,
+      "discount": 0,
+      "colors": [
+        "#FFFFFF",
+        "#FFFFFF"
+      ],
+      "release": 1,
+      "rank": 41
+    },
+    {
+      "id": "rb.petal",
+      "name": "Petal",
+      "slot": "cape",
+      "anchor": "upperBack",
+      "access": "free",
+      "model": "capes/petal.glb",
+      "triangles": 744,
+      "nodes": [
+        "cloth"
+      ],
+      "dyes": [],
+      "sizePx": [
+        40,
+        64
+      ],
+      "texture": "capes/petal.png",
+      "motion": "cloth",
+      "segments": 16,
+      "category": "cape",
+      "price": 0,
+      "discount": 0,
+      "colors": [
+        "#FFFFFF",
+        "#FFFFFF"
+      ],
+      "release": 1,
+      "rank": 92
+    },
+    {
+      "id": "rb.rift",
+      "name": "Rift",
+      "slot": "cape",
+      "anchor": "upperBack",
+      "access": "free",
+      "model": "capes/rift.glb",
+      "triangles": 744,
+      "nodes": [
+        "cloth"
+      ],
+      "dyes": [],
+      "sizePx": [
+        40,
+        64
+      ],
+      "texture": "capes/rift.png",
+      "motion": "cloth",
+      "segments": 16,
+      "animation": {
+        "sourceGif": "capes/rift.gif",
+        "sheet": "capes/rift.strip.png",
+        "frames": 30,
+        "frameMs": 40,
+        "layout": "horizontal",
+        "loop": true
+      },
+      "category": "cape",
+      "price": 0,
+      "discount": 0,
+      "colors": [
+        "#FFFFFF",
+        "#FFFFFF"
+      ],
+      "release": 1,
+      "rank": 96
+    },
+    {
+      "id": "rb.tide",
+      "name": "Tide",
+      "slot": "cape",
+      "anchor": "upperBack",
+      "access": "free",
+      "model": "capes/tide.glb",
+      "triangles": 744,
+      "nodes": [
+        "cloth"
+      ],
+      "dyes": [],
+      "sizePx": [
+        40,
+        64
+      ],
+      "texture": "capes/tide.png",
+      "motion": "cloth",
+      "segments": 16,
+      "animation": {
+        "sourceGif": "capes/tide.gif",
+        "sheet": "capes/tide.strip.png",
+        "frames": 40,
+        "frameMs": 40,
+        "layout": "horizontal",
+        "loop": true
+      },
+      "category": "cape",
+      "price": 0,
+      "discount": 0,
+      "colors": [
+        "#FFFFFF",
+        "#FFFFFF"
+      ],
+      "release": 1,
+      "rank": 99
+    },
+    {
+      "id": "rb.ripple",
+      "name": "Ripple",
+      "slot": "aura",
+      "anchor": "feet",
+      "access": "paid",
+      "dyes": [
+        "primary"
+      ],
+      "sizePx": [
+        32,
+        32
+      ],
+      "animation": {
+        "sheet": "fx/ripple.strip.png",
+        "frames": 16,
+        "frameMs": 70,
+        "layout": "horizontal",
+        "loop": true
+      },
+      "category": "aura",
+      "price": 99,
+      "discount": 0,
+      "colors": [
+        "#F26679",
+        "#9FEAFF"
+      ],
+      "release": 1,
+      "rank": 37
+    },
+    {
+      "id": "rb.flare",
+      "name": "Flare",
+      "slot": "celebration",
+      "anchor": "spine",
+      "access": "paid",
+      "dyes": [
+        "primary"
+      ],
+      "sizePx": [
+        32,
+        32
+      ],
+      "animation": {
+        "sheet": "fx/flare.strip.png",
+        "frames": 16,
+        "frameMs": 35,
+        "layout": "horizontal",
+        "loop": false
+      },
+      "category": "celebration",
+      "price": 119,
+      "discount": 0,
+      "colors": [
+        "#F26679",
+        "#9FEAFF"
+      ],
+      "release": 1,
+      "rank": 36
+    },
+    {
+      "id": "rb.spark",
+      "name": "Silk Spark",
+      "slot": "trail",
+      "anchor": "feet",
+      "access": "paid",
+      "dyes": [
+        "primary"
+      ],
+      "sizePx": [
+        32,
+        32
+      ],
+      "animation": {
+        "sheet": "fx/spark.strip.png",
+        "frames": 16,
+        "frameMs": 30,
+        "layout": "horizontal",
+        "loop": false
+      },
+      "category": "trail",
+      "price": 99,
+      "discount": 0,
+      "colors": [
+        "#F26679",
+        "#9FEAFF"
+      ],
+      "release": 1,
+      "rank": 35
+    },
+    {
+      "id": "rb.solstice",
+      "name": "Solstice",
+      "slot": "orbit",
+      "anchor": "spine",
+      "access": "paid",
+      "model": "models/solstice.glb",
+      "triangles": 374,
+      "nodes": [
+        "emberstar",
+        "crescent",
+        "pearl"
+      ],
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "equinox",
+      "category": "orbit",
+      "price": 249,
+      "discount": 0,
+      "colors": [
+        "#F26679",
+        "#9FEAFF"
+      ],
+      "release": 2,
+      "rank": 34
+    },
+    {
+      "id": "rb.lumi",
+      "name": "Lumi",
+      "slot": "companion",
+      "anchor": "shoulder",
+      "access": "paid",
+      "model": "models/lumi.glb",
+      "triangles": 232,
+      "nodes": [
+        "head",
+        "bee_l",
+        "bee_r"
+      ],
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "hoverBee",
+      "category": "companion",
+      "price": 199,
+      "discount": 0,
+      "colors": [
+        "#F26679",
+        "#9FEAFF"
+      ],
+      "release": 2,
+      "rank": 98
+    },
+    {
+      "id": "rb.koi",
+      "name": "Koi Garden",
+      "slot": "aura",
+      "anchor": "bodyCenter",
+      "access": "paid",
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "fx": {
+        "id": "koi",
+        "name": "Koi Garden",
+        "slot": "aura",
+        "ms": 6000,
+        "a": "#FF794D",
+        "b": "#53D6CE",
+        "layout": "dualGrid",
+        "layers": {
+          "back": "fx/koi.back.png",
+          "front": "fx/koi.front.png"
+        },
+        "cellPx": 128,
+        "columns": 8,
+        "rows": 19,
+        "frames": 152,
+        "loop": true,
+        "rigPixels": 40,
+        "interpolate": true
+      },
+      "category": "aura",
+      "price": 249,
+      "discount": 20,
+      "colors": [
+        "#FF794D",
+        "#53D6CE"
+      ],
+      "release": 2,
+      "rank": 100
+    },
+    {
+      "id": "rb.morpho",
+      "name": "Morpho",
+      "slot": "aura",
+      "anchor": "bodyCenter",
+      "access": "paid",
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "fx": {
+        "id": "morpho",
+        "name": "Morpho",
+        "slot": "aura",
+        "ms": 5000,
+        "a": "#50E1EE",
+        "b": "#957AF9",
+        "layout": "dualGrid",
+        "layers": {
+          "back": "fx/morpho.back.png",
+          "front": "fx/morpho.front.png"
+        },
+        "cellPx": 128,
+        "columns": 8,
+        "rows": 16,
+        "frames": 128,
+        "loop": true,
+        "rigPixels": 40,
+        "interpolate": true
+      },
+      "category": "aura",
+      "price": 159,
+      "discount": 0,
+      "colors": [
+        "#50E1EE",
+        "#957AF9"
+      ],
+      "release": 2,
+      "rank": 93
+    },
+    {
+      "id": "rb.petals",
+      "name": "Sakura Drift",
+      "slot": "aura",
+      "anchor": "bodyCenter",
+      "access": "paid",
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "fx": {
+        "id": "petals",
+        "name": "Sakura Drift",
+        "slot": "aura",
+        "ms": 6000,
+        "a": "#FF90B2",
+        "b": "#FFDBBA",
+        "layout": "dualGrid",
+        "layers": {
+          "back": "fx/petals.back.png",
+          "front": "fx/petals.front.png"
+        },
+        "cellPx": 128,
+        "columns": 8,
+        "rows": 19,
+        "frames": 152,
+        "loop": true,
+        "rigPixels": 40,
+        "interpolate": true
+      },
+      "category": "aura",
+      "price": 139,
+      "discount": 0,
+      "colors": [
+        "#FF90B2",
+        "#FFDBBA"
+      ],
+      "release": 2,
+      "rank": 94
+    },
+    {
+      "id": "rb.surge",
+      "name": "Updraft",
+      "slot": "aura",
+      "anchor": "bodyCenter",
+      "access": "paid",
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "fx": {
+        "id": "surge",
+        "name": "Updraft",
+        "slot": "aura",
+        "ms": 3200,
+        "a": "#FF4827",
+        "b": "#FFD369",
+        "layout": "dualGrid",
+        "layers": {
+          "back": "fx/surge.back.png",
+          "front": "fx/surge.front.png"
+        },
+        "cellPx": 128,
+        "columns": 8,
+        "rows": 10,
+        "frames": 80,
+        "loop": true,
+        "rigPixels": 40,
+        "interpolate": true
+      },
+      "category": "aura",
+      "price": 159,
+      "discount": 0,
+      "colors": [
+        "#FF4827",
+        "#FFD369"
+      ],
+      "release": 2,
+      "rank": 29
+    },
+    {
+      "id": "rb.astral",
+      "name": "Astral Map",
+      "slot": "aura",
+      "anchor": "bodyCenter",
+      "access": "paid",
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "fx": {
+        "id": "astral",
+        "name": "Astral Map",
+        "slot": "aura",
+        "ms": 7200,
+        "a": "#83C0FF",
+        "b": "#FFE7AE",
+        "layout": "dualGrid",
+        "layers": {
+          "back": "fx/astral.back.png",
+          "front": "fx/astral.front.png"
+        },
+        "cellPx": 128,
+        "columns": 8,
+        "rows": 23,
+        "frames": 184,
+        "loop": true,
+        "rigPixels": 40,
+        "interpolate": true
+      },
+      "category": "aura",
+      "price": 199,
+      "discount": 0,
+      "colors": [
+        "#83C0FF",
+        "#FFE7AE"
+      ],
+      "release": 2,
+      "rank": 28
+    },
+    {
+      "id": "rb.frost",
+      "name": "Glacier",
+      "slot": "aura",
+      "anchor": "bodyCenter",
+      "access": "paid",
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "fx": {
+        "id": "frost",
+        "name": "Glacier",
+        "slot": "aura",
+        "ms": 5600,
+        "a": "#97F8FA",
+        "b": "#7294F6",
+        "layout": "dualGrid",
+        "layers": {
+          "back": "fx/frost.back.png",
+          "front": "fx/frost.front.png"
+        },
+        "cellPx": 128,
+        "columns": 8,
+        "rows": 18,
+        "frames": 144,
+        "loop": true,
+        "rigPixels": 40,
+        "interpolate": true
+      },
+      "category": "aura",
+      "price": 179,
+      "discount": 0,
+      "colors": [
+        "#97F8FA",
+        "#7294F6"
+      ],
+      "release": 2,
+      "rank": 27
+    },
+    {
+      "id": "rb.bounty",
+      "name": "Goldfall",
+      "slot": "aura",
+      "anchor": "bodyCenter",
+      "access": "paid",
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "fx": {
+        "id": "bounty",
+        "name": "Goldfall",
+        "slot": "aura",
+        "ms": 4800,
+        "a": "#FFB53A",
+        "b": "#FFF0AD",
+        "layout": "dualGrid",
+        "layers": {
+          "back": "fx/bounty.back.png",
+          "front": "fx/bounty.front.png"
+        },
+        "cellPx": 128,
+        "columns": 8,
+        "rows": 15,
+        "frames": 120,
+        "loop": true,
+        "rigPixels": 40,
+        "interpolate": true
+      },
+      "category": "aura",
+      "price": 149,
+      "discount": 0,
+      "colors": [
+        "#FFB53A",
+        "#FFF0AD"
+      ],
+      "release": 2,
+      "rank": 26
+    },
+    {
+      "id": "rb.surround",
+      "name": "Slipstream",
+      "slot": "aura",
+      "anchor": "bodyCenter",
+      "access": "paid",
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "fx": {
+        "id": "surround",
+        "name": "Slipstream",
+        "slot": "aura",
+        "ms": 4000,
+        "a": "#FF486C",
+        "b": "#FFB373",
+        "layout": "dualGrid",
+        "layers": {
+          "back": "fx/surround.back.png",
+          "front": "fx/surround.front.png"
+        },
+        "cellPx": 128,
+        "columns": 8,
+        "rows": 13,
+        "frames": 104,
+        "loop": true,
+        "rigPixels": 40,
+        "interpolate": true
+      },
+      "category": "aura",
+      "price": 199,
+      "discount": 0,
+      "colors": [
+        "#FF486C",
+        "#FFB373"
+      ],
+      "release": 2,
+      "rank": 25
+    },
+    {
+      "id": "rb.rain",
+      "name": "Monsoon",
+      "slot": "aura",
+      "anchor": "bodyCenter",
+      "access": "paid",
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "fx": {
+        "id": "rain",
+        "name": "Monsoon",
+        "slot": "aura",
+        "ms": 4000,
+        "a": "#87C8FF",
+        "b": "#85FFE7",
+        "layout": "dualGrid",
+        "layers": {
+          "back": "fx/rain.back.png",
+          "front": "fx/rain.front.png"
+        },
+        "cellPx": 128,
+        "columns": 8,
+        "rows": 13,
+        "frames": 104,
+        "loop": true,
+        "rigPixels": 40,
+        "interpolate": true
+      },
+      "category": "aura",
+      "price": 149,
+      "discount": 0,
+      "colors": [
+        "#87C8FF",
+        "#85FFE7"
+      ],
+      "release": 2,
+      "rank": 24
+    },
+    {
+      "id": "rb.bamboo",
+      "name": "Firefly Grove",
+      "slot": "aura",
+      "anchor": "bodyCenter",
+      "access": "paid",
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "fx": {
+        "id": "bamboo",
+        "name": "Firefly Grove",
+        "slot": "aura",
+        "ms": 8000,
+        "a": "#BAEE67",
+        "b": "#FFE69D",
+        "layout": "dualGrid",
+        "layers": {
+          "back": "fx/bamboo.back.png",
+          "front": "fx/bamboo.front.png"
+        },
+        "cellPx": 128,
+        "columns": 8,
+        "rows": 25,
+        "frames": 200,
+        "loop": true,
+        "rigPixels": 40,
+        "interpolate": true
+      },
+      "category": "aura",
+      "price": 169,
+      "discount": 0,
+      "colors": [
+        "#BAEE67",
+        "#FFE69D"
+      ],
+      "release": 2,
+      "rank": 23
+    },
+    {
+      "id": "rb.quill",
+      "name": "Quill",
+      "slot": "trail",
+      "anchor": "bodyCenter",
+      "access": "paid",
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "fx": {
+        "id": "quill",
+        "name": "Quill",
+        "slot": "trail",
+        "ms": 4400,
+        "a": "#DBBEFF",
+        "b": "#92CCFF",
+        "layout": "dualGrid",
+        "layers": {
+          "back": "fx/quill.back.png"
+        },
+        "cellPx": 128,
+        "columns": 8,
+        "rows": 14,
+        "frames": 112,
+        "loop": true,
+        "rigPixels": 40,
+        "interpolate": true
+      },
+      "category": "trail",
+      "price": 99,
+      "discount": 0,
+      "colors": [
+        "#DBBEFF",
+        "#92CCFF"
+      ],
+      "release": 2,
+      "rank": 22
+    },
+    {
+      "id": "rb.stream",
+      "name": "Twin Wake",
+      "slot": "trail",
+      "anchor": "bodyCenter",
+      "access": "paid",
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "fx": {
+        "id": "stream",
+        "name": "Twin Wake",
+        "slot": "trail",
+        "ms": 3200,
+        "a": "#42DCC4",
+        "b": "#E1F7AD",
+        "layout": "dualGrid",
+        "layers": {
+          "back": "fx/stream.back.png"
+        },
+        "cellPx": 128,
+        "columns": 8,
+        "rows": 10,
+        "frames": 80,
+        "loop": true,
+        "rigPixels": 40,
+        "interpolate": true
+      },
+      "category": "trail",
+      "price": 129,
+      "discount": 0,
+      "colors": [
+        "#42DCC4",
+        "#E1F7AD"
+      ],
+      "release": 2,
+      "rank": 21
+    },
+    {
+      "id": "rb.lotus",
+      "name": "Lotus",
+      "slot": "celebration",
+      "anchor": "bodyCenter",
+      "access": "paid",
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "fx": {
+        "id": "lotus",
+        "name": "Lotus",
+        "slot": "celebration",
+        "ms": 1600,
+        "a": "#FF81A7",
+        "b": "#FFE7A6",
+        "layout": "dualGrid",
+        "layers": {
+          "back": "fx/lotus.back.png",
+          "front": "fx/lotus.front.png"
+        },
+        "cellPx": 128,
+        "columns": 8,
+        "rows": 5,
+        "frames": 40,
+        "loop": false,
+        "rigPixels": 40,
+        "interpolate": true
+      },
+      "category": "celebration",
+      "price": 169,
+      "discount": 0,
+      "colors": [
+        "#FF81A7",
+        "#FFE7A6"
+      ],
+      "release": 2,
+      "rank": 90
+    },
+    {
+      "id": "rb.festival",
+      "name": "Festival",
+      "slot": "celebration",
+      "anchor": "bodyCenter",
+      "access": "paid",
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "fx": {
+        "id": "festival",
+        "name": "Festival",
+        "slot": "celebration",
+        "ms": 2000,
+        "a": "#FF684F",
+        "b": "#FFD75A",
+        "layout": "dualGrid",
+        "layers": {
+          "back": "fx/festival.back.png",
+          "front": "fx/festival.front.png"
+        },
+        "cellPx": 128,
+        "columns": 8,
+        "rows": 7,
+        "frames": 56,
+        "loop": false,
+        "rigPixels": 40,
+        "interpolate": true
+      },
+      "category": "celebration",
+      "price": 149,
+      "discount": 0,
+      "colors": [
+        "#FF684F",
+        "#FFD75A"
+      ],
+      "release": 2,
+      "rank": 19
+    },
+    {
+      "id": "legacy.reback",
+      "name": "Reback",
+      "slot": "cape",
+      "legacy": 1,
+      "motion": "cloth",
+      "category": "cape",
+      "price": 0,
+      "access": "free",
+      "discount": 0,
+      "colors": [
+        "#FFFFFF",
+        "#FFFFFF"
+      ],
+      "release": 1,
+      "rank": 18
+    },
+    {
+      "id": "legacy.glacier",
+      "name": "Glacier Classic",
+      "slot": "cape",
+      "legacy": 2,
+      "motion": "cloth",
+      "category": "cape",
+      "price": 0,
+      "access": "free",
+      "discount": 0,
+      "colors": [
+        "#FFFFFF",
+        "#FFFFFF"
+      ],
+      "release": 1,
+      "rank": 17
+    },
+    {
+      "id": "legacy.eclipse",
+      "name": "Eclipse",
+      "slot": "cape",
+      "legacy": 3,
+      "motion": "cloth",
+      "category": "cape",
+      "price": 0,
+      "access": "free",
+      "discount": 0,
+      "colors": [
+        "#FFFFFF",
+        "#FFFFFF"
+      ],
+      "release": 1,
+      "rank": 16
+    },
+    {
+      "id": "rb.oni",
+      "name": "Ember Mask",
+      "slot": "face",
+      "category": "face",
+      "price": 149,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#CA3949",
+        "#FFF2AE"
+      ],
+      "release": 4,
+      "rank": 15,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "rigged",
+      "triangles": 192,
+      "model": "models/oni.json"
+    },
+    {
+      "id": "rb.cub",
+      "name": "Cocoa",
+      "slot": "pet",
+      "category": "pet",
+      "price": 199,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#AB6843",
+        "#FFE0A5"
+      ],
+      "release": 4,
+      "rank": 14,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "rigged",
+      "triangles": 324,
+      "model": "models/cub.json"
+    },
+    {
+      "id": "rb.fireflies",
+      "name": "Stardust",
+      "slot": "particles",
+      "motion": "fireflies",
+      "category": "particles",
+      "price": 99,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#F26679",
+        "#9FEAFF"
+      ],
+      "release": 2,
+      "rank": 13,
+      "fx": {
+        "id": "stardust",
+        "name": "Firefly Grove",
+        "slot": "particles",
+        "ms": 8000,
+        "a": "#BAEE67",
+        "b": "#FFE69D",
+        "layout": "dualGrid",
+        "layers": {
+          "back": "fx/bamboo.back.png",
+          "front": "fx/bamboo.front.png"
+        },
+        "cellPx": 128,
+        "columns": 8,
+        "rows": 25,
+        "frames": 200,
+        "loop": true,
+        "rigPixels": 40,
+        "interpolate": true
+      }
+    },
+    {
+      "id": "rb.nova",
+      "name": "Nova",
+      "slot": "kill",
+      "motion": "nova",
+      "category": "kill",
+      "price": 149,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#F26679",
+        "#9FEAFF"
+      ],
+      "release": 2,
+      "rank": 12,
+      "animation": {
+        "sheet": "fx/flare.strip.png",
+        "frames": 16,
+        "frameMs": 35,
+        "layout": "horizontal",
+        "loop": false
+      },
+      "sizePx": [
+        32,
+        32
+      ]
+    },
+    {
+      "id": "rb.wave",
+      "name": "Hello",
+      "slot": "emote",
+      "motion": "wave",
+      "category": "emote",
+      "price": 99,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#F26679",
+        "#9FEAFF"
+      ],
+      "release": 2,
+      "rank": 11
+    },
+    {
+      "id": "rb.guard",
+      "name": "North Star",
+      "slot": "shield",
+      "category": "shield",
+      "price": 159,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#A1294C",
+        "#A7EEFF"
+      ],
+      "release": 4,
+      "rank": 10,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "rigged",
+      "triangles": 554,
+      "model": "models/guard.json",
+      "fabric": "models/guard.png"
+    },
+    {
+      "id": "rb.rover",
+      "name": "Rover",
+      "slot": "back",
+      "category": "back",
+      "price": 179,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#B05F35",
+        "#65B4AE"
+      ],
+      "release": 4,
+      "rank": 9,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "rigged",
+      "triangles": 470,
+      "model": "models/rover.json",
+      "fabric": "models/rover.png"
+    },
+    {
+      "id": "rb.band",
+      "name": "Pulse",
+      "slot": "accessory",
+      "category": "accessory",
+      "price": 89,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#ED3555",
+        "#81EBFF"
+      ],
+      "release": 4,
+      "rank": 8,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "rigged",
+      "triangles": 72,
+      "model": "models/band.json"
+    },
+    {
+      "id": "rb.polar",
+      "name": "Polar Lights",
+      "slot": "cape",
+      "category": "cape",
+      "price": 0,
+      "access": "free",
+      "discount": 0,
+      "colors": [
+        "#FFFFFF",
+        "#FFFFFF"
+      ],
+      "release": 4,
+      "rank": 124,
+      "dyes": [],
+      "anchor": "upperBack",
+      "sizePx": [
+        40,
+        64
+      ],
+      "motion": "cloth",
+      "segments": 16,
+      "texture": "capes/polar.png",
+      "animation": {
+        "sheet": "capes/polar.strip.png",
+        "frames": 24,
+        "frameMs": 95,
+        "layout": "horizontal",
+        "loop": true
+      }
+    },
+    {
+      "id": "rb.ember",
+      "name": "Afterglow",
+      "slot": "cape",
+      "category": "cape",
+      "price": 0,
+      "access": "free",
+      "discount": 0,
+      "colors": [
+        "#FFFFFF",
+        "#FFFFFF"
+      ],
+      "release": 4,
+      "rank": 123,
+      "dyes": [],
+      "anchor": "upperBack",
+      "sizePx": [
+        40,
+        64
+      ],
+      "motion": "cloth",
+      "segments": 16,
+      "texture": "capes/ember.png",
+      "animation": {
+        "sheet": "capes/ember.strip.png",
+        "frames": 20,
+        "frameMs": 95,
+        "layout": "horizontal",
+        "loop": true
+      }
+    },
+    {
+      "id": "rb.equinox",
+      "name": "Equinox",
+      "slot": "cape",
+      "category": "cape",
+      "price": 0,
+      "access": "free",
+      "discount": 0,
+      "colors": [
+        "#FFFFFF",
+        "#FFFFFF"
+      ],
+      "release": 4,
+      "rank": 122,
+      "dyes": [],
+      "anchor": "upperBack",
+      "sizePx": [
+        40,
+        64
+      ],
+      "motion": "cloth",
+      "segments": 16,
+      "texture": "capes/equinox.png",
+      "animation": {
+        "sheet": "capes/equinox.strip.png",
+        "frames": 24,
+        "frameMs": 95,
+        "layout": "horizontal",
+        "loop": true
+      }
+    },
+    {
+      "id": "rb.torii",
+      "name": "Vermilion Gate",
+      "slot": "cape",
+      "category": "cape",
+      "price": 0,
+      "access": "free",
+      "discount": 0,
+      "colors": [
+        "#FFFFFF",
+        "#FFFFFF"
+      ],
+      "release": 4,
+      "rank": 121,
+      "dyes": [],
+      "anchor": "upperBack",
+      "sizePx": [
+        40,
+        64
+      ],
+      "motion": "cloth",
+      "segments": 16,
+      "texture": "capes/torii.png"
+    },
+    {
+      "id": "rb.summit",
+      "name": "Alpenglow",
+      "slot": "cape",
+      "category": "cape",
+      "price": 0,
+      "access": "free",
+      "discount": 0,
+      "colors": [
+        "#FFFFFF",
+        "#FFFFFF"
+      ],
+      "release": 4,
+      "rank": 120,
+      "dyes": [],
+      "anchor": "upperBack",
+      "sizePx": [
+        40,
+        64
+      ],
+      "motion": "cloth",
+      "segments": 16,
+      "texture": "capes/summit.png"
+    },
+    {
+      "id": "rb.grove",
+      "name": "Forest Lanterns",
+      "slot": "cape",
+      "category": "cape",
+      "price": 0,
+      "access": "free",
+      "discount": 0,
+      "colors": [
+        "#FFFFFF",
+        "#FFFFFF"
+      ],
+      "release": 4,
+      "rank": 119,
+      "dyes": [],
+      "anchor": "upperBack",
+      "sizePx": [
+        40,
+        64
+      ],
+      "motion": "cloth",
+      "segments": 16,
+      "texture": "capes/grove.png",
+      "animation": {
+        "sheet": "capes/grove.strip.png",
+        "frames": 24,
+        "frameMs": 95,
+        "layout": "horizontal",
+        "loop": true
+      }
+    },
+    {
+      "id": "rb.raven",
+      "name": "Night Flight",
+      "slot": "cape",
+      "category": "cape",
+      "price": 0,
+      "access": "free",
+      "discount": 0,
+      "colors": [
+        "#FFFFFF",
+        "#FFFFFF"
+      ],
+      "release": 4,
+      "rank": 118,
+      "dyes": [],
+      "anchor": "upperBack",
+      "sizePx": [
+        40,
+        64
+      ],
+      "motion": "cloth",
+      "segments": 16,
+      "texture": "capes/raven.png"
+    },
+    {
+      "id": "rb.shogun",
+      "name": "Paper Crane",
+      "slot": "cape",
+      "category": "cape",
+      "price": 0,
+      "access": "free",
+      "discount": 0,
+      "colors": [
+        "#FFFFFF",
+        "#FFFFFF"
+      ],
+      "release": 4,
+      "rank": 117,
+      "dyes": [],
+      "anchor": "upperBack",
+      "sizePx": [
+        40,
+        64
+      ],
+      "motion": "cloth",
+      "segments": 16,
+      "texture": "capes/shogun.png"
+    },
+    {
+      "id": "rb.reef",
+      "name": "Jellyfish",
+      "slot": "cape",
+      "category": "cape",
+      "price": 0,
+      "access": "free",
+      "discount": 0,
+      "colors": [
+        "#FFFFFF",
+        "#FFFFFF"
+      ],
+      "release": 4,
+      "rank": 116,
+      "dyes": [],
+      "anchor": "upperBack",
+      "sizePx": [
+        40,
+        64
+      ],
+      "motion": "cloth",
+      "segments": 16,
+      "texture": "capes/reef.png",
+      "animation": {
+        "sheet": "capes/reef.strip.png",
+        "frames": 24,
+        "frameMs": 95,
+        "layout": "horizontal",
+        "loop": true
+      }
+    },
+    {
+      "id": "rb.bloom",
+      "name": "Falling Blossoms",
+      "slot": "cape",
+      "category": "cape",
+      "price": 0,
+      "access": "free",
+      "discount": 0,
+      "colors": [
+        "#FFFFFF",
+        "#FFFFFF"
+      ],
+      "release": 4,
+      "rank": 115,
+      "dyes": [],
+      "anchor": "upperBack",
+      "sizePx": [
+        40,
+        64
+      ],
+      "motion": "cloth",
+      "segments": 16,
+      "texture": "capes/bloom.png",
+      "animation": {
+        "sheet": "capes/bloom.strip.png",
+        "frames": 20,
+        "frameMs": 95,
+        "layout": "horizontal",
+        "loop": true
+      }
+    },
+    {
+      "id": "rb.atlas",
+      "name": "Astrolabe",
+      "slot": "cape",
+      "category": "cape",
+      "price": 0,
+      "access": "free",
+      "discount": 0,
+      "colors": [
+        "#FFFFFF",
+        "#FFFFFF"
+      ],
+      "release": 4,
+      "rank": 114,
+      "dyes": [],
+      "anchor": "upperBack",
+      "sizePx": [
+        40,
+        64
+      ],
+      "motion": "cloth",
+      "segments": 16,
+      "texture": "capes/atlas.png"
+    },
+    {
+      "id": "rb.breakers",
+      "name": "Breakwater",
+      "slot": "cape",
+      "category": "cape",
+      "price": 0,
+      "access": "free",
+      "discount": 0,
+      "colors": [
+        "#FFFFFF",
+        "#FFFFFF"
+      ],
+      "release": 4,
+      "rank": 113,
+      "dyes": [],
+      "anchor": "upperBack",
+      "sizePx": [
+        40,
+        64
+      ],
+      "motion": "cloth",
+      "segments": 16,
+      "texture": "capes/breakers.png"
+    },
+    {
+      "id": "rb.bastion",
+      "name": "Bastion",
+      "slot": "shield",
+      "category": "shield",
+      "price": 159,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#244D76",
+        "#6FFCF1"
+      ],
+      "release": 4,
+      "rank": 112,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "rigged",
+      "triangles": 314,
+      "model": "models/bastion.json",
+      "fabric": "models/bastion.png"
+    },
+    {
+      "id": "rb.sol",
+      "name": "Sun Disc",
+      "slot": "shield",
+      "category": "shield",
+      "price": 159,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#C45137",
+        "#FFD365"
+      ],
+      "release": 4,
+      "rank": 111,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "rigged",
+      "triangles": 554,
+      "model": "models/sol.json",
+      "fabric": "models/sol.png"
+    },
+    {
+      "id": "rb.sakura",
+      "name": "Hanami",
+      "slot": "shield",
+      "category": "shield",
+      "price": 159,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#93215B",
+        "#FFB8DB"
+      ],
+      "release": 4,
+      "rank": 110,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "rigged",
+      "triangles": 698,
+      "model": "models/sakura.json",
+      "fabric": "models/sakura.png"
+    },
+    {
+      "id": "rb.courier",
+      "name": "Air Mail",
+      "slot": "back",
+      "category": "back",
+      "price": 179,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#BE3844",
+        "#FFDC9D"
+      ],
+      "release": 4,
+      "rank": 109,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "rigged",
+      "triangles": 434,
+      "model": "models/courier.json",
+      "fabric": "models/courier.png"
+    },
+    {
+      "id": "rb.fern",
+      "name": "Botanist",
+      "slot": "back",
+      "category": "back",
+      "price": 179,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#55875D",
+        "#DBA854"
+      ],
+      "release": 4,
+      "rank": 108,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "rigged",
+      "triangles": 506,
+      "model": "models/fern.json",
+      "fabric": "models/fern.png"
+    },
+    {
+      "id": "rb.radio",
+      "name": "FM Stereo",
+      "slot": "back",
+      "category": "back",
+      "price": 179,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#525678",
+        "#77FCDC"
+      ],
+      "release": 4,
+      "rank": 107,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "rigged",
+      "triangles": 494,
+      "model": "models/radio.json",
+      "fabric": "models/radio.png"
+    },
+    {
+      "id": "rb.briar",
+      "name": "Rose Regent",
+      "slot": "head",
+      "category": "head",
+      "price": 169,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#87B467",
+        "#FF84A7"
+      ],
+      "release": 4,
+      "rank": 106,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "rigged",
+      "triangles": 768,
+      "model": "models/briar.json"
+    },
+    {
+      "id": "rb.ivory",
+      "name": "Frost Regent",
+      "slot": "head",
+      "category": "head",
+      "price": 169,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#ACDFFC",
+        "#366CFF"
+      ],
+      "release": 4,
+      "rank": 105,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "rigged",
+      "triangles": 672,
+      "model": "models/ivory.json"
+    },
+    {
+      "id": "rb.dusk",
+      "name": "Duskthorn",
+      "slot": "head",
+      "category": "head",
+      "price": 169,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#4A326D",
+        "#F380FF"
+      ],
+      "release": 4,
+      "rank": 104,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "rigged",
+      "triangles": 672,
+      "model": "models/dusk.json"
+    },
+    {
+      "id": "rb.saturn",
+      "name": "Candy Planet",
+      "slot": "orbit",
+      "category": "orbit",
+      "price": 199,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#E88564",
+        "#FBE18D"
+      ],
+      "release": 4,
+      "rank": 103,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "orbit",
+      "triangles": 540,
+      "model": "models/saturn.json"
+    },
+    {
+      "id": "rb.umbra",
+      "name": "Event Horizon",
+      "slot": "orbit",
+      "category": "orbit",
+      "price": 249,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#9458ED",
+        "#FF97CD"
+      ],
+      "release": 4,
+      "rank": 102,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "orbit",
+      "triangles": 916,
+      "model": "models/umbra.json"
+    },
+    {
+      "id": "rb.wisp",
+      "name": "Jade Wisp",
+      "slot": "orbit",
+      "category": "orbit",
+      "price": 199,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#24C9BF",
+        "#EAFFBB"
+      ],
+      "release": 4,
+      "rank": 101,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "orbit",
+      "triangles": 360,
+      "model": "models/wisp.json"
+    },
+    {
+      "id": "rb.prism",
+      "name": "Prism Heart",
+      "slot": "orbit",
+      "category": "orbit",
+      "price": 199,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#7F93FB",
+        "#FEC0EC"
+      ],
+      "release": 4,
+      "rank": 100,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "orbit",
+      "triangles": 352,
+      "model": "models/prism.json"
+    },
+    {
+      "id": "rb.kitsune",
+      "name": "Maple Fox",
+      "slot": "pet",
+      "category": "pet",
+      "price": 199,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#EF803E",
+        "#FFF1D1"
+      ],
+      "release": 4,
+      "rank": 99,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "rigged",
+      "triangles": 348,
+      "model": "models/kitsune.json"
+    },
+    {
+      "id": "rb.owlet",
+      "name": "Night Owl",
+      "slot": "pet",
+      "category": "pet",
+      "price": 199,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#8766A6",
+        "#FCE4AC"
+      ],
+      "release": 4,
+      "rank": 98,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "rigged",
+      "triangles": 336,
+      "model": "models/owlet.json"
+    },
+    {
+      "id": "rb.visor",
+      "name": "Signal",
+      "slot": "face",
+      "category": "face",
+      "price": 149,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#513489",
+        "#48F6F1"
+      ],
+      "release": 4,
+      "rank": 97,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "rigged",
+      "triangles": 108,
+      "model": "models/visor.json"
+    },
+    {
+      "id": "rb.comet",
+      "name": "Comet Tail",
+      "slot": "trail",
+      "category": "trail",
+      "price": 129,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#FFC25F",
+        "#FA4C5F"
+      ],
+      "release": 4,
+      "rank": 96,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "path",
+      "anchor": "feet",
+      "period": 1650
+    },
+    {
+      "id": "rb.arc",
+      "name": "Arc Flash",
+      "slot": "trail",
+      "category": "trail",
+      "price": 129,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#49FAFF",
+        "#845AFF"
+      ],
+      "release": 4,
+      "rank": 95,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "path",
+      "anchor": "feet",
+      "period": 1200
+    },
+    {
+      "id": "rb.drift",
+      "name": "Cherry Breeze",
+      "slot": "trail",
+      "category": "trail",
+      "price": 99,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#FF8ABA",
+        "#FFF0C9"
+      ],
+      "release": 4,
+      "rank": 94,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "path",
+      "anchor": "feet",
+      "period": 3100
+    },
+    {
+      "id": "rb.flakes",
+      "name": "Crystal Steps",
+      "slot": "trail",
+      "category": "trail",
+      "price": 99,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#75B7FF",
+        "#CEFDF9"
+      ],
+      "release": 4,
+      "rank": 93,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "path",
+      "anchor": "feet",
+      "period": 2250
+    },
+    {
+      "id": "rb.guardian",
+      "name": "Guardian Arms (Friendly)",
+      "slot": "wings",
+      "category": "wings",
+      "price": 299,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#F76579",
+        "#FFEB99"
+      ],
+      "release": 5,
+      "rank": 124,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "anchor": "upperBack",
+      "motion": "guardian",
+      "triangles": 4096,
+      "model": "models/guardian.json"
+    }
+  ],
+  "files": {
+    "models/cinder.glb": {
+      "bytes": 21968,
+      "sha256": "a02ee1878c9aa6b37174593981840bbcee62c26eb0ee76667be5496ba58dfe33"
+    },
+    "models/diadem.glb": {
+      "bytes": 22912,
+      "sha256": "25ee95c2c9edba1bac16350a7569ae40487fba6b72aa1ef437507fb5feb31f24"
+    },
+    "models/gyro.glb": {
+      "bytes": 44596,
+      "sha256": "78720f96e9a3fc16469e7915c4126bc00570f91d59b591dd1f0319e19aad2093"
+    },
+    "models/halo.glb": {
+      "bytes": 22880,
+      "sha256": "19e1f4481167a61d0dc3c566d63f56b92b9eaf1efb66d7332797bcd1ea93d2f4"
+    },
+    "models/kestrel.glb": {
+      "bytes": 24736,
+      "sha256": "5a75dadde301e0270820f8edc78397dfbf9706beaf001862aca089da97fb3bc5"
+    },
+    "models/lumi.glb": {
+      "bytes": 22564,
+      "sha256": "ddbf7f00519969370763be90a686c195fe447e6801533925bb067bdb1ade007c"
+    },
+    "models/pip.glb": {
+      "bytes": 12908,
+      "sha256": "56655586ca09f357128c0c28c79f204918c98cf404e6128b66bb86151076cf5c"
+    },
+    "models/solstice.glb": {
+      "bytes": 30324,
+      "sha256": "f938a7442f0a6010e8d8843c076390cc62583c0a6332379bf74e8020323012ae"
+    },
+    "models/vesper.glb": {
+      "bytes": 56236,
+      "sha256": "d751e6d26effb5c9238c79b8b49b230b8879be257a464b1c68b7b9bd9582037a"
+    },
+    "capes/alpine.glb": {
+      "bytes": 72356,
+      "sha256": "d2f8c084b3ba86eebe2c833478d6a852fd641159363e2dba21659ef8f2ea6a39"
+    },
+    "capes/alpine.png": {
+      "bytes": 1651,
+      "sha256": "ffc980c8ddfbc7a35be665bedf4748d5fb16860d13e809fc79d695f311120afd"
+    },
+    "capes/cardinal.glb": {
+      "bytes": 72628,
+      "sha256": "a81a66d038d5ba48e536f716703f460c7f652c4c946e3df8fc0fbae04c9a73e9"
+    },
+    "capes/cardinal.png": {
+      "bytes": 1923,
+      "sha256": "3d8b1b8fc7d24a815ed599cbc24bebf77f49cc958df82e068ebff538148b40c4"
+    },
+    "capes/meridian.glb": {
+      "bytes": 73604,
+      "sha256": "af8cf64936b5742dd1bf05ee2ce165070d74293f8c612071453d660e6ede8c9d"
+    },
+    "capes/meridian.png": {
+      "bytes": 2899,
+      "sha256": "871b9e27b2b61634f635b294076a4f411c629c45e5b04140c67ab4b3771bbf5c"
+    },
+    "capes/petal.glb": {
+      "bytes": 72440,
+      "sha256": "62df3eb17bd4e508fc63f600f909ee5778eeeefd6cb2a0249825894e23d64ed1"
+    },
+    "capes/petal.png": {
+      "bytes": 1733,
+      "sha256": "b406278e9f446bb501064f13abb647630bdc0fd51983a07248e76e0901e114eb"
+    },
+    "capes/rift.gif": {
+      "bytes": 52941,
+      "sha256": "33c6142c631310b8c45a03303778695d0de187c42099741a356d8db7a5ea617a"
+    },
+    "capes/rift.glb": {
+      "bytes": 73660,
+      "sha256": "06d07bfcdc1c6485a7f03bf69c22fc0d389937cee9a750402c9d2dc128a3d42b"
+    },
+    "capes/rift.png": {
+      "bytes": 2953,
+      "sha256": "be615c633282331862febec9f124e050f236c68000e87614e0ca155acee785cd"
+    },
+    "capes/rift.strip.png": {
+      "bytes": 80314,
+      "sha256": "a72a633028f31dee88f91e5629e00a666e015c4d3ef7804a2dc3200d4f6aac66"
+    },
+    "capes/tide.gif": {
+      "bytes": 70561,
+      "sha256": "02254994b4b2b78b030ae5c65b365ffdef7cdf387b3d7a77f9675d53ed00afe5"
+    },
+    "capes/tide.glb": {
+      "bytes": 72484,
+      "sha256": "610b2cace24a8d2600a464f843876560dce853c24e4f746354f142095ca9706f"
+    },
+    "capes/tide.png": {
+      "bytes": 1777,
+      "sha256": "d29585b920392c8c717de6e2b7ced76a4ab9f7fc2842ac1e0ce40e699b15fa62"
+    },
+    "capes/tide.strip.png": {
+      "bytes": 48184,
+      "sha256": "f2a4e1c3971d8667c355a10ec26b54ac50fe90de352ff116975bd4ae2db1f617"
+    },
+    "fx/astral.back.png": {
+      "bytes": 349121,
+      "sha256": "de91dfa1819f5c4cbc7adca8ce46d943ea3948b215b3a31ac096051d5a3fd59d"
+    },
+    "fx/astral.front.png": {
+      "bytes": 335839,
+      "sha256": "27d7797e0ac0911d8faa56f20a796fbb7c071131e8573d0cbebb5fd13b0f964b"
+    },
+    "fx/bamboo.back.png": {
+      "bytes": 213040,
+      "sha256": "b4d3a0f0a9928802d997cdcdd68325963017160dd52bc8377f7f999d4bf92e0b"
+    },
+    "fx/bamboo.front.png": {
+      "bytes": 192841,
+      "sha256": "721bb7ad4d19d6d9ccd109114e3aa30c11346c6a675421f0091c9e659c538985"
+    },
+    "fx/bounty.back.png": {
+      "bytes": 224858,
+      "sha256": "ebc3470285bda837117d6a7cdca7d7808c8277ad08aa382a0335276d28bc6ea6"
+    },
+    "fx/bounty.front.png": {
+      "bytes": 132735,
+      "sha256": "bbc17a4bd143fede076ac8c13113d2fbed152fa25fce6069617d55bd709aca72"
+    },
+    "fx/festival.back.png": {
+      "bytes": 49494,
+      "sha256": "cb04de1f8c9165e340ff70ba7e7a4b05c6aa409e675046d7a13240b54fbff087"
+    },
+    "fx/festival.front.png": {
+      "bytes": 40945,
+      "sha256": "500331be8f081c007d887e5fee0a2d41ff7fe0a8331971547b1ab642746d74c2"
+    },
+    "fx/flare.strip.png": {
+      "bytes": 2753,
+      "sha256": "e5270bd0a827645c47d10b8ac9773039322de44fdf628646843692a65cf8d552"
+    },
+    "fx/frost.back.png": {
+      "bytes": 367365,
+      "sha256": "05110fbeca3c50c7eea2bd23f680ccd487bbc4b2574c741bfc0e4ad40035bb84"
+    },
+    "fx/frost.front.png": {
+      "bytes": 274888,
+      "sha256": "24e86e25f2c7cd373f908d30fd978e25d173eec03f47ddd845e60a52e4e62296"
+    },
+    "fx/koi.back.png": {
+      "bytes": 357075,
+      "sha256": "3a7f90675e9d0bbca0c2b3b019c505de1c3baf5d35e08941bf9463914c37d275"
+    },
+    "fx/koi.front.png": {
+      "bytes": 195802,
+      "sha256": "97bf00d822475ddfb0b0ff48861aea1d62be57bc876d13d19e40ec9d7bd1e027"
+    },
+    "fx/lotus.back.png": {
+      "bytes": 131223,
+      "sha256": "669140613f2ad2a88114d7d9b188c18015f1da8d554b06d0651e7bcc16030e81"
+    },
+    "fx/lotus.front.png": {
+      "bytes": 118757,
+      "sha256": "da9ff5e4320819bac00a91b2398e0a23a10e2c20c828fac42a095d842a7f6fd9"
+    },
+    "fx/morpho.back.png": {
+      "bytes": 126226,
+      "sha256": "2d11efb878f449efcdfce2285bf98f726c7dc8fce512747bec31d36007b6467f"
+    },
+    "fx/morpho.front.png": {
+      "bytes": 115788,
+      "sha256": "9909ab44c1054dffd385b374efb3dd47528c6d07cd6bf4feb8cbc2d7ed8ae1ae"
+    },
+    "fx/petals.back.png": {
+      "bytes": 269331,
+      "sha256": "153a8ce3a345c8deb1c140684a348147a60f225f795f3db5246bc516d89b0249"
+    },
+    "fx/petals.front.png": {
+      "bytes": 226648,
+      "sha256": "116a8657546ec74dab9e3a8293231ae21309253f8d50a3b7111cbc7926e3bc84"
+    },
+    "fx/quill.back.png": {
+      "bytes": 157382,
+      "sha256": "e2726f8c174600ee626e56c517a8593d52228cd5e29489933236406ef8857cb2"
+    },
+    "fx/rain.back.png": {
+      "bytes": 184592,
+      "sha256": "73dfc03a64ae20f7ce1a89e405d3b6dce81d848572ec38021fff22bb0f91ce83"
+    },
+    "fx/rain.front.png": {
+      "bytes": 147837,
+      "sha256": "edd106b4cefcd61cef8101228f2f58d642f87c9e6eae39b10021d74271a4d4be"
+    },
+    "fx/ripple.strip.png": {
+      "bytes": 6463,
+      "sha256": "45e7a6a4631c83bb57eb220359e9fc4a4151626b93f2e1a9ab88f58d5d4a7297"
+    },
+    "fx/spark.strip.png": {
+      "bytes": 1522,
+      "sha256": "68f11e23b7d9a48c73bdffd85ed2c5bc1d073fb8067c8118276ec0098d9b092a"
+    },
+    "fx/stream.back.png": {
+      "bytes": 70141,
+      "sha256": "46bb388c7f2537398966c2ee100fc573cf809686cc9349b7e5f3dcbe72bfecbf"
+    },
+    "fx/surge.back.png": {
+      "bytes": 324097,
+      "sha256": "ea65dc416c81bdf5e0686006ef65feff725e63958a5746df376683f877c24731"
+    },
+    "fx/surge.front.png": {
+      "bytes": 265806,
+      "sha256": "ed8d1567d92388615a798244e80c9495f481debac9aaf718985528b36a82087e"
+    },
+    "fx/surround.back.png": {
+      "bytes": 250115,
+      "sha256": "91a37d731f8ff3f1425b812c8cd01f32e337dbf3a78e7ddf52b486dcb644b68a"
+    },
+    "fx/surround.front.png": {
+      "bytes": 244454,
+      "sha256": "bb0a9c7c52e3ad2e4c87e54d6d9f940cfb872ae327c9fe533d630e701c38431f"
+    },
+    "capes/polar.png": {
+      "bytes": 4230,
+      "sha256": "674733c7655037d88221e0f7e92028d528cf31015b0325bece3a3adacf939dc8"
+    },
+    "capes/polar.strip.png": {
+      "bytes": 93878,
+      "sha256": "2877b827e8c93fdeb52f36ed2912de0aa375c06b4078929df2dab72804d80631"
+    },
+    "capes/ember.png": {
+      "bytes": 3334,
+      "sha256": "df236f26cf75361a0961e9cc24861c7d54b84703c9e354893260bf767f52258f"
+    },
+    "capes/ember.strip.png": {
+      "bytes": 58959,
+      "sha256": "afc2ff4bb80eb00ec69605feac6d893f4c1fd5f1462d2b11d79db2af10768bb0"
+    },
+    "capes/equinox.png": {
+      "bytes": 3280,
+      "sha256": "7c3ff35dd45c8bd46f94a64ec7ecba3b64583d27087a6c6bf62f11782a59a3bc"
+    },
+    "capes/equinox.strip.png": {
+      "bytes": 64789,
+      "sha256": "470af06fff206aa104e8f504fab569e8e6ad2513eaa4f8227879c2ec9803f503"
+    },
+    "capes/torii.png": {
+      "bytes": 3311,
+      "sha256": "ad50e29e9773781bb3472f22261c0f4f04bda1342f8e587881934dd96ab23a2e"
+    },
+    "capes/summit.png": {
+      "bytes": 3454,
+      "sha256": "aaa5106f8d62c512e752f145ac511a6f1c644a73185df0120dead98d5863284c"
+    },
+    "capes/grove.png": {
+      "bytes": 3361,
+      "sha256": "b85fefa798fc6587139d780c1fa3e7bd7e1d1a2b67aa10392f1ab6d7895298e6"
+    },
+    "capes/grove.strip.png": {
+      "bytes": 69788,
+      "sha256": "7d0dc8642ca6dda77de72a973286e0c6db153b64e4b8c20d2abc7de5d688f396"
+    },
+    "capes/raven.png": {
+      "bytes": 3198,
+      "sha256": "df3deab698764f1cf039e7e0641e5ad944a9da0278d0f38cfe41f3f0a6db2666"
+    },
+    "capes/shogun.png": {
+      "bytes": 3531,
+      "sha256": "1214c50a29399dc5b9fc0aba2bbe387f1637b3bc3e3644c54e448f5bc068a65a"
+    },
+    "capes/reef.png": {
+      "bytes": 4682,
+      "sha256": "ef3834aac627582655841e10367aee299a9aa3e63623e28fc52a2a310ffa498f"
+    },
+    "capes/reef.strip.png": {
+      "bytes": 106367,
+      "sha256": "d65b500ff4a8ebb47c08192f8b7d522783c550a243ed86146122726fe7d3d082"
+    },
+    "capes/bloom.png": {
+      "bytes": 4673,
+      "sha256": "3f750fe0a10d06dd86e25de7bc36adcf945faa0b034e1deeed9748bcc4b818da"
+    },
+    "capes/bloom.strip.png": {
+      "bytes": 83655,
+      "sha256": "b81371ef562190fcc1d04a95f353ae059229bb579b370216784e65c3ee302878"
+    },
+    "capes/atlas.png": {
+      "bytes": 4227,
+      "sha256": "a92f4f152f5fcd5fe25caa3881d51047cff152f3556e83dbe0c46d7742b58791"
+    },
+    "capes/breakers.png": {
+      "bytes": 4678,
+      "sha256": "725cef7bf91d5cb021f9ccc42dfa23224cf608c5b6fc5b0858053d779af68b4e"
+    },
+    "models/guard.json": {
+      "bytes": 42080,
+      "sha256": "6a538b1972b764fb5638ca904943f7a5a4ccdcfb23f9a60b4e69285039b92848"
+    },
+    "models/guard.png": {
+      "bytes": 1218,
+      "sha256": "a0a7834380cf9afb79024face67f5654b0782059feda63067e0f191cd3f5c401"
+    },
+    "models/bastion.json": {
+      "bytes": 23738,
+      "sha256": "69805e6ef3576b8946cf794c988ed9b0e9a33dd86c19f825bd6d6a4d11c14788"
+    },
+    "models/bastion.png": {
+      "bytes": 1233,
+      "sha256": "5230152b043e09c6d066a733ef11b37ad3623dc0cb06ed02d2db4315f30eb27b"
+    },
+    "models/sol.json": {
+      "bytes": 41504,
+      "sha256": "95be9ff04ea26b6b2da46c179bef9cb602192a3026b53b7a5d6e904da0e905af"
+    },
+    "models/sol.png": {
+      "bytes": 1273,
+      "sha256": "05da85f52941acd421acd25423f9574f9c5fd5b512ff425a01ebd23ca3ced01a"
+    },
+    "models/sakura.json": {
+      "bytes": 52610,
+      "sha256": "72ba8b13feb2177b21c7a96c1f560c4c0610a3aee8d497a573caaf3582b75a16"
+    },
+    "models/sakura.png": {
+      "bytes": 1248,
+      "sha256": "c405173ac4ef1dd8f69d5f01b53526c2767fb7384e717fda2f80be6619ca7ec7"
+    },
+    "models/rover.json": {
+      "bytes": 36233,
+      "sha256": "9671aba8bb7338d38d3e262e7f769240de909ffad36dbf51bf3d7da240ff52c3"
+    },
+    "models/rover.png": {
+      "bytes": 1081,
+      "sha256": "af9f0a56e9b4e7cdbe55ee363141d1a1ddcd36ffc5a59f1d7a82eaf53588a359"
+    },
+    "models/courier.json": {
+      "bytes": 33507,
+      "sha256": "40e3fbfe2c56be785acdc089a6c05adfab43057090ac8e79cc16d55d96f1747c"
+    },
+    "models/courier.png": {
+      "bytes": 1197,
+      "sha256": "5b0246fdcb0a523062710fc39933d87656625060dae3cbcea1e8080a377ff29c"
+    },
+    "models/fern.json": {
+      "bytes": 39075,
+      "sha256": "0421a3a020c0637f1ed881ef3dd16de8d9daede1041f31c7f78ba9970ac83146"
+    },
+    "models/fern.png": {
+      "bytes": 1237,
+      "sha256": "11a8d675690efdf8dba65f9b9f34b47114961b00ecce8a7cdb109d2c928bb043"
+    },
+    "models/radio.json": {
+      "bytes": 37940,
+      "sha256": "fe9b97eb4fe043a98224a47094aeee4f426939376604ed8c315594a3f526f763"
+    },
+    "models/radio.png": {
+      "bytes": 1078,
+      "sha256": "23e9119c796ff8f83cd2f1b079632c3dcb54fbcba225e75b307132173d0b768b"
+    },
+    "models/diadem.json": {
+      "bytes": 40774,
+      "sha256": "793ff941f0feeaf3f262b6d81000aff79b5c2c4ad76d501a0e672a45b59e25de"
+    },
+    "models/briar.json": {
+      "bytes": 54388,
+      "sha256": "d673caa83c06e426cf4904c704cc1be268b90669fd85399cbe35398c8d428118"
+    },
+    "models/ivory.json": {
+      "bytes": 47543,
+      "sha256": "24cf961bb7f8ceee3ac0767caab282220220ca78535a4b7f806f41f2bd11592e"
+    },
+    "models/dusk.json": {
+      "bytes": 47541,
+      "sha256": "d1533d4eaec902d9c370ac1704db45bc8cb661ee98631c84f75acd181e6edc43"
+    },
+    "models/saturn.json": {
+      "bytes": 37910,
+      "sha256": "5796fa3abbcb172207f58acb4d46a12275627ebf5def3004be9de52e63078d68"
+    },
+    "models/umbra.json": {
+      "bytes": 65912,
+      "sha256": "29ab80afde572b4c84fff133c56893eee1378e40deae055e665be1911e899c3e"
+    },
+    "models/wisp.json": {
+      "bytes": 24936,
+      "sha256": "0261952f9e0db45f134609f3bb96b3a9cbc7a0a7ba2f8e677c950f5385557c77"
+    },
+    "models/prism.json": {
+      "bytes": 22040,
+      "sha256": "f2336883bd4dba87a35493513ef243ebea7578123d5d32b145e6d7578edd8606"
+    },
+    "models/cub.json": {
+      "bytes": 24456,
+      "sha256": "4622b3a114eab4bf5ceaf0c59d9f3aef617a6ef13cecae0dc6e0ef1d510926ee"
+    },
+    "models/kitsune.json": {
+      "bytes": 26286,
+      "sha256": "48519dee369ca2ddf817ec2cd92bd1c1d58de9770bd49ee62c9757969d5a3187"
+    },
+    "models/owlet.json": {
+      "bytes": 25538,
+      "sha256": "7b6389eea39dfacc617b90ad13074d3051abbb80d92ca43d91c907346e62465d"
+    },
+    "models/oni.json": {
+      "bytes": 14738,
+      "sha256": "131cc4a8642fcbb84e306ca11b71ccee48c29d5b85b112eb0b8a39c878ea6404"
+    },
+    "models/visor.json": {
+      "bytes": 8131,
+      "sha256": "df389ce728bdd2212d430a61b1363dc9658ea2c904cff9148d970ede2a18506f"
+    },
+    "models/band.json": {
+      "bytes": 5576,
+      "sha256": "a1f24a247c04f5e3c77d8eb4234fa70d05f1ec661eec37065aea946fa3d40459"
+    },
+    "models/guardian.json": {
+      "bytes": 387209,
+      "sha256": "d3a1a249750d28c6e0473a4f7c45fa45386ff60416d1d68f1ba28f7be9603b14"
+    }
+  },
+  "categories": {
+    "cape": "Capes",
+    "wings": "Wings",
+    "head": "Hats",
+    "face": "Masks",
+    "pet": "Pets",
+    "companion": "Companions",
+    "orbit": "Orbits",
+    "aura": "Auras",
+    "trail": "Trails",
+    "particles": "Particle Effects",
+    "kill": "Kill Effects",
+    "celebration": "Victory Effects",
+    "emote": "Emotes",
+    "shield": "Shields",
+    "back": "Backpacks",
+    "accessory": "Accessories"
+  },
+  "parameters": {
+    "speed": [
+      0,
+      3,
+      0.05,
+      1
+    ],
+    "size": [
+      0.5,
+      1.5,
+      0.05,
+      1
+    ],
+    "intensity": [
+      0,
+      1,
+      0.05,
+      1
+    ],
+    "radius": [
+      0.5,
+      1.5,
+      0.05,
+      1
+    ],
+    "density": [
+      0,
+      1,
+      0.05,
+      1
+    ]
+  },
+  "bundles": [
+    {
+      "id": "set.crimson",
+      "name": "Crimson",
+      "discount": 20,
+      "items": [
+        "rb.cardinal",
+        "rb.cinder",
+        "rb.spark"
+      ]
+    },
+    {
+      "id": "set.lunar",
+      "name": "Lunar Tide",
+      "discount": 15,
+      "items": [
+        "rb.tide",
+        "rb.vesper",
+        "rb.ripple"
+      ]
+    },
+    {
+      "id": "set.highland",
+      "name": "Highland",
+      "discount": 20,
+      "items": [
+        "rb.alpine",
+        "rb.halo",
+        "rb.pip"
+      ]
+    }
+  ]
+}
