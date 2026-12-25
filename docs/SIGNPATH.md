@@ -1,16 +1,16 @@
 # SignPath Foundation application checklist
 
-Current status: local snapshot, no application submitted. This document records prerequisites. Read the [current terms](https://signpath.org/terms) and [GitHub integration](https://docs.signpath.io/trusted-build-systems/github).
+Current status: [public launcher sources](https://github.com/ReBack-Client/launcher), signing disabled. This document records prerequisites. Read the [current terms](https://signpath.org/terms) and [GitHub integration](https://docs.signpath.io/trusted-build-systems/github).
 
-## Before making the launcher public
+## Eligibility and distribution review
 
 - Confirm that every author agrees to MIT redistribution of their launcher contributions. Verify rights to all artwork, previews, fonts, icons and branding. Replace or remove anything without compatible rights. Keep the third-party notices. The separate game code and binary must stay outside the source tree, build, signing requests and installer.
 - Confirm the privacy policy with the service operator. Verify actual recipients, retention, support contact and third-party policies. Test the installer with both choices and both language settings. Confirm that registration, presence, session restoration and diagnostics respect that choice.
 - Ask the Foundation to evaluate the external proprietary game, including common ownership, online store and Play behavior. Do not conceal this relationship. Get a written eligibility decision before enabling signing. If rejected, keep signing disabled and discuss alternatives directly with SignPath.
 
-## Once the repository is public
+## Repository and release requirements
 
-- Create a standalone launcher repository with full visible development going forward. Enable MFA for all project members. Protect the main branch and release tags. Require independent reviews, prevent self-approval and restrict direct pushes. Document the real people or teams with write, review and signing roles in SIGNING.md and on the official site.
+- Keep launcher development visible in this standalone repository. Enable MFA for all project members. Protect the main branch and release tags. Require independent reviews, prevent self-approval and restrict direct pushes. Document the real people or teams with write, review and signing roles in SIGNING.md and on the official site.
 - Establish public reviewable maintenance and a verifiable release history. Publish the exact launcher-only version for review and record the commit, workflow run, installer SHA-256 and public download URL. Do not relabel an older bundled game installer. Confirm that the program version is supported by the signed game manifest.
 - Put a section titled **Code signing policy** on the project home page and on the download/release page. Include an accessible link to the policy, team roles, privacy policy and independent game disclosure. Keep the pre-approval wording until actually accepted.
 - Complete the [Foundation application](https://signpath.org/apply). Include the public project, license, privacy policy, team, release page and build links. The Foundation can require changes or decline the application. This workflow cannot grant a certificate.
