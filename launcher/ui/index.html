@@ -10,7 +10,9 @@
 <link rel="stylesheet" href="boot.css">
 <link rel="stylesheet" href="support.css">
 <link rel="stylesheet" href="shop.css">
+<link rel="stylesheet" href="advent.css">
 <link rel="stylesheet" href="microsoft.css">
+<link rel="stylesheet" href="pier.css">
 </head>
 <body>
 <section id="boot" aria-label="Reback Client">
@@ -18,8 +20,8 @@
     <button id="boot-min" type="button" aria-label="Свернуть"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
     <button id="boot-close" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
   </div>
+  <div class="boot-logo"><img src="rb.webp" alt="" width="144" height="99" fetchpriority="high"><strong>ReBack</strong></div>
   <div class="boot-center">
-    <div class="boot-logo"><img src="rb.webp" alt="" width="90" height="62"><strong>Reback Client</strong></div>
     <div class="boot-line"><span id="boot-step" role="status" aria-live="polite">Запускаем лаунчер…</span><span id="boot-meter"></span></div>
     <div id="boot-track" role="progressbar" aria-labelledby="boot-step"><i></i></div>
     <p id="boot-note" role="status"></p>
@@ -28,10 +30,7 @@
   <button id="boot-log" type="button"><span lang="ru">Логи для поддержки</span><span lang="en">Support logs</span></button>
 </section>
 <main id="app" aria-label="Reback Client" inert>
-<canvas aria-hidden="true" id="screen"></canvas>
-<div id="drag" aria-hidden="true"></div>
 <div id="controls"></div>
-<div id="online" hidden><span id="online-label"></span><strong id="online-total"></strong></div>
 <aside id="warning" hidden role="alert">
   <span class="warning-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 8v5m0 3v.1M7.9 2.8h8.2l5.1 5.1v8.2l-5.1 5.1H7.9l-5.1-5.1V7.9Z"/></svg></span>
   <div><div class="warning-head"><strong id="warning-title"></strong><span id="warning-code" hidden></span></div>
@@ -117,6 +116,8 @@
 <script src="model-depth.js"></script>
 <script src="fitting.js"></script>
 <script src="shop.js"></script>
+<dialog id="advent" aria-labelledby="advent-title"></dialog>
+<script src="advent.js"></script>
 <dialog id="microsoft" aria-labelledby="ms-title"></dialog>
 <script src="microsoft.js"></script>
 <script src="app.js"></script>

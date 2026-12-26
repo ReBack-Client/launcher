@@ -3,12 +3,12 @@ const Hub=(()=>{
   const stories=[];
   const modes=['access','login','signup','account','settings','signout','news','article'];
   function initial(){
-    return {account:null,remember:true,read:[],story:0,origin:'home',destination:'',
+    return {account:null,remember:true,read:[],story:0,origin:'home',destination:'',settings:{tray:true,notifications:true},
       form:{},feedback:'',focusNext:'',pending:false,running:false};
   }
   const user=s=>s.account;
   function open(s,m){
-    s.form={};s.mode=!user(s)&&!['login','signup','access'].includes(m)?'access':m;s.invalid=s.feedback=s.hover=s.focus=s.focusNext=s.notice='';
+    s.form={};s.mode=!user(s)&&!['login','signup','access','settings'].includes(m)?'access':m;s.invalid=s.feedback=s.hover=s.focus=s.focusNext=s.notice='';
     s.draftProfile=null;s.drag=null;
     s.yaw=m==='store'?Math.PI-.33:-.465;
     if(m==='signup'||m==='login')s.focusNext='handle';
@@ -21,12 +21,13 @@ const Hub=(()=>{
     const u=user(s),m=s.mode;
     if(k==='back'){
       if(m==='login'||m==='signup')open(s,'access');
-      else if(m==='signout'||m==='settings')open(s,'account');
+      else if(m==='settings')open(s,s.settingsOrigin||'home');
+      else if(m==='signout')open(s,'account');
       else if(m==='article'&&s.origin==='news')open(s,'news');
       else open(s,'home');
       return true;
     }
-    if(k==='settings'&&u){open(s,'settings');return true}
+    if(k==='settings'){s.settingsOrigin=m;open(s,'settings');return true}
     if(k==='account'){if(!u)access(s);else open(s,'account');return true}
     if(k==='news'){open(s,'news');return true}
     if(k==='store'){

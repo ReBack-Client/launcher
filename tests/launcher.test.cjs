@@ -64,3 +64,22 @@ test('all signing targets use the project name and release version',()=>{
   assert(!nsis.includes('Reback-Client.exe'));
   assert.equal(require('../package.json').license,'MIT');
 });
+
+test('the public build contains every launcher page dependency and wardrobe texture',()=>{
+  const files=new Set(require('../tools/inputs.json'));
+  const entry=fs.readFileSync('launcher/ui/index.html','utf8');
+  const main=fs.readFileSync('launcher/main.cjs','utf8');
+  const assets=Array.from(entry.matchAll(/(?:src|href)="([\w.-]+\.(?:css|js|webp|png|ttf))"/g),m=>m[1]);
+  assert(assets.includes('pier.css'));
+  for(const name of assets){
+    assert(files.has('launcher/ui/'+name),name);
+    assert(main.includes("'"+name+"'"),name);
+  }
+  const catalog=require('../public/cosmetics/v2/catalog.json');
+  for(const [name,meta] of Object.entries(catalog.files)){
+    if(!name.endsWith('.png'))continue;
+    const asset='public/cosmetics/v2/'+name;
+    assert(files.has(asset),asset);
+    assert.equal(sha(fs.readFileSync(asset)),meta.sha256,asset);
+  }
+});

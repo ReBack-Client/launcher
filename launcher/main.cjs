@@ -140,9 +140,9 @@ function start() {
   partition.setPermissionRequestHandler((_wc,_permission,callback)=>callback(false));
   partition.setPermissionCheckHandler(()=>false);
   partition.on('will-download',event=>event.preventDefault());
-  const files=new Map(['index.html','style.css','bold.ttf','regular.ttf','background.png','snow.webp','rb.webp',
+  const files=new Map(['index.html','style.css','pier.css','lake.png','winter.webp','kestrel.webp','bold.ttf','regular.ttf','background.png','snow.webp','rb.webp',
     'microsoft.js','microsoft.css','boot.js','boot.css','support.js','support.css','shop.js','shop.css','model-depth.js','fitting.js',
-    'character.js','hub.js','panels.js','render.js','app.js','language.js'].map(name=>[
+    'character.js','hub.js','panels.js','render.js','app.js','language.js','advent.js','advent.css'].map(name=>[
       'reback://launcher/'+name,pathToFileURL(path.join(__dirname,'ui',name)).href
     ]));
   partition.protocol.handle('reback',req=>{
@@ -228,7 +228,7 @@ function start() {
   bind('startup',async()=>{
     if(!onlineAllowed&&!local){
       return {news,minecraftLogin:false,language:account.language(),offline:true,user:null,saved:[],
-        running:false,clientVersion:currentBuild().version,networkDisabled:true};
+        running:false,clientVersion:currentBuild().version,networkDisabled:true,settings:account.settings()};
     }
     const finish=measure('launcher.ready');
     record('startup',{result:'start'});
@@ -246,7 +246,7 @@ function start() {
     const offline=state.error==='offline'||(!state.user&&config.error==='offline');
     finish(offline?'offline':updateFailed?'updateFailed':'ok',{build:currentBuild().version});
     return {...state,offline,news:config.news?.length?config.news:news,updateFailed,running:game.running(),clientVersion:currentBuild().version,
-      language:account.language(),minecraftLogin:!!require('../package.json').microsoftClientId && config.minecraftLogin===true};
+      settings:account.settings(),language:account.language(),minecraftLogin:!!require('../package.json').microsoftClientId && config.minecraftLogin===true};
   },true);
   win.on('focus',()=>checkRelease());
   require('electron').powerMonitor.on('resume',()=>checkRelease());
@@ -262,7 +262,10 @@ function start() {
   bind('locale',account.locale);
   bind('shop',d=>store.handle(d));
   bind('shop-close',()=>{if(playing)win.hide()});
-  bind('skin',()=>readSkin(account.nickname()));
+  bind('skin',slot=>{
+    const profile=account.skinProfile(slot);
+    return readSkin(profile?.name,profile);
+  });
   const withOnline=fn=>async(...args)=>{const result=await fn(...args);if(!result.error)updateOnline();return result};
   let deviceUntil=0;
   app.once('will-quit',()=>{account.cancelMicrosoft();require('./minecraft.cjs').stop()});
@@ -287,6 +290,8 @@ function start() {
   bind('remember',v=>!operation&&!game.running()&&account.remember(v));
   bind('diagnostics',value=>!game.running() && account.setStats(value));
   bind('logout',withOnline(()=>game.running()?{error:'busy'}:account.logout()),true);
+  bind('launcher-option',v=>account.setOption(v?.key,v?.value));
+  bind('copy-build',()=>{require('electron').clipboard.writeText('ReBack '+app.getVersion()+' · Minecraft 1.8.9 · '+currentBuild().version+' · Windows x64');return true});
   bind('save',account.save);
   bind('game',async(command,name)=>{
     if(command!=='play'&&command!=='update')return 'invalid';
@@ -310,7 +315,7 @@ function start() {
   });
   win.on('close',event=>{
     if(game.running()){event.preventDefault();send('shop-dismiss');win.hide();return}
-    if((onlineAllowed||local)&&notices.hide()){
+    if((onlineAllowed||local)&&account.settings().tray&&notices.hide()){
       event.preventDefault();
       if(checkedStartup)updateOnline();
       return;

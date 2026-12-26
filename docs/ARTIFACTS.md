@@ -4,13 +4,13 @@ These are constraints to set in the SignPath project. The administrator must con
 
 ## identity
 
-Input: GitHub artifact unsigned-helper. One ZIP entry at the root, reback-identity.exe. Require ProductName Reback Launcher, ProductVersion 0.3.16, FileVersion 0.3.16 and Windows PE x64 MSVC or customized Electron executable. Apply timestamped Authenticode to this file and return the same single member. Reject sibling files, subfolders, wildcard signing of other executables and extra archives.
+Input: GitHub artifact unsigned-helper. One ZIP entry at the root, reback-identity.exe. Require ProductName Reback Launcher, ProductVersion 0.3.27, FileVersion 0.3.27 and Windows PE x64 MSVC or customized Electron executable. Apply timestamped Authenticode to this file and return the same single member. Reject sibling files, subfolders, wildcard signing of other executables and extra archives.
 ## launcher
 
-Input: GitHub artifact unsigned-app. One ZIP entry at the root, Reback.exe. Require ProductName Reback Launcher, ProductVersion 0.3.16, FileVersion 0.3.16 and Windows PE x64 MSVC or customized Electron executable. Apply timestamped Authenticode to this file and return the same single member. Reject sibling files, subfolders, wildcard signing of other executables and extra archives.
+Input: GitHub artifact unsigned-app. One ZIP entry at the root, Reback.exe. Require ProductName Reback Launcher, ProductVersion 0.3.27, FileVersion 0.3.27 and Windows PE x64 MSVC or customized Electron executable. Apply timestamped Authenticode to this file and return the same single member. Reject sibling files, subfolders, wildcard signing of other executables and extra archives.
 ## setup
 
-Input: GitHub artifact unsigned-setup. One ZIP entry at the root, Reback-Setup-0.3.16.exe. Require ProductName Reback Launcher, ProductVersion 0.3.16, FileVersion 0.3.16 and Windows PE x64 target installation (NSIS stub may be PE32). Apply timestamped Authenticode to this file and return the same single member. Reject sibling files, subfolders, wildcard signing of other executables and extra archives.
+Input: GitHub artifact unsigned-setup. One ZIP entry at the root, Reback-Setup-0.3.27.exe. Require ProductName Reback Launcher, ProductVersion 0.3.27, FileVersion 0.3.27 and Windows PE x64 target installation (NSIS stub may be PE32). Apply timestamped Authenticode to this file and return the same single member. Reject sibling files, subfolders, wildcard signing of other executables and extra archives.
 
 Check the protected tag version against the version resource of each target. All three are built from the same commit, in one GitHub Actions run. Narrow the setup filename rule to the exact version before each request. Require manual approval for each of the three configuration slugs, never an auto-sign policy. Monitor for missing timestamps, certificate rotation, mismatched provenance or a wrong helper digest. Verify all embedded Electron and Rust notices, and retain SHA-256 hashes of the release inputs.
 

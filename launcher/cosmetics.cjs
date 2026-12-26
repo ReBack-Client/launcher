@@ -54,6 +54,18 @@ function bridge(account,userData,openPayment=url=>require('electron').shell.open
   }
   async function handle(d){
     if(!d)return {error:'invalid'};
+    if(d.action==='advent'||d.action==='advent-claim'){
+      const owner=account.owner();
+      if(!owner)return {error:'unauthorized'};
+      const claim=d.action==='advent-claim';
+      if(claim&&(typeof d.day!=='string'||!/^\d{4}-\d\d-\d\d$/.test(d.day)||
+        (d.item!=null&&!catalog.items.some(i=>i.id===d.item&&i.access==='paid'))))return {error:'invalid'};
+      const data=await account.cosmetics(claim?{action:d.action,day:d.day,item:d.item}:{action:d.action});
+      if(owner!==account.owner())return {error:'unauthorized'};
+      if(!data.active||!Array.isArray(data.choices))return data;
+      const available=new Set(data.choices);
+      return {...data,items:catalog.items.filter(i=>available.has(i.id)),shapes:d.preview&&available.size?shapes:null,parameters:catalog.parameters};
+    }
     if(d.action==='sync'){
       // Polling a shop must not write profile files or run first-start migration.
       const owner=account.owner();
@@ -88,8 +100,8 @@ function bridge(account,userData,openPayment=url=>require('electron').shell.open
       if(custom&&(!Array.isArray(custom)||custom.length!==11||!prefs.durations&&!d.frames))return {error:'invalid'};
       if(d.frames&&(!(d.frames instanceof Uint8Array)||!Array.isArray(d.durations)||d.durations.length>120||!d.durations.length||
         !d.durations.every(x=>Number.isSafeInteger(x)&&x>=10&&x<=60000)||d.frames.length!==d.durations.length*10240))return {error:'invalid'};
-      const body={action:'save',active:active.filter(r=>r!==custom),revision,published,favorites};
-      if(Buffer.byteLength(JSON.stringify(body))>2000)return {error:'invalid'};
+      const body=saveBody(active.filter(r=>r!==custom),revision,published,favorites);
+      if(!body)return {error:'invalid'};
       const owner=account.owner();
       const result=await account.cosmetics(body);
       if(account.owner()!==owner)return {error:'unauthorized'};
@@ -121,4 +133,20 @@ function bridge(account,userData,openPayment=url=>require('electron').shell.open
   }
   return {handle,sync,directory};
 }
-module.exports={bridge};
+// Keep ordinary saves compatible. A full wardrobe can exceed the 2 KB proxy
+// limit. Send stable names without the repeated namespace, never item indices.
+function saveBody(active,revision,published,favorites){
+  const body={action:'save',active,revision,published,favorites};
+  if(Buffer.byteLength(JSON.stringify(body))<=2000)return body;
+  if(!favorites.length||favorites.length>catalog.items.length||
+     !favorites.every(id=>typeof id==='string'&&/^(rb|legacy)\.[a-z0-9_-]+$/.test(id)))return;
+  body.favorites=favorites.map(id=>id.replace(/^rb\./,'')).join(',');
+  if(Buffer.byteLength(JSON.stringify(body))<=2000)return body;
+  // Keep the order and the actual IDs when even the compact list overflows.
+  const raw=Buffer.from(JSON.stringify([active,favorites]));
+  if(raw.length>16384)return;
+  const packed=require('node:zlib').deflateRawSync(raw).toString('base64url');
+  const small={action:'save',revision,published,packed};
+  if(Buffer.byteLength(JSON.stringify(small))<=2000)return small;
+}
+module.exports={bridge,saveBody};

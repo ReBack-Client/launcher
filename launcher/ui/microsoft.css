@@ -18,8 +18,10 @@
 #microsoft .ms-profile.current{border-color:#ff416780;background:#ef204515}
 #microsoft .ms-profile small,#microsoft .ms-label{display:block;color:#aab8cf;font-size:12px;margin-bottom:3px}
 #microsoft .ms-label{margin-top:18px}
-#microsoft .ms-avatar{display:grid;place-items:center;width:40px;height:40px;border-radius:9px;background:#344563}
-#microsoft .current .ms-avatar{background:#ee103c}
+#microsoft .ms-avatar{display:block;width:40px;height:40px;flex:none;border-radius:9px;image-rendering:pixelated}
+#microsoft .ms-row .ms-switch{display:flex;align-items:center;gap:10px;min-width:0}
+#microsoft .ms-switch .ms-avatar{width:30px;height:30px;border-radius:7px}
+#microsoft .ms-switch span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #microsoft .ms-tick{margin-left:auto;font-size:21px}
 #microsoft .current .ms-tick{color:#86e5bf}
 #microsoft .ms-row{display:flex;gap:12px;align-items:center}

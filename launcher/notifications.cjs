@@ -59,7 +59,7 @@ function notifications({app,shell,Tray,Menu,Notification},win,account,send,isPla
     if(exiting||win.isDestroyed())return;
     if(win.isFocused()&&win.isVisible()&&!win.isMinimized())return fallback();
     try{
-      if(!Notification.isSupported())return fallback();
+      if(account.settings?.().notifications===false||!Notification.isSupported())return fallback();
       const notice=new Notification({...message,icon});
       pending.add(notice);
       const release=()=>pending.delete(notice);

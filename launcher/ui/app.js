@@ -1,37 +1,26 @@
 'use strict';
 (() => {
   const $=id=>document.getElementById(id);
-  const win=$('app'), canvas=$('screen'), context=canvas.getContext('2d',{alpha:false});
+  const win=$('app');
   const controls=$('controls'),status=$('live'),picker=$('file');
   const s=Reback.initial();
   s.domInput=true;
   const pics={bg:new Image(),logo:new Image(),snow:new Image()};
-  const buttons=new Map();
-  let active=false,keyboard=false,frame=0,skinRequest=0,px=1,width=1280,height=800;
+
+  let active=false,keyboard=false,frame=0,skinRequest=0,px=1;
 
   let loadedSkin=0,allNews=[];
   async function refreshSkin(){
     const seq=++loadedSkin,profile=s.profiles[0];
-    const raw=await native.skin();
-    if(!raw||seq!==loadedSkin)return;
-    let data=raw.rgba;
-    if(raw.png){
-      const bitmap=await createImageBitmap(new Blob([raw.png],{type:'image/png'}));
-      const layer=document.createElement('canvas');
-      layer.width=bitmap.width;layer.height=bitmap.height;
-      const ctx=layer.getContext('2d',{willReadFrequently:true});
-      ctx.drawImage(bitmap,0,0);
-      data=ctx.getImageData(0,0,bitmap.width,bitmap.height).data;
-      bitmap.close();
-    }
-    if(seq!==loadedSkin||!data||![8192,16384].includes(data.length))return;
-    profile.skin={data,h:data.length/256,slim:raw.slim};
+    const skin=await Character.decodeSkin(await native.skin());
+    if(seq!==loadedSkin||profile!==s.profiles[0])return;
+    profile.skin=skin;
     if(s.mode==='edit'&&!s.changing)s.draftProfile={...profile};
     schedule();
   }
   function changeLanguage(lang){
     Lang.set(lang);
-    $('online-label').textContent=Lang.t('Онлайн');
+
     if(!$('warning').hidden&&lastWarning)warn(...lastWarning);
     paintRelease();
     Hub.stories.splice(0,Hub.stories.length,...allNews.map(n=>({...n,...n[Lang.current]})));
@@ -95,7 +84,7 @@
   laterButton.onclick=()=>{collapsed=true;showRelease();if(keyboard)chip.focus()};
   chip.onclick=()=>{collapsed=false;showRelease();if(keyboard)nowButton.focus()};
   nowButton.onclick=async()=>{
-    if(!release||s.pending||s.busy||s.running||phase==='installing'||$('microsoft').open||$('shop').open)return;
+    if(!release||s.pending||s.busy||s.running||phase==='installing'||$('microsoft').open||$('shop').open||$('advent').open)return;
     if(release.manual){collapsed=true;showRelease();return}
     const target=release;
     phase='installing';step='updates';percent=null;s.pending=true;
@@ -138,8 +127,7 @@
     rewardTimeout=setTimeout(()=>reward.hidePopover(),7500);
   });
   native.onOnline(total=>{
-    $('online').hidden=!Number.isSafeInteger(total);
-    $('online-total').textContent=String(total??'');
+    s.online=Number.isSafeInteger(total)?total:null;schedule();
   });
   native.onVersion(id=>{s.buildId=id;schedule()});
   const cancel=$('cancel-assets');
@@ -203,12 +191,13 @@
     const old=result.preferences?.players?.[0]?.cape;
     const cape=[1,2,3].includes(old)?old:0;
     s.profiles=[{name:s.licensed&&s.account?.minecraft?s.account.minecraft.name:name,look:0,cape}];
-    s.at=0;s.changing=false;
+    s.at=0;s.changing=false;s.localLook=null;
     s.read=Hub.stories.map(t=>t.id).filter(k=>result.preferences?.read?.includes(k));
     s.story=Math.max(0,Hub.stories.findIndex(t=>!s.read.includes(t.id)));
     s.remember=result.remember!==false;
     s.diagnostics=result.diagnostics===true;
     Hub.open(s,'home');
+    Advent.watch(s,schedule);
     if(result.error||result.warning)s.invalid=s.notice=messages[result.error||result.warning]||'';
     await refreshSkin().catch(()=>{});
   }
@@ -216,7 +205,8 @@
     const state=await native.startup();
     if(!Array.isArray(state?.news))throw Error('Startup unavailable');
     Boot.show('profile',null,state.language);
-    s.buildId=state.clientVersion;
+    s.buildId=state.clientVersion;s.launcherVersion=state.launcherVersion;
+    if(state.settings)s.settings=state.settings;
     allNews=state.news;s.minecraftLogin=state.minecraftLogin;
     changeLanguage(state.language);
     Lang.bind(lang=>{changeLanguage(lang);native.locale(lang)});
@@ -244,7 +234,7 @@
     if([...password].length<8||[...password].length>128||!password.trim())return 'Пароль · от 8 до 128 символов';
     if(s.mode==='signup'&&confirm!==password)return 'Пароли не совпадают';
   }
-  const shop=page=>Wardrobe.open({page,profile:s.profiles[0],logo:pics.logo,lang:Lang.current,onClose:()=>{
+  const shop=page=>Wardrobe.open({page,top:shell.top,profile:s.localLook||s.profiles[0],logo:pics.logo,lang:Lang.current,onClose:()=>{
     native.shopClose();schedule();
   }});
   native.onStore(shop);
@@ -253,6 +243,47 @@
     if(key==='min'||key==='close'){native.window(key);return}
     if(key==='support-log')return SupportLog.open();
     if(s.pending||s.busy)return;
+if(key==='copy-build'){
+      const copied=await native.copyBuild().catch(()=>false);
+      shell.toast(copied?Lang.t('Скопировано'):Lang.t('Ошибка приложения. Попробуй ещё раз.'));
+      return;
+    }
+    if(key==='details'||key==='about'){
+      s.detailsOrigin=key==='about'?'settings':s.mode;
+      s.mode='details';schedule();return;
+    }
+    if(s.mode==='details'&&['back','done'].includes(key)){
+      s.mode=s.detailsOrigin||'home';schedule();return;
+    }
+    if(key==='home'){
+      Hub.open(s,'home');schedule();return;
+    }
+    if(key==='edit'){
+      Reback.action(s,'edit');
+      if(s.localLook)s.draftProfile={...s.localLook};
+      s.changing=false;s.pose=0;s.rotate=false;schedule();return;
+    }
+    if(s.mode==='edit'){
+      if(key==='pose'||key==='rotate'){
+        if(key==='pose')s.pose=(s.pose+1)%3;else s.rotate=!s.rotate;
+        schedule();return;
+      }
+      if(/^look-[012]$/.test(key)){
+        ++skinRequest;s.draftProfile={...s.profiles[0],look:Number(key.slice(-1)),skin:null};
+        s.changing=true;s.invalid='';schedule();return;
+      }
+      if(key==='skin-apply'||key==='skin-live'){
+        s.localLook=key==='skin-live'?null:{...s.draftProfile};
+        ++skinRequest;Hub.open(s,'home');schedule();return;
+      }
+    }
+    if(key==='article-link'){
+      const target=Hub.stories[s.story]?.target;
+      if(['edit','account','version','store','locker','settings','advent'].includes(target))return execute(target);
+      return execute('home');
+    }
+
+    if(key==='advent')return Advent.open(s,pics.logo,schedule,()=>shop('locker'),shell.top);
     if(key==='store'||key==='locker')return shop(key);
     if(key==='file'){picker.value='';picker.click();return}
     const k=({backtop:'back',done:'back',discard:'back'})[key]||key;
@@ -286,6 +317,11 @@
           schedule();
           if(result.user&&dest==='store')shop('store');
         });
+      }else if(['tray','notifications'].includes(k)&&s.mode==='settings'){
+        s.pending=true;
+        const value=!s.settings[k];
+        if(!await native.option(k,value)){s.invalid=messages.storage;return}
+        s.settings[k]=value;s.invalid='';
       }else if(k==='diagnostics'&&s.mode==='settings'){
         s.pending=true;
         const enabled=!s.diagnostics;
@@ -300,7 +336,7 @@
       }else if(k==='play'||k==='update'){
         if(k==='play'&&!s.account){Hub.access(s,'play');return}
         if(s.running&&k==='play')return;
-        s.busy=k;s.notice='';s.checked=false;$('warning').hidden=true;schedule();
+        s.busy=k;s.notice=k==='update'?'Проверяем файлы…':'';s.checked=false;$('warning').hidden=true;schedule();
         const result=await native.game(k,s.profiles[0].name);
         if(result==='cancelled')return;
         if(typeof result==='string'&&result.startsWith('mc_')){
@@ -326,6 +362,7 @@
       s.invalid=s.notice='Ошибка приложения. Попробуй ещё раз.';
       if(s.mode==='home')warn(s.invalid);
     }finally{
+      if(s.notice==='Проверяем файлы…')s.notice='';
       s.pending=false;s.busy='';schedule();
     }
   }
@@ -334,14 +371,8 @@
   function reflow(){
     if(!active)return;
     const aw=document.documentElement.clientWidth,ah=document.documentElement.clientHeight;
-    const ratio=Math.max(.405,Math.min(aw/Math.max(1,ah),2.13));
-    const cssW=Math.min(aw,ah*ratio),cssH=cssW/ratio;
-    win.style.width=cssW+'px';win.style.height=cssH+'px';
-    const portrait=ratio<1.2;
-    width=portrait?575:800*ratio;height=portrait?575/ratio:800;
-    const res=Math.min(2.5,Math.max(1,window.devicePixelRatio||1),2680/cssW);
-    canvas.width=Math.round(cssW*res);canvas.height=Math.round(cssH*res);
-    px=cssW/width;schedule();
+    px=Math.min(aw/1280,ah/720);win.style.width=1280*px+'px';win.style.height=720*px+'px';
+    controls.style.transform='scale('+px+')';schedule();
   }
   const goBack=()=>execute(s.mode==='home'?'reset':'back');
   async function importSkin(file){
@@ -388,62 +419,16 @@
       if(e.key==='Home'||e.key==='Enter'||e.key===' '){e.preventDefault();execute('reset')}
     };
   }
-  function newControl(zone){
-    const id=zone.id,isText=zone.role==='textbox',el=document.createElement(isText?'input':'button');
-    el.dataset.key=id;
-    if(isText){
-      el.type=id==='handle'?'text':'password';el.autocomplete='off';el.spellcheck=false;el.autocapitalize='none';
-      el.maxLength=id==='handle'?16:256;el.value=s.form[id]||'';
-      el.oninput=()=>{s.form[id]=el.value;s.invalid='';schedule()};
-      el.onkeydown=e=>{
-        if(e.key==='Enter'&&!e.isComposing){
-          e.preventDefault();
-          if(id==='handle')buttons.get('password')?.focus();
-          else if(id==='password'&&s.mode==='signup')buttons.get('confirm')?.focus();
-          else execute('submit');
-        }
-      };
-    }else if(id==='model')attachModel(el);
-    else{el.type='button';el.onclick=()=>execute(id)}
-    el.onpointerenter=()=>{if(s.hover!==id){s.hover=id;schedule()}};
-    el.onpointerleave=()=>{if(s.hover===id){s.hover='';schedule()}};
-    el.onfocus=()=>{s.focus=keyboard||isText?id:'';schedule()};
-    el.onblur=()=>{if(s.focus===id){s.focus='';schedule()}};
-    controls.appendChild(el);buttons.set(id,el);
-    return el;
-  }
-  function sync(regions){
-    for(const [id,el] of buttons)if(!regions.some(r=>r.id===id)){el.remove();buttons.delete(id)}
-    for(const r of regions){
-      const fresh=!buttons.has(r.id);
-      const el=buttons.get(r.id)||newControl(r);
-      el.style.left=r.x*px+'px';el.style.top=r.y*px+'px';
-      el.style.width=r.w*px+'px';el.style.height=r.h*px+'px';
-      el.setAttribute('aria-label',r.label);
-      el.disabled=!!s.pending&&!['min','close'].includes(r.id);
-      if(r.role==='textbox'&&r.id!=='input'){
-        el.style.fontSize=Math.max(16,r.h*px*.367)+'px';
-        const v=s.form[r.id]||'';
-        if(el.value!==v)el.value=v;
-        if(s.focusNext===r.id){s.focusNext='';el.focus({preventScroll:true});if(r.id!=='otp')el.select()}
-      }
-      if(r.id==='model'){
-        const v=((Math.round(s.yaw*180/Math.PI)%360)+360)%360;
-        el.setAttribute('aria-valuenow',String(v));
-      }
-    }
-    const msg=s.invalid||s.feedback||s.notice||'';
-    if(status.textContent!==Lang.t(msg))status.textContent=Lang.t(msg);
-  }
+  const shell=Pier.mount({s,controls,execute,attachModel,importSkin,schedule,pics});
   function draw(t){
     frame=0;if(!active)return;
-    context.setTransform(canvas.width/width,0,0,canvas.height/height,0,0);
-    sync(Reback.render(context,s,pics,width,height));
+    shell.draw(t);
+    const msg=Lang.t(s.invalid||s.feedback||s.notice||'');if(status.textContent!==msg)status.textContent=msg;
     if(Boot.visible)Boot.finish();
     showRelease();
   }
   window.addEventListener('keydown',e=>{
-    if($('shop').open||$('support-log').open||$('microsoft').open)return;
+    if($('shop').open||$('support-log').open||$('microsoft').open||$('advent').open)return;
     keyboard=true;if(e.key==='Escape'&&!e.defaultPrevented){
       e.preventDefault();
       if(!note.hidden&&['ready','failed'].includes(phase))laterButton.click();
@@ -454,7 +439,7 @@
   document.addEventListener('pointerdown',()=>{keyboard=false},{capture:true});
   window.addEventListener('resize',reflow);
   const fileLoad=(img,uri)=>new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=uri});
-  Promise.all([initialize(),fileLoad(pics.bg,'background.png'),fileLoad(pics.logo,'rb.webp'),fileLoad(pics.snow,'snow.webp'),
+  Promise.all([initialize(),fileLoad(pics.bg,'lake.png'),fileLoad(pics.logo,'rb.webp'),fileLoad(pics.snow,'snow.webp'),
     document.fonts.load('400 24px RbInter'),document.fonts.load('700 28px RbInter')]).then(()=>{
     active=true;reflow();
   }).catch(Boot.fail);

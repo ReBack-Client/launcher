@@ -16,14 +16,18 @@ function localFile(base,parts,limit){
     if(stat.isFile()&&stat.size<=limit)return fs.readFileSync(target);
   }catch{}
 }
-function selected(base,name){
+function selected(base,name,profile){
   if(!validNick(name))return;
   try{
     // Outfit IDs are 64-bit nanosecond timestamps. Do not round them to JS numbers.
     const data=JSON.parse(localFile(base,['interface.json'],4_194_304).toString('utf8'),
       (_,v,ctx)=>typeof v==='number'&&!Number.isSafeInteger(v)?ctx.source:v);
     const key=name.toLowerCase();
-    const look=Object.keys(data.closet||{}).length ? data.closet[key] : data.look;
+    // The game stores the outfit by ReBack owner, and online textures by game name.
+    const uuid=profile?.id?.replaceAll('-','').toLowerCase();
+    const owner=validNick(profile?.owner)?profile.owner.toLowerCase():key;
+    const saved=/^[a-f0-9]{32}$/.test(uuid)?data.closet?.['rb_'+uuid]:undefined;
+    const look=Object.keys(data.closet||{}).length ? saved??data.closet[owner]??[127,0,0] : data.look??[127,0,0];
     if(!Array.isArray(look))return;
     const [,source,arms,stamp=0]=look;
     const slim=arms===2;
@@ -43,8 +47,8 @@ function selected(base,name){
 function skinReader(root,appData){
   const base=path.join(root,'client');
   const defaults=new Map();
-  return async name=>{
-    const choice=selected(base,name)||{model:'steve',slim:false};
+  return async (name,profile)=>{
+    const choice=selected(base,name,profile)||{model:'steve',slim:false};
     if(choice.rgba)return choice;
     try{
       if(!defaults.has(choice.model)){

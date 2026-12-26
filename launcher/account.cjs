@@ -104,6 +104,14 @@ function accounts(directory, safeStorage, devPort, invoke, onlineAllowed=true) {
     user=u;
   }});
   const locale = lang => ['ru','en'].includes(lang)?write('language',{lang}):false;
+  function settings(){
+    const prefs=read('launcher-settings');
+    return {tray:prefs?.tray!==false,notifications:prefs?.notifications!==false};
+  }
+  function setOption(key,value){
+    return ['tray','notifications'].includes(key)&&typeof value==='boolean'&&
+      write('launcher-settings',{...settings(),[key]:value});
+  }
   function language(){
     const saved=read('language')?.lang;
     if(saved==='uk')locale('ru');
@@ -258,6 +266,14 @@ function accounts(directory, safeStorage, devPort, invoke, onlineAllowed=true) {
   }
   return {cancelMicrosoft:ms.cancel,
     hasPresence:()=>!!user||!!ms.waitingToken(),renewBadge,cosmetics,migrateCape,owner:()=>user?.id,startup,authenticate,remember,logout,refresh,save,launch,minecraft,locale,presence,statsOwner,setStats,reportStats,nickname:()=>user?.nickname,
-    language,config:()=>request('config')};
+    skinProfile(slot){
+      const current=slot===undefined||slot==='reback'||slot==='microsoft';
+      const row=current?user:roster().find(r=>r.id===slot);
+      if(!row)return;
+      const licensed=slot==='microsoft'||(slot===undefined&&ms.selected());
+      const name=licensed?row.minecraft?.name:row.nickname;
+      if(name)return {name,id:row.id,owner:row.nickname};
+    },
+    language,settings,setOption,config:()=>request('config')};
 }
 module.exports={accounts,validNick};

@@ -1,0 +1,83 @@
+#advent{
+  --u:min(1vh,1.25vw,9px);--gold:#ffda8c;
+  width:calc(95 * var(--u));padding:3.2em;border:1px solid #ffffff26;border-radius:2.5em;
+  font:var(--u) RbInter,Arial,sans-serif;color:#f8faff;overflow:hidden;
+  background:linear-gradient(180deg,#0d142777,#0d1427 42%),url(background.png) center 40%/cover;
+  box-shadow:0 3em 14em #0009;user-select:none
+}
+#advent::backdrop{background:#020611a8;backdrop-filter:blur(8px)}
+#advent h2{margin:0;font-size:3.9em;letter-spacing:-.04em}
+#advent .hint{font-size:1.9em;color:#e1e6f4;margin:.4em 0 1.25em}
+#advent button{position:relative;font:inherit;color:inherit;border-radius:1.5em;transition:background .15s,box-shadow .15s}
+#advent button:focus-visible{outline:2px solid white;outline-offset:-3px}
+#advent .exit{position:absolute;right:3.2em;top:3.2em;background:#07101e96;width:4.7em;height:4.7em;border-radius:1.3em;display:grid;place-items:center}
+#advent .exit:before,#advent .exit:after{content:'';grid-area:1/1;width:2.2em;height:max(1.5px,.25em);background:currentColor;border-radius:1em;transform:rotate(45deg)}
+#advent .exit:after{transform:rotate(-45deg)}
+#advent :is(.days,.items){display:grid;grid-template-columns:repeat(3,1fr);gap:1.2em;height:51em;grid-template-rows:repeat(3,1fr)}
+#advent .day,#advent .item{display:flex;position:relative;align-items:center;justify-content:center;flex-direction:column;border:1px solid #ffffff18;background:linear-gradient(135deg,#22304aea,#172035);border-radius:1.5em}
+#advent .date-line{display:flex;align-items:center;justify-content:space-between;position:absolute;top:1.3em;left:1.7em;right:1.7em;height:2.4em}
+#advent .day small{font-size:1.85em;font-weight:700;color:#d4deef}
+#advent .flag{color:var(--gold);font-weight:bold;font-size:1.55em}
+#advent .day strong{position:absolute;font-size:1.95em;line-height:1;bottom:9%}
+#advent .art{position:absolute;inset:23% 0 22%;display:grid;place-items:center}
+#advent .locked{background:radial-gradient(ellipse at 50% 80%,#31446980,transparent 70%),#172238ee}
+#advent .locked .art{inset:20% 0 4%}
+#advent .lock{position:relative;width:1.65em;height:1.35em;border:max(1px,.2em) solid #899bb9;border-radius:.38em;margin-top:.55em}
+#advent .lock:before{content:'';position:absolute;width:.88em;height:.8em;border:max(1px,.2em) solid #899bb9;border-bottom:0;border-radius:1em 1em 0 0;bottom:100%;left:50%;transform:translateX(-50%)}
+#advent .today{background:radial-gradient(ellipse at 50% 30%,#bb4740,#8d173d 78%);border-color:#ffbf81}
+#advent .today small{color:white}
+#advent .past:not(.today){opacity:.55}
+#advent .coin,#advent .gift{display:grid;place-items:center;position:relative;font-style:normal;transform:rotate(-8deg)}
+#advent .coin{width:3.3em;height:3.3em;border-radius:50%;font-size:1.65em;font-weight:700;color:#9b5214;background:linear-gradient(135deg,#fff1ad,#ffb12f);border:.22em solid #ffd362;box-shadow:inset 0 .14em #dd882e,0 .22em #bd6a20,0 .4em 1.6em #ffa63030}
+#advent .gift{width:5.8em;height:4.6em;margin-top:2.6em;border-radius:.35em;background:linear-gradient(#b30b2d,#ff3749);box-shadow:0 .4em 3em #ff394654;font-size:.88em}
+#advent .locked .gift{transform:none;background:linear-gradient(#344570,#576f9e);box-shadow:0 .5em 2em #08162d88}
+#advent .locked .gift:before{background:#6881b1;box-shadow:0 .4em #1b2b4a66}
+#advent .locked .gift:after{background:linear-gradient(#c0d0f0 28%,#738cbe 32%,#9fb4de 58%)}
+#advent .locked .gift b:before,#advent .locked .gift b:after{border-color:#9fb4de}
+#advent .mystery{position:absolute;top:55%;transform:translateY(-50%);z-index:1;display:grid;place-items:center;width:1.55em;height:1.55em;border-radius:50%;background:#213357;color:#f5f8ff;font-size:2em;font-weight:bold}
+#advent .gift:before,#advent .gift:after{content:'';position:absolute;top:-.8em;border-radius:.3em}
+#advent .gift:before{width:6.7em;height:1.6em;background:#ff5464;box-shadow:0 .4em #83163266}
+#advent .gift:after{height:5.4em;width:1.5em;background:linear-gradient(#fff4a8 28%,#de881b 32%,#ffce56 58%)}
+#advent .gift b:before,#advent .gift b:after{content:'';position:absolute;top:-2.7em;width:1.6em;height:1.1em;border:.55em solid #ffdb78;border-radius:50% 50% 0 50%;right:48%;transform:rotate(21deg)}
+#advent .gift b:after{transform:scaleX(-1) rotate(21deg);left:48%}
+#advent footer{display:flex;align-items:center;gap:1.6em;margin-top:2.3em;min-height:6.5em}
+#advent .message{flex:1;font-size:1.85em;color:#d4dcee}
+#advent footer button{font-size:2.1em;font-weight:bold;border-radius:.65em;padding:.95em 1.4em;background:#26344d}
+#advent footer .primary{background:#f21039}
+#advent button:enabled:hover{box-shadow:inset 0 0 0 10em #ffffff12}
+#advent footer button:disabled{opacity:.5;cursor:default}
+#advent .items{overflow:auto;grid-template-columns:repeat(4,1fr);grid-template-rows:none;grid-auto-rows:20em;padding-right:1em}
+#advent .items::-webkit-scrollbar{width:.65em}
+#advent .items::-webkit-scrollbar-thumb{background:#617293;border-radius:1em}
+#advent .item[aria-pressed=true]{border-color:#ff4d68;background:#542134;box-shadow:inset 0 0 0 1px #ff4d68}
+#advent .item canvas{width:14em;height:14em}
+#advent .item strong{font-size:1.7em;line-height:1.1;padding:0 .4em}
+
+#advent[open]:has(.days){
+  --u:min(1vh, .5625vw);width:94vw;height:80vh;max-height:none;max-width:none;padding:0;
+  top:15vh;bottom:auto;margin:0 auto;border-radius:4em;
+  background:linear-gradient(135deg,#242033fa,#12111ffa);display:block
+}
+#advent:has(.days)::backdrop{background:#100c204d;backdrop-filter:blur(8px)}
+#advent:has(.days)::before{content:'';position:absolute;inset:0 auto 0 0;width:36%;background:linear-gradient(0deg,#111121 2%,transparent 68%),url(winter.webp) center/cover}
+#advent:has(.days) h2{position:absolute;bottom:30%;left:3.3%;font-size:6.1em;width:30%;line-height:1.04}
+#advent:has(.days) .hint{position:absolute;bottom:17%;left:3.3%;width:29%;font-size:2em;line-height:1.45;margin:0}
+#advent:has(.days) footer{position:absolute;left:3.3%;width:29%;bottom:6%;margin:0;flex-direction:column;align-items:flex-start}
+#advent:has(.days) footer button{font-size:2.1em;border-radius:3em;min-height:3em}
+#advent:has(.days) .message{flex:none;font-size:1.7em;line-height:1.28}
+#advent:has(.days) footer:has(button) .message{position:absolute;bottom:20em;padding:.6em 1em;background:#100e1e9c;border-radius:3em;max-width:100%}
+#advent:has(.days) .days{position:absolute;inset:12em 4em 4em 39%;height:auto;gap:1.6em}
+#advent .gift-heading{position:absolute;left:39%;top:1.25em;font-size:3.2em;font-weight:700}
+#advent:not(:has(.days)) .gift-heading{display:none}
+#advent:has(.days) .day{background:#ffffff09;border:1px solid #fff1;border-radius:2.54em}
+#advent:has(.days) .today{background:linear-gradient(130deg,#ff315012,#ff31502b);border-color:#ff5974}
+#advent:has(.days) .date-line{justify-content:center;top:2.4em}
+#advent:has(.days) .day small{font-size:1.9em}
+#advent:has(.days) .day strong,#advent:has(.days) .lock{display:none}
+#advent:has(.days) .flag{position:absolute;top:7.6em;color:#e3ddf2}
+#advent:has(.days) .locked .art{inset:23% 0}
+#advent:has(.days) .locked .gift{background:none;border:.34em solid #827b94;box-shadow:none;width:3.15em;height:2.55em;border-radius:.5em;margin-top:1.4em}
+#advent:has(.days) .locked .gift::before{width:1.65em;height:1.3em;background:none;box-shadow:none;border:.34em solid #827b94;top:-1.85em;border-radius:2em 2em 0 0;border-bottom:none}
+#advent:has(.days) .locked .gift :is(b,.mystery),#advent:has(.days) .locked .gift::after{display:none}
+#advent .locked::after{content:attr(data-soon);position:absolute;bottom:14%;font-size:1.65em;color:#bbb5c9}
+#advent:has(.days) .exit{background:#fff1;border-radius:50%;width:5.7em;height:5.7em;right:4em;top:3.1em}

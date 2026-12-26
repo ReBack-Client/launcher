@@ -7,6 +7,16 @@ const Lang=(()=>{
 Проверяем связь…|Connecting…
 Повторить подключение|Reconnect
 Настройки лаунчера|Launcher settings
+Настройки|Settings
+Скин|Skin
+Сворачивать в трей|Minimize to tray
+При закрытии окна лаунчера|When closing the launcher window
+Уведомления Windows|Windows notifications
+О подарках и обновлениях в фоне|Gifts and updates in the background
+После каждой игры|After each game
+Адвент-календарь|Advent calendar
+Сегодня получено|Claimed today
+Подарок дня|Daily gift
 Отправлять диагностику|Share diagnostics
 Выключить диагностику|Disable diagnostics
 Включить диагностику|Enable diagnostics

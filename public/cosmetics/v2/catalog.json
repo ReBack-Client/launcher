@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "pack": "reback-starter",
-  "revision": 6,
+  "revision": 12,
   "items": [
     {
       "id": "rb.gyro",
@@ -9,18 +9,13 @@
       "slot": "orbit",
       "anchor": "spine",
       "access": "paid",
-      "model": "models/gyro.glb",
-      "triangles": 544,
-      "nodes": [
-        "core",
-        "gimbal_a",
-        "gimbal_b"
-      ],
+      "model": "models/gyro.json",
+      "triangles": 812,
       "dyes": [
         "primary",
         "secondary"
       ],
-      "motion": "gimbal",
+      "motion": "orbit",
       "category": "orbit",
       "price": 199,
       "discount": 0,
@@ -29,7 +24,8 @@
         "#9FEAFF"
       ],
       "release": 1,
-      "rank": 95
+      "rank": 95,
+      "edition": 12
     },
     {
       "id": "rb.cinder",
@@ -37,17 +33,13 @@
       "slot": "orbit",
       "anchor": "spine",
       "access": "paid",
-      "model": "models/cinder.glb",
-      "triangles": 240,
-      "nodes": [
-        "core",
-        "shell"
-      ],
+      "model": "models/cinder.json",
+      "triangles": 582,
       "dyes": [
         "primary",
         "secondary"
       ],
-      "motion": "tumble",
+      "motion": "orbit",
       "category": "orbit",
       "price": 149,
       "discount": 0,
@@ -56,7 +48,8 @@
         "#9FEAFF"
       ],
       "release": 1,
-      "rank": 49
+      "rank": 49,
+      "edition": 12
     },
     {
       "id": "rb.vesper",
@@ -64,18 +57,13 @@
       "slot": "orbit",
       "anchor": "spine",
       "access": "paid",
-      "model": "models/vesper.glb",
-      "triangles": 700,
-      "nodes": [
-        "core",
-        "rings",
-        "moon"
-      ],
+      "model": "models/vesper.json",
+      "triangles": 520,
       "dyes": [
         "primary",
         "secondary"
       ],
-      "motion": "satellite",
+      "motion": "orbit",
       "category": "orbit",
       "price": 249,
       "discount": 0,
@@ -84,7 +72,8 @@
         "#9FEAFF"
       ],
       "release": 1,
-      "rank": 48
+      "rank": 48,
+      "edition": 12
     },
     {
       "id": "rb.halo",
@@ -92,16 +81,13 @@
       "slot": "head",
       "anchor": "headTop",
       "access": "paid",
-      "model": "models/halo.glb",
-      "triangles": 288,
-      "nodes": [
-        "halo"
-      ],
+      "model": "models/halo.json",
+      "triangles": 576,
       "dyes": [
         "primary",
         "secondary"
       ],
-      "motion": "hover",
+      "motion": "rigged",
       "category": "head",
       "price": 129,
       "discount": 0,
@@ -110,7 +96,8 @@
         "#9FEAFF"
       ],
       "release": 1,
-      "rank": 47
+      "rank": 47,
+      "edition": 12
     },
     {
       "id": "rb.diadem",
@@ -131,8 +118,9 @@
         "secondary"
       ],
       "motion": "rigged",
-      "triangles": 576,
-      "model": "models/diadem.json"
+      "triangles": 882,
+      "model": "models/diadem.json",
+      "edition": 12
     },
     {
       "id": "rb.kestrel",
@@ -140,17 +128,13 @@
       "slot": "wings",
       "anchor": "upperBack",
       "access": "paid",
-      "model": "models/kestrel.glb",
-      "triangles": 264,
-      "nodes": [
-        "wing_l",
-        "wing_r"
-      ],
+      "model": "models/kestrel.json",
+      "triangles": 942,
       "dyes": [
         "primary",
         "secondary"
       ],
-      "motion": "fold",
+      "motion": "rigged",
       "category": "wings",
       "price": 299,
       "discount": 0,
@@ -159,7 +143,8 @@
         "#9FEAFF"
       ],
       "release": 1,
-      "rank": 97
+      "rank": 97,
+      "edition": 12
     },
     {
       "id": "rb.pip",
@@ -167,16 +152,13 @@
       "slot": "companion",
       "anchor": "shoulder",
       "access": "paid",
-      "model": "models/pip.glb",
-      "triangles": 132,
-      "nodes": [
-        "body"
-      ],
+      "model": "models/pip.json",
+      "triangles": 940,
       "dyes": [
         "primary",
         "secondary"
       ],
-      "motion": "bob",
+      "motion": "hoverBee",
       "category": "companion",
       "price": 149,
       "discount": 0,
@@ -185,7 +167,8 @@
         "#9FEAFF"
       ],
       "release": 1,
-      "rank": 44
+      "rank": 44,
+      "edition": 12
     },
     {
       "id": "rb.cardinal",
@@ -386,17 +369,6 @@
       "dyes": [
         "primary"
       ],
-      "sizePx": [
-        32,
-        32
-      ],
-      "animation": {
-        "sheet": "fx/ripple.strip.png",
-        "frames": 16,
-        "frameMs": 70,
-        "layout": "horizontal",
-        "loop": true
-      },
       "category": "aura",
       "price": 99,
       "discount": 0,
@@ -405,7 +377,9 @@
         "#9FEAFF"
       ],
       "release": 1,
-      "rank": 37
+      "rank": 37,
+      "motion": "atmosphere",
+      "period": 3600
     },
     {
       "id": "rb.flare",
@@ -473,18 +447,13 @@
       "slot": "orbit",
       "anchor": "spine",
       "access": "paid",
-      "model": "models/solstice.glb",
-      "triangles": 374,
-      "nodes": [
-        "emberstar",
-        "crescent",
-        "pearl"
-      ],
+      "model": "models/solstice.json",
+      "triangles": 692,
       "dyes": [
         "primary",
         "secondary"
       ],
-      "motion": "equinox",
+      "motion": "orbit",
       "category": "orbit",
       "price": 249,
       "discount": 0,
@@ -493,35 +462,31 @@
         "#9FEAFF"
       ],
       "release": 2,
-      "rank": 34
+      "rank": 34,
+      "edition": 12
     },
     {
       "id": "rb.lumi",
       "name": "Lumi",
       "slot": "companion",
-      "anchor": "shoulder",
+      "category": "companion",
+      "price": 199,
       "access": "paid",
-      "model": "models/lumi.glb",
-      "triangles": 232,
-      "nodes": [
-        "head",
-        "bee_l",
-        "bee_r"
+      "discount": 0,
+      "colors": [
+        "#FFAD24",
+        "#FFEBAD"
       ],
+      "release": 6,
+      "rank": 144,
       "dyes": [
         "primary",
         "secondary"
       ],
+      "model": "models/lumi.json",
+      "triangles": 1004,
       "motion": "hoverBee",
-      "category": "companion",
-      "price": 199,
-      "discount": 0,
-      "colors": [
-        "#F26679",
-        "#9FEAFF"
-      ],
-      "release": 2,
-      "rank": 98
+      "edition": 12
     },
     {
       "id": "rb.koi",
@@ -1151,8 +1116,9 @@
         "secondary"
       ],
       "motion": "rigged",
-      "triangles": 192,
-      "model": "models/oni.json"
+      "triangles": 644,
+      "model": "models/oni.json",
+      "edition": 12
     },
     {
       "id": "rb.cub",
@@ -1173,8 +1139,9 @@
         "secondary"
       ],
       "motion": "rigged",
-      "triangles": 324,
-      "model": "models/cub.json"
+      "triangles": 1028,
+      "model": "models/cub.json",
+      "edition": 12
     },
     {
       "id": "rb.fireflies",
@@ -1274,9 +1241,9 @@
         "secondary"
       ],
       "motion": "rigged",
-      "triangles": 554,
+      "triangles": 1040,
       "model": "models/guard.json",
-      "fabric": "models/guard.png"
+      "edition": 12
     },
     {
       "id": "rb.rover",
@@ -1297,9 +1264,9 @@
         "secondary"
       ],
       "motion": "rigged",
-      "triangles": 470,
+      "triangles": 986,
       "model": "models/rover.json",
-      "fabric": "models/rover.png"
+      "edition": 12
     },
     {
       "id": "rb.band",
@@ -1320,8 +1287,9 @@
         "secondary"
       ],
       "motion": "rigged",
-      "triangles": 72,
-      "model": "models/band.json"
+      "triangles": 720,
+      "model": "models/band.json",
+      "edition": 12
     },
     {
       "id": "rb.polar",
@@ -1672,9 +1640,9 @@
         "secondary"
       ],
       "motion": "rigged",
-      "triangles": 314,
+      "triangles": 698,
       "model": "models/bastion.json",
-      "fabric": "models/bastion.png"
+      "edition": 12
     },
     {
       "id": "rb.sol",
@@ -1695,9 +1663,9 @@
         "secondary"
       ],
       "motion": "rigged",
-      "triangles": 554,
+      "triangles": 1028,
       "model": "models/sol.json",
-      "fabric": "models/sol.png"
+      "edition": 12
     },
     {
       "id": "rb.sakura",
@@ -1718,9 +1686,9 @@
         "secondary"
       ],
       "motion": "rigged",
-      "triangles": 698,
+      "triangles": 850,
       "model": "models/sakura.json",
-      "fabric": "models/sakura.png"
+      "edition": 12
     },
     {
       "id": "rb.courier",
@@ -1741,9 +1709,9 @@
         "secondary"
       ],
       "motion": "rigged",
-      "triangles": 434,
+      "triangles": 773,
       "model": "models/courier.json",
-      "fabric": "models/courier.png"
+      "edition": 12
     },
     {
       "id": "rb.fern",
@@ -1764,9 +1732,9 @@
         "secondary"
       ],
       "motion": "rigged",
-      "triangles": 506,
+      "triangles": 1040,
       "model": "models/fern.json",
-      "fabric": "models/fern.png"
+      "edition": 12
     },
     {
       "id": "rb.radio",
@@ -1787,9 +1755,9 @@
         "secondary"
       ],
       "motion": "rigged",
-      "triangles": 494,
+      "triangles": 916,
       "model": "models/radio.json",
-      "fabric": "models/radio.png"
+      "edition": 12
     },
     {
       "id": "rb.briar",
@@ -1810,8 +1778,9 @@
         "secondary"
       ],
       "motion": "rigged",
-      "triangles": 768,
-      "model": "models/briar.json"
+      "triangles": 1008,
+      "model": "models/briar.json",
+      "edition": 12
     },
     {
       "id": "rb.ivory",
@@ -1832,8 +1801,9 @@
         "secondary"
       ],
       "motion": "rigged",
-      "triangles": 672,
-      "model": "models/ivory.json"
+      "triangles": 802,
+      "model": "models/ivory.json",
+      "edition": 12
     },
     {
       "id": "rb.dusk",
@@ -1854,8 +1824,9 @@
         "secondary"
       ],
       "motion": "rigged",
-      "triangles": 672,
-      "model": "models/dusk.json"
+      "triangles": 882,
+      "model": "models/dusk.json",
+      "edition": 12
     },
     {
       "id": "rb.saturn",
@@ -1876,8 +1847,9 @@
         "secondary"
       ],
       "motion": "orbit",
-      "triangles": 540,
-      "model": "models/saturn.json"
+      "triangles": 916,
+      "model": "models/saturn.json",
+      "edition": 12
     },
     {
       "id": "rb.umbra",
@@ -1898,8 +1870,9 @@
         "secondary"
       ],
       "motion": "orbit",
-      "triangles": 916,
-      "model": "models/umbra.json"
+      "triangles": 888,
+      "model": "models/umbra.json",
+      "edition": 12
     },
     {
       "id": "rb.wisp",
@@ -1920,8 +1893,9 @@
         "secondary"
       ],
       "motion": "orbit",
-      "triangles": 360,
-      "model": "models/wisp.json"
+      "triangles": 556,
+      "model": "models/wisp.json",
+      "edition": 12
     },
     {
       "id": "rb.prism",
@@ -1942,8 +1916,9 @@
         "secondary"
       ],
       "motion": "orbit",
-      "triangles": 352,
-      "model": "models/prism.json"
+      "triangles": 354,
+      "model": "models/prism.json",
+      "edition": 12
     },
     {
       "id": "rb.kitsune",
@@ -1964,8 +1939,9 @@
         "secondary"
       ],
       "motion": "rigged",
-      "triangles": 348,
-      "model": "models/kitsune.json"
+      "triangles": 852,
+      "model": "models/kitsune.json",
+      "edition": 12
     },
     {
       "id": "rb.owlet",
@@ -1986,8 +1962,9 @@
         "secondary"
       ],
       "motion": "rigged",
-      "triangles": 336,
-      "model": "models/owlet.json"
+      "triangles": 1047,
+      "model": "models/owlet.json",
+      "edition": 12
     },
     {
       "id": "rb.visor",
@@ -2008,8 +1985,9 @@
         "secondary"
       ],
       "motion": "rigged",
-      "triangles": 108,
-      "model": "models/visor.json"
+      "triangles": 500,
+      "model": "models/visor.json",
+      "edition": 12
     },
     {
       "id": "rb.comet",
@@ -2121,6 +2099,3497 @@
       "motion": "guardian",
       "triangles": 4096,
       "model": "models/guardian.json"
+    },
+    {
+      "id": "rb.bed",
+      "name": "Last Bed",
+      "slot": "shield",
+      "category": "shield",
+      "price": 159,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#D82344",
+        "#FF5645"
+      ],
+      "release": 6,
+      "rank": 150,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/bed.json",
+      "triangles": 630,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.void",
+      "name": "Void Rift",
+      "slot": "shield",
+      "category": "shield",
+      "price": 159,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#8629D1",
+        "#F1C4FF"
+      ],
+      "release": 6,
+      "rank": 149,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/void.json",
+      "triangles": 646,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.ronin",
+      "name": "Ronin",
+      "slot": "shield",
+      "category": "shield",
+      "price": 159,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#C82930",
+        "#FFF2D8"
+      ],
+      "release": 6,
+      "rank": 148,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/ronin.json",
+      "triangles": 665,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.isle",
+      "name": "Sky Island",
+      "slot": "orbit",
+      "category": "orbit",
+      "price": 199,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#78BA34",
+        "#50C8FF"
+      ],
+      "release": 6,
+      "rank": 147,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/isle.json",
+      "triangles": 663,
+      "motion": "orbit",
+      "edition": 12
+    },
+    {
+      "id": "rb.carp",
+      "name": "Koi Tide",
+      "slot": "orbit",
+      "category": "orbit",
+      "price": 199,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#145BCD",
+        "#EF402A"
+      ],
+      "release": 6,
+      "rank": 146,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/carp.json",
+      "triangles": 888,
+      "motion": "orbit",
+      "edition": 12
+    },
+    {
+      "id": "rb.tnt",
+      "name": "Countdown",
+      "slot": "orbit",
+      "category": "orbit",
+      "price": 199,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#E52C38",
+        "#FFAD31"
+      ],
+      "release": 6,
+      "rank": 145,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/tnt.json",
+      "triangles": 1099,
+      "motion": "orbit",
+      "edition": 12
+    },
+    {
+      "id": "rb.pole",
+      "name": "Northlight",
+      "slot": "head",
+      "category": "head",
+      "price": 169,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#314CBB",
+        "#FFF5DA"
+      ],
+      "release": 6,
+      "rank": 143,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/pole.json",
+      "triangles": 934,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.bag",
+      "name": "Clutch",
+      "slot": "back",
+      "category": "back",
+      "price": 179,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#B7253C",
+        "#EBC89A"
+      ],
+      "release": 6,
+      "rank": 142,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/bag.json",
+      "triangles": 884,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.rvn",
+      "name": "Raven",
+      "slot": "wings",
+      "category": "wings",
+      "price": 299,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#242C4B",
+        "#DF3240"
+      ],
+      "release": 6,
+      "rank": 141,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/rvn.json",
+      "triangles": 942,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.fox",
+      "name": "Fox Visor",
+      "slot": "face",
+      "category": "face",
+      "price": 149,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#E53534",
+        "#FF9E40"
+      ],
+      "release": 6,
+      "rank": 140,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/fox.json",
+      "triangles": 748,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.sun",
+      "name": "Red Knot",
+      "slot": "head",
+      "category": "head",
+      "price": 129,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#BB1934",
+        "#FFE9C7"
+      ],
+      "release": 6,
+      "rank": 139,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/sun.json",
+      "triangles": 682,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.sea",
+      "name": "Ocean Wave",
+      "slot": "head",
+      "category": "head",
+      "price": 129,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#153071",
+        "#9FDDFF"
+      ],
+      "release": 6,
+      "rank": 138,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/sea.json",
+      "triangles": 1042,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.nox",
+      "name": "Eclipse Band",
+      "slot": "head",
+      "category": "head",
+      "price": 129,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#252437",
+        "#D0CFD8"
+      ],
+      "release": 6,
+      "rank": 137,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/nox.json",
+      "triangles": 666,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.hp",
+      "name": "Last Heart",
+      "slot": "shield",
+      "category": "shield",
+      "price": 159,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#DB1A35",
+        "#FFBBAF"
+      ],
+      "release": 6,
+      "rank": 136,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/hp.json",
+      "triangles": 678,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.luna",
+      "name": "Moon Dragon",
+      "slot": "orbit",
+      "category": "orbit",
+      "price": 249,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#1D3056",
+        "#6FFFFF"
+      ],
+      "release": 6,
+      "rank": 135,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/luna.json",
+      "triangles": 904,
+      "motion": "orbit",
+      "edition": 12
+    },
+    {
+      "id": "rb.f01",
+      "name": "Emerald Forge",
+      "slot": "shield",
+      "category": "shield",
+      "price": 159,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#109769",
+        "#90FFD1"
+      ],
+      "release": 7,
+      "rank": 201,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/f01.json",
+      "triangles": 668,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.f02",
+      "name": "Bridge Rush",
+      "slot": "shield",
+      "category": "shield",
+      "price": 159,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#D92943",
+        "#FFBD56"
+      ],
+      "release": 7,
+      "rank": 200,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/f02.json",
+      "triangles": 681,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.f03",
+      "name": "Sunbird",
+      "slot": "shield",
+      "category": "shield",
+      "price": 159,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#E34720",
+        "#FFD26B"
+      ],
+      "release": 7,
+      "rank": 199,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/f03.json",
+      "triangles": 698,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.f04",
+      "name": "Iron Tide",
+      "slot": "shield",
+      "category": "shield",
+      "price": 159,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#117EAD",
+        "#ADECF6"
+      ],
+      "release": 7,
+      "rank": 198,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/f04.json",
+      "triangles": 746,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.f05",
+      "name": "Overtime",
+      "slot": "shield",
+      "category": "shield",
+      "price": 159,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#AB5936",
+        "#FFD679"
+      ],
+      "release": 7,
+      "rank": 197,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/f05.json",
+      "triangles": 1016,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.f06",
+      "name": "Bedrock Splitter",
+      "slot": "shield",
+      "category": "shield",
+      "price": 159,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#7035BD",
+        "#68F1FF"
+      ],
+      "release": 7,
+      "rank": 196,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/f06.json",
+      "triangles": 760,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.f07",
+      "name": "Icefang",
+      "slot": "shield",
+      "category": "shield",
+      "price": 159,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#4471AD",
+        "#C2F6FF"
+      ],
+      "release": 7,
+      "rank": 195,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/f07.json",
+      "triangles": 569,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.f08",
+      "name": "Scarlet Keep",
+      "slot": "shield",
+      "category": "shield",
+      "price": 159,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#BB1935",
+        "#FFDF9F"
+      ],
+      "release": 7,
+      "rank": 194,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/f08.json",
+      "triangles": 770,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.f09",
+      "name": "Pearl Jump",
+      "slot": "shield",
+      "category": "shield",
+      "price": 159,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#156172",
+        "#46F6D3"
+      ],
+      "release": 7,
+      "rank": 193,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/f09.json",
+      "triangles": 816,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.f10",
+      "name": "Overdrive",
+      "slot": "shield",
+      "category": "shield",
+      "price": 159,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#E18718",
+        "#FFF08A"
+      ],
+      "release": 7,
+      "rank": 192,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/f10.json",
+      "triangles": 876,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.f11",
+      "name": "Moonblade",
+      "slot": "shield",
+      "category": "shield",
+      "price": 159,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#6445B7",
+        "#E3C9FF"
+      ],
+      "release": 7,
+      "rank": 191,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/f11.json",
+      "triangles": 526,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.f12",
+      "name": "Black Flag",
+      "slot": "shield",
+      "category": "shield",
+      "price": 159,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#B62A3A",
+        "#F5DDBC"
+      ],
+      "release": 7,
+      "rank": 190,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/f12.json",
+      "triangles": 562,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.f13",
+      "name": "Dawn Seraph",
+      "slot": "wings",
+      "category": "wings",
+      "price": 299,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#FBECD1",
+        "#E9AD42"
+      ],
+      "release": 7,
+      "rank": 189,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/f13.json",
+      "triangles": 942,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.f14",
+      "name": "Glass Monarch",
+      "slot": "wings",
+      "category": "wings",
+      "price": 299,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#3254BE",
+        "#5AE7D2"
+      ],
+      "release": 7,
+      "rank": 188,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/f14.json",
+      "triangles": 1076,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.f15",
+      "name": "Mach Shift",
+      "slot": "wings",
+      "category": "wings",
+      "price": 299,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#324764",
+        "#FF613E"
+      ],
+      "release": 7,
+      "rank": 187,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/f15.json",
+      "triangles": 1058,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.f16",
+      "name": "Ember Drake",
+      "slot": "wings",
+      "category": "wings",
+      "price": 299,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#AB2146",
+        "#FF984E"
+      ],
+      "release": 7,
+      "rank": 186,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/f16.json",
+      "triangles": 918,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.c01",
+      "name": "True North",
+      "slot": "orbit",
+      "category": "orbit",
+      "price": 199,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#114669",
+        "#FF5158"
+      ],
+      "release": 7,
+      "rank": 185,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/c01.json",
+      "triangles": 620,
+      "motion": "orbit",
+      "edition": 12
+    },
+    {
+      "id": "rb.c02",
+      "name": "Storm Tonic",
+      "slot": "orbit",
+      "category": "orbit",
+      "price": 199,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#7236DF",
+        "#61FFED"
+      ],
+      "release": 7,
+      "rank": 184,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/c02.json",
+      "triangles": 916,
+      "motion": "orbit",
+      "edition": 12
+    },
+    {
+      "id": "rb.c03",
+      "name": "Sun Priest",
+      "slot": "orbit",
+      "category": "orbit",
+      "price": 199,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#F06B1F",
+        "#FFDD6F"
+      ],
+      "release": 7,
+      "rank": 183,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/c03.json",
+      "triangles": 625,
+      "motion": "orbit",
+      "edition": 12
+    },
+    {
+      "id": "rb.c04",
+      "name": "Deep Diver",
+      "slot": "orbit",
+      "category": "orbit",
+      "price": 199,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#DE873B",
+        "#39E4EF"
+      ],
+      "release": 7,
+      "rank": 182,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/c04.json",
+      "triangles": 970,
+      "motion": "orbit",
+      "edition": 12
+    },
+    {
+      "id": "rb.c05",
+      "name": "Lotus Pearl",
+      "slot": "orbit",
+      "category": "orbit",
+      "price": 199,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#FF689D",
+        "#CAFFF7"
+      ],
+      "release": 7,
+      "rank": 181,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/c05.json",
+      "triangles": 732,
+      "motion": "orbit",
+      "edition": 12
+    },
+    {
+      "id": "rb.c06",
+      "name": "Borrowed Time",
+      "slot": "orbit",
+      "category": "orbit",
+      "price": 199,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#213677",
+        "#F2B148"
+      ],
+      "release": 7,
+      "rank": 180,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/c06.json",
+      "triangles": 1096,
+      "motion": "orbit",
+      "edition": 12
+    },
+    {
+      "id": "rb.c07",
+      "name": "Night Ramen",
+      "slot": "orbit",
+      "category": "orbit",
+      "price": 199,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#C82B3C",
+        "#FFBF4D"
+      ],
+      "release": 7,
+      "rank": 179,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/c07.json",
+      "triangles": 892,
+      "motion": "orbit",
+      "edition": 12
+    },
+    {
+      "id": "rb.c08",
+      "name": "Slingshot",
+      "slot": "orbit",
+      "category": "orbit",
+      "price": 199,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#4963D1",
+        "#FF623E"
+      ],
+      "release": 7,
+      "rank": 178,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/c08.json",
+      "triangles": 758,
+      "motion": "orbit",
+      "edition": 12
+    },
+    {
+      "id": "rb.c09",
+      "name": "Oracle",
+      "slot": "orbit",
+      "category": "orbit",
+      "price": 199,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#6628AD",
+        "#31F6B2"
+      ],
+      "release": 7,
+      "rank": 177,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/c09.json",
+      "triangles": 696,
+      "motion": "orbit",
+      "edition": 12
+    },
+    {
+      "id": "rb.c10",
+      "name": "First Snow",
+      "slot": "orbit",
+      "category": "orbit",
+      "price": 199,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#2DA28C",
+        "#FF465D"
+      ],
+      "release": 7,
+      "rank": 176,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/c10.json",
+      "triangles": 1044,
+      "motion": "orbit",
+      "edition": 12
+    },
+    {
+      "id": "rb.c11",
+      "name": "Mochi",
+      "slot": "pet",
+      "category": "pet",
+      "price": 199,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#FFAFC6",
+        "#EE416B"
+      ],
+      "release": 7,
+      "rank": 175,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/c11.json",
+      "triangles": 1006,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.c12",
+      "name": "Skipper",
+      "slot": "pet",
+      "category": "pet",
+      "price": 199,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#213755",
+        "#F6523F"
+      ],
+      "release": 7,
+      "rank": 174,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/c12.json",
+      "triangles": 1044,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.c13",
+      "name": "Lunar Scout",
+      "slot": "pet",
+      "category": "pet",
+      "price": 199,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#E6EDFF",
+        "#9575ED"
+      ],
+      "release": 7,
+      "rank": 173,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/c13.json",
+      "triangles": 928,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.c14",
+      "name": "Sprout",
+      "slot": "pet",
+      "category": "pet",
+      "price": 199,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#758685",
+        "#A0E33E"
+      ],
+      "release": 7,
+      "rank": 172,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/c14.json",
+      "triangles": 990,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.c15",
+      "name": "Cloud Whale",
+      "slot": "pet",
+      "category": "pet",
+      "price": 199,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#448AD7",
+        "#ADFAFF"
+      ],
+      "release": 7,
+      "rank": 171,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/c15.json",
+      "triangles": 764,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.c16",
+      "name": "Captain Claw",
+      "slot": "pet",
+      "category": "pet",
+      "price": 199,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#DF422F",
+        "#FFBE43"
+      ],
+      "release": 7,
+      "rank": 170,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/c16.json",
+      "triangles": 896,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.g01",
+      "name": "Crimson Kasa",
+      "slot": "head",
+      "category": "head",
+      "price": 169,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#C02E36",
+        "#FFCA70"
+      ],
+      "release": 7,
+      "rank": 169,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/g01.json",
+      "triangles": 604,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.g02",
+      "name": "Soundcheck",
+      "slot": "head",
+      "category": "head",
+      "price": 169,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#454AF0",
+        "#6AFCD8"
+      ],
+      "release": 7,
+      "rank": 168,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/g02.json",
+      "triangles": 584,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.g03",
+      "name": "Wildwood",
+      "slot": "head",
+      "category": "head",
+      "price": 169,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#38986B",
+        "#FF9465"
+      ],
+      "release": 7,
+      "rank": 167,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/g03.json",
+      "triangles": 1072,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.g04",
+      "name": "Starlit Spell",
+      "slot": "head",
+      "category": "head",
+      "price": 169,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#4A3199",
+        "#F3D081"
+      ],
+      "release": 7,
+      "rank": 166,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/g04.json",
+      "triangles": 614,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.g05",
+      "name": "Airship Pilot",
+      "slot": "face",
+      "category": "face",
+      "price": 149,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#DB9540",
+        "#70E6E0"
+      ],
+      "release": 7,
+      "rank": 165,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/g05.json",
+      "triangles": 1016,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.g06",
+      "name": "Afterburn",
+      "slot": "face",
+      "category": "face",
+      "price": 149,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#46526B",
+        "#FF5E25"
+      ],
+      "release": 7,
+      "rank": 164,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/g06.json",
+      "triangles": 864,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.g07",
+      "name": "Sunset Drive",
+      "slot": "face",
+      "category": "face",
+      "price": 149,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#EA267D",
+        "#FFCB58"
+      ],
+      "release": 7,
+      "rank": 163,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/g07.json",
+      "triangles": 436,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.g08",
+      "name": "Masquerade",
+      "slot": "face",
+      "category": "face",
+      "price": 149,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#F0DED5",
+        "#B364FC"
+      ],
+      "release": 7,
+      "rank": 162,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/g08.json",
+      "triangles": 728,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.g09",
+      "name": "Vector Jets",
+      "slot": "back",
+      "category": "back",
+      "price": 179,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#DF5034",
+        "#5DDBFF"
+      ],
+      "release": 7,
+      "rank": 161,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/g09.json",
+      "triangles": 813,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.g10",
+      "name": "Quiet Blade",
+      "slot": "back",
+      "category": "back",
+      "price": 179,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#243E59",
+        "#81EFCB"
+      ],
+      "release": 7,
+      "rank": 160,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/g10.json",
+      "triangles": 924,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.g11",
+      "name": "Trailhead",
+      "slot": "back",
+      "category": "back",
+      "price": 179,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#518866",
+        "#F5C060"
+      ],
+      "release": 7,
+      "rank": 159,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/g11.json",
+      "triangles": 992,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.g12",
+      "name": "Instant Flash",
+      "slot": "back",
+      "category": "back",
+      "price": 179,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#F5E9D1",
+        "#31BDB5"
+      ],
+      "release": 7,
+      "rank": 158,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/g12.json",
+      "triangles": 708,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.t01",
+      "name": "Sea Foam",
+      "slot": "trail",
+      "category": "trail",
+      "price": 129,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#52CFFF",
+        "#E0FFF9"
+      ],
+      "release": 7,
+      "rank": 157,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "path",
+      "anchor": "feet",
+      "period": 2400
+    },
+    {
+      "id": "rb.t02",
+      "name": "Willow",
+      "slot": "trail",
+      "category": "trail",
+      "price": 129,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#6DE493",
+        "#FDEE94"
+      ],
+      "release": 7,
+      "rank": 156,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "path",
+      "anchor": "feet",
+      "period": 3100
+    },
+    {
+      "id": "rb.t03",
+      "name": "Echo Rings",
+      "slot": "trail",
+      "category": "trail",
+      "price": 129,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#975BFF",
+        "#60FFFF"
+      ],
+      "release": 7,
+      "rank": 155,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "path",
+      "anchor": "feet",
+      "period": 1800
+    },
+    {
+      "id": "rb.t04",
+      "name": "Night Jazz",
+      "slot": "trail",
+      "category": "trail",
+      "price": 129,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#FB6485",
+        "#FFDC76"
+      ],
+      "release": 7,
+      "rank": 154,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "path",
+      "anchor": "feet",
+      "period": 2600
+    },
+    {
+      "id": "rb.t05",
+      "name": "Water Lilies",
+      "slot": "trail",
+      "category": "trail",
+      "price": 129,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#FF70A6",
+        "#FCE5AE"
+      ],
+      "release": 7,
+      "rank": 153,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "path",
+      "anchor": "feet",
+      "period": 3200
+    },
+    {
+      "id": "rb.t06",
+      "name": "Star Map",
+      "slot": "trail",
+      "category": "trail",
+      "price": 129,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#588EFF",
+        "#FFF1C6"
+      ],
+      "release": 7,
+      "rank": 152,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "path",
+      "anchor": "feet",
+      "period": 2850
+    },
+    {
+      "id": "rb.mist",
+      "name": "Alpine Mist",
+      "slot": "aura",
+      "category": "aura",
+      "price": 179,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#669DE1",
+        "#DFFAFF"
+      ],
+      "release": 8,
+      "rank": 218,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "atmosphere",
+      "anchor": "feet",
+      "period": 7400
+    },
+    {
+      "id": "rb.veil",
+      "name": "Nebula Veil",
+      "slot": "aura",
+      "category": "aura",
+      "price": 179,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#744BD8",
+        "#FF9FCF"
+      ],
+      "release": 8,
+      "rank": 217,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "atmosphere",
+      "anchor": "feet",
+      "period": 9600
+    },
+    {
+      "id": "rb.ash",
+      "name": "Ember Haze",
+      "slot": "aura",
+      "category": "aura",
+      "price": 179,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#9D3A20",
+        "#FFCA60"
+      ],
+      "release": 8,
+      "rank": 216,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "atmosphere",
+      "anchor": "feet",
+      "period": 6300
+    },
+    {
+      "id": "rb.marsh",
+      "name": "Willow Fog",
+      "slot": "aura",
+      "category": "aura",
+      "price": 179,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#16867B",
+        "#B9FF99"
+      ],
+      "release": 8,
+      "rank": 215,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "atmosphere",
+      "anchor": "feet",
+      "period": 8500
+    },
+    {
+      "id": "rb.aurora",
+      "name": "Northern Sky",
+      "slot": "aura",
+      "category": "aura",
+      "price": 179,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#4976FD",
+        "#53FFCB"
+      ],
+      "release": 8,
+      "rank": 214,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "atmosphere",
+      "anchor": "feet",
+      "period": 8800
+    },
+    {
+      "id": "rb.runes",
+      "name": "Arcane Seal",
+      "slot": "aura",
+      "category": "aura",
+      "price": 179,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#CC8241",
+        "#FFF1AF"
+      ],
+      "release": 8,
+      "rank": 213,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "atmosphere",
+      "anchor": "feet",
+      "period": 10500
+    },
+    {
+      "id": "rb.helix",
+      "name": "Tidal Helix",
+      "slot": "aura",
+      "category": "aura",
+      "price": 179,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#135FCC",
+        "#83EFFF"
+      ],
+      "release": 8,
+      "rank": 212,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "atmosphere",
+      "anchor": "feet",
+      "period": 6400
+    },
+    {
+      "id": "rb.shards",
+      "name": "Amethyst Spires",
+      "slot": "aura",
+      "category": "aura",
+      "price": 179,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#8C42DB",
+        "#EBD1FF"
+      ],
+      "release": 8,
+      "rank": 211,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "atmosphere",
+      "anchor": "feet",
+      "period": 6900
+    },
+    {
+      "id": "rb.s01",
+      "name": "Skyline Express",
+      "slot": "cape",
+      "category": "cape",
+      "price": 0,
+      "access": "free",
+      "discount": 0,
+      "colors": [
+        "#FFFFFF",
+        "#FFFFFF"
+      ],
+      "release": 9,
+      "rank": 260,
+      "dyes": [],
+      "anchor": "upperBack",
+      "sizePx": [
+        40,
+        64
+      ],
+      "motion": "cloth",
+      "segments": 16,
+      "texture": "capes/s01.png",
+      "animation": {
+        "sheet": "capes/s01.strip.png",
+        "frames": 32,
+        "frameMs": 90,
+        "layout": "horizontal",
+        "loop": true
+      }
+    },
+    {
+      "id": "rb.s02",
+      "name": "Whale Song",
+      "slot": "cape",
+      "category": "cape",
+      "price": 0,
+      "access": "free",
+      "discount": 0,
+      "colors": [
+        "#FFFFFF",
+        "#FFFFFF"
+      ],
+      "release": 9,
+      "rank": 259,
+      "dyes": [],
+      "anchor": "upperBack",
+      "sizePx": [
+        40,
+        64
+      ],
+      "motion": "cloth",
+      "segments": 16,
+      "texture": "capes/s02.png",
+      "animation": {
+        "sheet": "capes/s02.strip.png",
+        "frames": 32,
+        "frameMs": 90,
+        "layout": "horizontal",
+        "loop": true
+      }
+    },
+    {
+      "id": "rb.s03",
+      "name": "Cinder Drake",
+      "slot": "cape",
+      "category": "cape",
+      "price": 0,
+      "access": "free",
+      "discount": 0,
+      "colors": [
+        "#FFFFFF",
+        "#FFFFFF"
+      ],
+      "release": 9,
+      "rank": 258,
+      "dyes": [],
+      "anchor": "upperBack",
+      "sizePx": [
+        40,
+        64
+      ],
+      "motion": "cloth",
+      "segments": 16,
+      "texture": "capes/s03.png",
+      "animation": {
+        "sheet": "capes/s03.strip.png",
+        "frames": 32,
+        "frameMs": 90,
+        "layout": "horizontal",
+        "loop": true
+      }
+    },
+    {
+      "id": "rb.s04",
+      "name": "Cape Meridian",
+      "slot": "cape",
+      "category": "cape",
+      "price": 0,
+      "access": "free",
+      "discount": 0,
+      "colors": [
+        "#FFFFFF",
+        "#FFFFFF"
+      ],
+      "release": 9,
+      "rank": 257,
+      "dyes": [],
+      "anchor": "upperBack",
+      "sizePx": [
+        40,
+        64
+      ],
+      "motion": "cloth",
+      "segments": 16,
+      "texture": "capes/s04.png",
+      "animation": {
+        "sheet": "capes/s04.strip.png",
+        "frames": 32,
+        "frameMs": 90,
+        "layout": "horizontal",
+        "loop": true
+      }
+    },
+    {
+      "id": "rb.s05",
+      "name": "Oathkeeper",
+      "slot": "cape",
+      "category": "cape",
+      "price": 0,
+      "access": "free",
+      "discount": 0,
+      "colors": [
+        "#FFFFFF",
+        "#FFFFFF"
+      ],
+      "release": 9,
+      "rank": 256,
+      "dyes": [],
+      "anchor": "upperBack",
+      "sizePx": [
+        40,
+        64
+      ],
+      "motion": "cloth",
+      "segments": 16,
+      "texture": "capes/s05.png",
+      "animation": {
+        "sheet": "capes/s05.strip.png",
+        "frames": 32,
+        "frameMs": 90,
+        "layout": "horizontal",
+        "loop": true
+      }
+    },
+    {
+      "id": "rb.s06",
+      "name": "Sands of Time",
+      "slot": "cape",
+      "category": "cape",
+      "price": 0,
+      "access": "free",
+      "discount": 0,
+      "colors": [
+        "#FFFFFF",
+        "#FFFFFF"
+      ],
+      "release": 9,
+      "rank": 255,
+      "dyes": [],
+      "anchor": "upperBack",
+      "sizePx": [
+        40,
+        64
+      ],
+      "motion": "cloth",
+      "segments": 16,
+      "texture": "capes/s06.png",
+      "animation": {
+        "sheet": "capes/s06.strip.png",
+        "frames": 32,
+        "frameMs": 90,
+        "layout": "horizontal",
+        "loop": true
+      }
+    },
+    {
+      "id": "rb.s07",
+      "name": "Cloud Caravan",
+      "slot": "cape",
+      "category": "cape",
+      "price": 0,
+      "access": "free",
+      "discount": 0,
+      "colors": [
+        "#FFFFFF",
+        "#FFFFFF"
+      ],
+      "release": 9,
+      "rank": 254,
+      "dyes": [],
+      "anchor": "upperBack",
+      "sizePx": [
+        40,
+        64
+      ],
+      "motion": "cloth",
+      "segments": 16,
+      "texture": "capes/s07.png",
+      "animation": {
+        "sheet": "capes/s07.strip.png",
+        "frames": 32,
+        "frameMs": 90,
+        "layout": "horizontal",
+        "loop": true
+      }
+    },
+    {
+      "id": "rb.s08",
+      "name": "Ghostfire",
+      "slot": "cape",
+      "category": "cape",
+      "price": 0,
+      "access": "free",
+      "discount": 0,
+      "colors": [
+        "#FFFFFF",
+        "#FFFFFF"
+      ],
+      "release": 9,
+      "rank": 253,
+      "dyes": [],
+      "anchor": "upperBack",
+      "sizePx": [
+        40,
+        64
+      ],
+      "motion": "cloth",
+      "segments": 16,
+      "texture": "capes/s08.png",
+      "animation": {
+        "sheet": "capes/s08.strip.png",
+        "frames": 32,
+        "frameMs": 90,
+        "layout": "horizontal",
+        "loop": true
+      }
+    },
+    {
+      "id": "rb.s09",
+      "name": "Midnight Prowler",
+      "slot": "cape",
+      "category": "cape",
+      "price": 0,
+      "access": "free",
+      "discount": 0,
+      "colors": [
+        "#FFFFFF",
+        "#FFFFFF"
+      ],
+      "release": 9,
+      "rank": 252,
+      "dyes": [],
+      "anchor": "upperBack",
+      "sizePx": [
+        40,
+        64
+      ],
+      "motion": "cloth",
+      "segments": 16,
+      "texture": "capes/s09.png",
+      "animation": {
+        "sheet": "capes/s09.strip.png",
+        "frames": 32,
+        "frameMs": 90,
+        "layout": "horizontal",
+        "loop": true
+      }
+    },
+    {
+      "id": "rb.s10",
+      "name": "Neon Pursuit",
+      "slot": "cape",
+      "category": "cape",
+      "price": 0,
+      "access": "free",
+      "discount": 0,
+      "colors": [
+        "#FFFFFF",
+        "#FFFFFF"
+      ],
+      "release": 9,
+      "rank": 251,
+      "dyes": [],
+      "anchor": "upperBack",
+      "sizePx": [
+        40,
+        64
+      ],
+      "motion": "cloth",
+      "segments": 16,
+      "texture": "capes/s10.png",
+      "animation": {
+        "sheet": "capes/s10.strip.png",
+        "frames": 32,
+        "frameMs": 90,
+        "layout": "horizontal",
+        "loop": true
+      }
+    },
+    {
+      "id": "rb.d01",
+      "name": "Shadow Spinner",
+      "slot": "shield",
+      "category": "shield",
+      "price": 159,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#C81A43",
+        "#FFBD76"
+      ],
+      "release": 9,
+      "rank": 250,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/d01.json",
+      "triangles": 938,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.d02",
+      "name": "Eye of Dusk",
+      "slot": "shield",
+      "category": "shield",
+      "price": 159,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#137680",
+        "#69FFDB"
+      ],
+      "release": 9,
+      "rank": 249,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/d02.json",
+      "triangles": 788,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.d03",
+      "name": "Sky Rush",
+      "slot": "shield",
+      "category": "shield",
+      "price": 159,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#E74536",
+        "#FFCD53"
+      ],
+      "release": 9,
+      "rank": 248,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/d03.json",
+      "triangles": 757,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.d04",
+      "name": "Vault Breaker",
+      "slot": "shield",
+      "category": "shield",
+      "price": 159,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#3F5897",
+        "#8BFED4"
+      ],
+      "release": 9,
+      "rank": 247,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/d04.json",
+      "triangles": 1084,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.d05",
+      "name": "Wyrmfire",
+      "slot": "shield",
+      "category": "shield",
+      "price": 159,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#B62734",
+        "#FF9427"
+      ],
+      "release": 9,
+      "rank": 246,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/d05.json",
+      "triangles": 624,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.d06",
+      "name": "Iron Swing",
+      "slot": "shield",
+      "category": "shield",
+      "price": 159,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#6A36B9",
+        "#C7A1FF"
+      ],
+      "release": 9,
+      "rank": 245,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/d06.json",
+      "triangles": 964,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.d07",
+      "name": "Witchbrew",
+      "slot": "shield",
+      "category": "shield",
+      "price": 159,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#0E916E",
+        "#ABFC65"
+      ],
+      "release": 9,
+      "rank": 244,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/d07.json",
+      "triangles": 961,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.d08",
+      "name": "Frost Lotus",
+      "slot": "shield",
+      "category": "shield",
+      "price": 159,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#237DC3",
+        "#99F6FF"
+      ],
+      "release": 9,
+      "rank": 243,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/d08.json",
+      "triangles": 848,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.w01",
+      "name": "Sakura Festival",
+      "slot": "wings",
+      "category": "wings",
+      "price": 299,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#C62348",
+        "#FFE2C9"
+      ],
+      "release": 9,
+      "rank": 242,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/w01.json",
+      "triangles": 986,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.w02",
+      "name": "Royal Peacock",
+      "slot": "wings",
+      "category": "wings",
+      "price": 299,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#088983",
+        "#65FCD2"
+      ],
+      "release": 9,
+      "rank": 241,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/w02.json",
+      "triangles": 926,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.w03",
+      "name": "Astral Fracture",
+      "slot": "wings",
+      "category": "wings",
+      "price": 299,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#5668DE",
+        "#98F7FF"
+      ],
+      "release": 9,
+      "rank": 240,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/w03.json",
+      "triangles": 1090,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.w04",
+      "name": "Midnight Chapel",
+      "slot": "wings",
+      "category": "wings",
+      "price": 299,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#7639C5",
+        "#FF77C8"
+      ],
+      "release": 9,
+      "rank": 239,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/w04.json",
+      "triangles": 998,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.p01",
+      "name": "Toast the Corgi",
+      "slot": "pet",
+      "category": "pet",
+      "price": 199,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#E78D3E",
+        "#D72E47"
+      ],
+      "release": 9,
+      "rank": 238,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/p01.json",
+      "triangles": 970,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.p02",
+      "name": "Rotor Scout",
+      "slot": "pet",
+      "category": "pet",
+      "price": 199,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#E9912C",
+        "#52E4F9"
+      ],
+      "release": 9,
+      "rank": 237,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/p02.json",
+      "triangles": 1088,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.p03",
+      "name": "Pond Prince",
+      "slot": "pet",
+      "category": "pet",
+      "price": 199,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#73C956",
+        "#FFCC43"
+      ],
+      "release": 9,
+      "rank": 236,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/p03.json",
+      "triangles": 1080,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.p04",
+      "name": "Moon Jelly",
+      "slot": "pet",
+      "category": "pet",
+      "price": 199,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#EA7DBA",
+        "#83F5FA"
+      ],
+      "release": 9,
+      "rank": 235,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/p04.json",
+      "triangles": 998,
+      "motion": "rigged",
+      "edition": 12
+    },
+    {
+      "id": "rb.a01",
+      "name": "Meteor Chase",
+      "slot": "aura",
+      "category": "aura",
+      "price": 179,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#FA3B19",
+        "#FFF6AC"
+      ],
+      "release": 9,
+      "rank": 234,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "atmosphere",
+      "anchor": "feet",
+      "period": 4900
+    },
+    {
+      "id": "rb.a02",
+      "name": "Moon Moths",
+      "slot": "aura",
+      "category": "aura",
+      "price": 179,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#7970FF",
+        "#FCA7ED"
+      ],
+      "release": 9,
+      "rank": 233,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "atmosphere",
+      "anchor": "feet",
+      "period": 8200
+    },
+    {
+      "id": "rb.a03",
+      "name": "Frost Blades",
+      "slot": "aura",
+      "category": "aura",
+      "price": 179,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#3386DA",
+        "#C0FFFF"
+      ],
+      "release": 9,
+      "rank": 232,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "atmosphere",
+      "anchor": "feet",
+      "period": 7200
+    },
+    {
+      "id": "rb.a04",
+      "name": "Event Horizon",
+      "slot": "aura",
+      "category": "aura",
+      "price": 179,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#5319AE",
+        "#F492FF"
+      ],
+      "release": 9,
+      "rank": 231,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "atmosphere",
+      "anchor": "feet",
+      "period": 6100
+    },
+    {
+      "id": "rb.a05",
+      "name": "Code Rain",
+      "slot": "aura",
+      "category": "aura",
+      "price": 179,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#099574",
+        "#A1FF8D"
+      ],
+      "release": 9,
+      "rank": 230,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "atmosphere",
+      "anchor": "feet",
+      "period": 3800
+    },
+    {
+      "id": "rb.a06",
+      "name": "Paper Lanterns",
+      "slot": "aura",
+      "category": "aura",
+      "price": 179,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#EF3853",
+        "#FFE48A"
+      ],
+      "release": 9,
+      "rank": 229,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "atmosphere",
+      "anchor": "feet",
+      "period": 9400
+    },
+    {
+      "id": "rb.a07",
+      "name": "Sakura Pond",
+      "slot": "aura",
+      "category": "aura",
+      "price": 179,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#F35B91",
+        "#FFF1C7"
+      ],
+      "release": 9,
+      "rank": 228,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "atmosphere",
+      "anchor": "feet",
+      "period": 8600
+    },
+    {
+      "id": "rb.a08",
+      "name": "Little Spirits",
+      "slot": "aura",
+      "category": "aura",
+      "price": 179,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#409FFF",
+        "#B8FFE9"
+      ],
+      "release": 9,
+      "rank": 227,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "atmosphere",
+      "anchor": "feet",
+      "period": 7900
+    },
+    {
+      "id": "rb.yb",
+      "name": "Hearthlight",
+      "slot": "cape",
+      "category": "cape",
+      "price": 0,
+      "access": "free",
+      "discount": 0,
+      "colors": [
+        "#FFFFFF",
+        "#FFFFFF"
+      ],
+      "release": 10,
+      "rank": 290,
+      "dyes": [],
+      "anchor": "upperBack",
+      "sizePx": [
+        40,
+        64
+      ],
+      "motion": "cloth",
+      "segments": 16,
+      "texture": "capes/yb.png",
+      "animation": {
+        "sheet": "capes/yb.strip.png",
+        "frames": 32,
+        "frameMs": 90,
+        "layout": "horizontal",
+        "loop": true
+      }
+    },
+    {
+      "id": "rb.yc",
+      "name": "Boreal Stag",
+      "slot": "cape",
+      "category": "cape",
+      "price": 0,
+      "access": "free",
+      "discount": 0,
+      "colors": [
+        "#FFFFFF",
+        "#FFFFFF"
+      ],
+      "release": 10,
+      "rank": 289,
+      "dyes": [],
+      "anchor": "upperBack",
+      "sizePx": [
+        40,
+        64
+      ],
+      "motion": "cloth",
+      "segments": 16,
+      "texture": "capes/yc.png",
+      "animation": {
+        "sheet": "capes/yc.strip.png",
+        "frames": 32,
+        "frameMs": 90,
+        "layout": "horizontal",
+        "loop": true
+      }
+    },
+    {
+      "id": "rb.y1",
+      "name": "Holly Velvet",
+      "slot": "head",
+      "category": "head",
+      "price": 169,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#C41639",
+        "#FFF5E7"
+      ],
+      "release": 10,
+      "rank": 288,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/y1.json",
+      "triangles": 1036,
+      "motion": "rigged"
+    },
+    {
+      "id": "rb.y2",
+      "name": "Crown of Frost",
+      "slot": "head",
+      "category": "head",
+      "price": 169,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#408BE8",
+        "#97FBFF"
+      ],
+      "release": 10,
+      "rank": 287,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/y2.json",
+      "triangles": 710,
+      "motion": "rigged"
+    },
+    {
+      "id": "rb.y3",
+      "name": "Solstice Stag",
+      "slot": "head",
+      "category": "head",
+      "price": 169,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#A03C24",
+        "#F3BD64"
+      ],
+      "release": 10,
+      "rank": 286,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/y3.json",
+      "triangles": 988,
+      "motion": "rigged"
+    },
+    {
+      "id": "rb.y8",
+      "name": "Winter Seraph",
+      "slot": "wings",
+      "category": "wings",
+      "price": 299,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#7298DA",
+        "#FCF8F1"
+      ],
+      "release": 10,
+      "rank": 285,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/y8.json",
+      "triangles": 892,
+      "motion": "rigged"
+    },
+    {
+      "id": "rb.y4",
+      "name": "Midnight Chimes",
+      "slot": "shield",
+      "category": "shield",
+      "price": 159,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#134399",
+        "#FFC458"
+      ],
+      "release": 10,
+      "rank": 284,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/y4.json",
+      "triangles": 1094,
+      "motion": "rigged"
+    },
+    {
+      "id": "rb.y5",
+      "name": "Yule Hart",
+      "slot": "shield",
+      "category": "shield",
+      "price": 159,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#BB1434",
+        "#08583F"
+      ],
+      "release": 10,
+      "rank": 283,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/y5.json",
+      "triangles": 1094,
+      "motion": "rigged"
+    },
+    {
+      "id": "rb.y6",
+      "name": "Jingle Fawn",
+      "slot": "pet",
+      "category": "pet",
+      "price": 199,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#B66B3D",
+        "#188872"
+      ],
+      "release": 10,
+      "rank": 282,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/y6.json",
+      "triangles": 1091,
+      "motion": "rigged"
+    },
+    {
+      "id": "rb.y7",
+      "name": "Polar Greetings",
+      "slot": "pet",
+      "category": "pet",
+      "price": 199,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#203D66",
+        "#E72C4D"
+      ],
+      "release": 10,
+      "rank": 281,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "model": "models/y7.json",
+      "triangles": 1086,
+      "motion": "rigged"
+    },
+    {
+      "id": "rb.y9",
+      "name": "Snow Waltz",
+      "slot": "aura",
+      "category": "aura",
+      "price": 179,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#65B7FF",
+        "#ECFFFF"
+      ],
+      "release": 10,
+      "rank": 280,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "atmosphere",
+      "anchor": "feet",
+      "period": 8400
+    },
+    {
+      "id": "rb.ya",
+      "name": "Midnight Fireworks",
+      "slot": "aura",
+      "category": "aura",
+      "price": 179,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#FE385E",
+        "#FFE492"
+      ],
+      "release": 10,
+      "rank": 279,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "motion": "atmosphere",
+      "anchor": "feet",
+      "period": 6500
+    },
+    {
+      "id": "rb.z01",
+      "name": "Final Kill",
+      "slot": "shield",
+      "category": "shield",
+      "price": 159,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#A81645",
+        "#FF7045"
+      ],
+      "release": 11,
+      "rank": 340,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "edition": 12,
+      "motion": "rigged",
+      "triangles": 782,
+      "model": "models/z01.json"
+    },
+    {
+      "id": "rb.z02",
+      "name": "Golden Apple",
+      "slot": "shield",
+      "category": "shield",
+      "price": 159,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#E68D23",
+        "#FFF08C"
+      ],
+      "release": 11,
+      "rank": 339,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "edition": 12,
+      "motion": "rigged",
+      "triangles": 702,
+      "model": "models/z02.json"
+    },
+    {
+      "id": "rb.z03",
+      "name": "Fireball Jump",
+      "slot": "shield",
+      "category": "shield",
+      "price": 159,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#D32B13",
+        "#FFD358"
+      ],
+      "release": 11,
+      "rank": 338,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "edition": 12,
+      "motion": "rigged",
+      "triangles": 748,
+      "model": "models/z03.json"
+    },
+    {
+      "id": "rb.z04",
+      "name": "Victory Crown",
+      "slot": "shield",
+      "category": "shield",
+      "price": 159,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#552588",
+        "#FFCA60"
+      ],
+      "release": 11,
+      "rank": 337,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "edition": 12,
+      "motion": "rigged",
+      "triangles": 776,
+      "model": "models/z04.json"
+    },
+    {
+      "id": "rb.z05",
+      "name": "Rush Hawk",
+      "slot": "shield",
+      "category": "shield",
+      "price": 159,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#14567F",
+        "#59F7F9"
+      ],
+      "release": 11,
+      "rank": 336,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "edition": 12,
+      "motion": "rigged",
+      "triangles": 662,
+      "model": "models/z05.json"
+    },
+    {
+      "id": "rb.z06",
+      "name": "Blast Timer",
+      "slot": "shield",
+      "category": "shield",
+      "price": 159,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#D51C34",
+        "#FFE456"
+      ],
+      "release": 11,
+      "rank": 335,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "edition": 12,
+      "motion": "rigged",
+      "triangles": 956,
+      "model": "models/z06.json"
+    },
+    {
+      "id": "rb.z07",
+      "name": "Luna Moth",
+      "slot": "companion",
+      "category": "companion",
+      "price": 199,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#78D8A7",
+        "#FFF5AB"
+      ],
+      "release": 11,
+      "rank": 334,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "edition": 12,
+      "motion": "hoverBee",
+      "triangles": 878,
+      "model": "models/z07.json"
+    },
+    {
+      "id": "rb.z08",
+      "name": "Berry Bat",
+      "slot": "companion",
+      "category": "companion",
+      "price": 199,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#533879",
+        "#FE82AB"
+      ],
+      "release": 11,
+      "rank": 333,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "edition": 12,
+      "motion": "hoverBee",
+      "triangles": 846,
+      "model": "models/z08.json"
+    },
+    {
+      "id": "rb.z09",
+      "name": "Red Panda",
+      "slot": "pet",
+      "category": "pet",
+      "price": 199,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#C7552B",
+        "#FFE3B5"
+      ],
+      "release": 11,
+      "rank": 332,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "edition": 12,
+      "motion": "rigged",
+      "triangles": 1086,
+      "model": "models/z09.json"
+    },
+    {
+      "id": "rb.z10",
+      "name": "Pearl Otter",
+      "slot": "pet",
+      "category": "pet",
+      "price": 199,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#906049",
+        "#84F4E5"
+      ],
+      "release": 11,
+      "rank": 331,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "edition": 12,
+      "motion": "rigged",
+      "triangles": 1068,
+      "model": "models/z10.json"
+    },
+    {
+      "id": "rb.z11",
+      "name": "Tide Dragon",
+      "slot": "pet",
+      "category": "pet",
+      "price": 199,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#188689",
+        "#FFE780"
+      ],
+      "release": 11,
+      "rank": 330,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "edition": 12,
+      "motion": "rigged",
+      "triangles": 886,
+      "model": "models/z11.json"
+    },
+    {
+      "id": "rb.z12",
+      "name": "Starling Cat",
+      "slot": "pet",
+      "category": "pet",
+      "price": 199,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#454069",
+        "#F7AF44"
+      ],
+      "release": 11,
+      "rank": 329,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "edition": 12,
+      "motion": "rigged",
+      "triangles": 832,
+      "model": "models/z12.json"
+    },
+    {
+      "id": "rb.z13",
+      "name": "Lighthouse",
+      "slot": "orbit",
+      "category": "orbit",
+      "price": 199,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#E43648",
+        "#6EEDFF"
+      ],
+      "release": 11,
+      "rank": 328,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "edition": 12,
+      "motion": "orbit",
+      "triangles": 880,
+      "model": "models/z13.json"
+    },
+    {
+      "id": "rb.z14",
+      "name": "Dune Oasis",
+      "slot": "orbit",
+      "category": "orbit",
+      "price": 199,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#F99145",
+        "#27DFC2"
+      ],
+      "release": 11,
+      "rank": 327,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "edition": 12,
+      "motion": "orbit",
+      "triangles": 706,
+      "model": "models/z14.json"
+    },
+    {
+      "id": "rb.z15",
+      "name": "Cloudliner",
+      "slot": "orbit",
+      "category": "orbit",
+      "price": 199,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#E73951",
+        "#FFE09F"
+      ],
+      "release": 11,
+      "rank": 326,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "edition": 12,
+      "motion": "orbit",
+      "triangles": 1072,
+      "model": "models/z15.json"
+    },
+    {
+      "id": "rb.z16",
+      "name": "Abyssal Bloom",
+      "slot": "orbit",
+      "category": "orbit",
+      "price": 199,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#932FFF",
+        "#45F4FB"
+      ],
+      "release": 11,
+      "rank": 325,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "edition": 12,
+      "motion": "orbit",
+      "triangles": 1062,
+      "model": "models/z16.json"
+    },
+    {
+      "id": "rb.z17",
+      "name": "Sakura Gate",
+      "slot": "orbit",
+      "category": "orbit",
+      "price": 199,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#DE2634",
+        "#FF9DB9"
+      ],
+      "release": 11,
+      "rank": 324,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "edition": 12,
+      "motion": "orbit",
+      "triangles": 1040,
+      "model": "models/z17.json"
+    },
+    {
+      "id": "rb.z18",
+      "name": "Carousel",
+      "slot": "orbit",
+      "category": "orbit",
+      "price": 199,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#CD244B",
+        "#FFE383"
+      ],
+      "release": 11,
+      "rank": 323,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "edition": 12,
+      "motion": "orbit",
+      "triangles": 788,
+      "model": "models/z18.json"
+    },
+    {
+      "id": "rb.z19",
+      "name": "Nine Tails",
+      "slot": "wings",
+      "category": "wings",
+      "price": 299,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#E7374A",
+        "#FFB85A"
+      ],
+      "release": 11,
+      "rank": 322,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "edition": 12,
+      "motion": "rigged",
+      "triangles": 746,
+      "model": "models/z19.json"
+    },
+    {
+      "id": "rb.z20",
+      "name": "Ocean Ray",
+      "slot": "wings",
+      "category": "wings",
+      "price": 299,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#1D7ED6",
+        "#5BFFE4"
+      ],
+      "release": 11,
+      "rank": 321,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "edition": 12,
+      "motion": "rigged",
+      "triangles": 942,
+      "model": "models/z20.json"
+    },
+    {
+      "id": "rb.z21",
+      "name": "Black Swan",
+      "slot": "wings",
+      "category": "wings",
+      "price": 299,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#312C57",
+        "#EAB774"
+      ],
+      "release": 11,
+      "rank": 320,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "edition": 12,
+      "motion": "rigged",
+      "triangles": 942,
+      "model": "models/z21.json"
+    },
+    {
+      "id": "rb.z22",
+      "name": "Solar Eclipse",
+      "slot": "wings",
+      "category": "wings",
+      "price": 299,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#C9542A",
+        "#FFD470"
+      ],
+      "release": 11,
+      "rank": 319,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "edition": 12,
+      "motion": "rigged",
+      "triangles": 1078,
+      "model": "models/z22.json"
+    },
+    {
+      "id": "rb.z23",
+      "name": "Lotus Empress",
+      "slot": "head",
+      "category": "head",
+      "price": 169,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#DC528B",
+        "#FFE2AE"
+      ],
+      "release": 11,
+      "rank": 318,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "edition": 12,
+      "motion": "rigged",
+      "triangles": 802,
+      "model": "models/z23.json"
+    },
+    {
+      "id": "rb.z24",
+      "name": "Nebula Cat",
+      "slot": "head",
+      "category": "head",
+      "price": 169,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#6245B1",
+        "#5EFBE4"
+      ],
+      "release": 11,
+      "rank": 317,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "edition": 12,
+      "motion": "rigged",
+      "triangles": 664,
+      "model": "models/z24.json"
+    },
+    {
+      "id": "rb.z25",
+      "name": "Corsair",
+      "slot": "head",
+      "category": "head",
+      "price": 169,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#51395B",
+        "#FF484D"
+      ],
+      "release": 11,
+      "rank": 316,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "edition": 12,
+      "motion": "rigged",
+      "triangles": 366,
+      "model": "models/z25.json"
+    },
+    {
+      "id": "rb.z26",
+      "name": "Thunder Oni",
+      "slot": "face",
+      "category": "face",
+      "price": 149,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#38439E",
+        "#80FDF6"
+      ],
+      "release": 11,
+      "rank": 315,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "edition": 12,
+      "motion": "rigged",
+      "triangles": 680,
+      "model": "models/z26.json"
+    },
+    {
+      "id": "rb.z27",
+      "name": "Gilded Lynx",
+      "slot": "face",
+      "category": "face",
+      "price": 149,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#CD723B",
+        "#FFE3A0"
+      ],
+      "release": 11,
+      "rank": 314,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "edition": 12,
+      "motion": "rigged",
+      "triangles": 700,
+      "model": "models/z27.json"
+    },
+    {
+      "id": "rb.z28",
+      "name": "Astral Lyre",
+      "slot": "back",
+      "category": "back",
+      "price": 179,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#52318D",
+        "#FEB958"
+      ],
+      "release": 11,
+      "rank": 313,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "edition": 12,
+      "motion": "rigged",
+      "triangles": 848,
+      "model": "models/z28.json"
+    },
+    {
+      "id": "rb.z29",
+      "name": "Deep Sea Tank",
+      "slot": "back",
+      "category": "back",
+      "price": 179,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#145C93",
+        "#65FFF8"
+      ],
+      "release": 11,
+      "rank": 312,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "edition": 12,
+      "motion": "rigged",
+      "triangles": 894,
+      "model": "models/z29.json"
+    },
+    {
+      "id": "rb.z30",
+      "name": "Chronoband",
+      "slot": "accessory",
+      "category": "accessory",
+      "price": 89,
+      "access": "paid",
+      "discount": 0,
+      "colors": [
+        "#37598D",
+        "#5CFFE7"
+      ],
+      "release": 11,
+      "rank": 311,
+      "dyes": [
+        "primary",
+        "secondary"
+      ],
+      "edition": 12,
+      "motion": "rigged",
+      "triangles": 742,
+      "model": "models/z30.json"
     }
   ],
   "files": {
@@ -2413,128 +5882,708 @@
       "sha256": "725cef7bf91d5cb021f9ccc42dfa23224cf608c5b6fc5b0858053d779af68b4e"
     },
     "models/guard.json": {
-      "bytes": 42080,
-      "sha256": "6a538b1972b764fb5638ca904943f7a5a4ccdcfb23f9a60b4e69285039b92848"
+      "bytes": 73499,
+      "sha256": "25a459e6ffd0abe0bc28ff5505625f721724978c350505cac8a36c2c47eeb31c"
     },
     "models/guard.png": {
       "bytes": 1218,
       "sha256": "a0a7834380cf9afb79024face67f5654b0782059feda63067e0f191cd3f5c401"
     },
     "models/bastion.json": {
-      "bytes": 23738,
-      "sha256": "69805e6ef3576b8946cf794c988ed9b0e9a33dd86c19f825bd6d6a4d11c14788"
+      "bytes": 49769,
+      "sha256": "f2aa18f856caa47840c24781a94ac7686616048e379813d5115da08b44296a5e"
     },
     "models/bastion.png": {
       "bytes": 1233,
       "sha256": "5230152b043e09c6d066a733ef11b37ad3623dc0cb06ed02d2db4315f30eb27b"
     },
     "models/sol.json": {
-      "bytes": 41504,
-      "sha256": "95be9ff04ea26b6b2da46c179bef9cb602192a3026b53b7a5d6e904da0e905af"
+      "bytes": 74337,
+      "sha256": "22fa792f2c16a19a8e7130b8f746fefe6c921f9aa4728683d9c74d1e52845b87"
     },
     "models/sol.png": {
       "bytes": 1273,
       "sha256": "05da85f52941acd421acd25423f9574f9c5fd5b512ff425a01ebd23ca3ced01a"
     },
     "models/sakura.json": {
-      "bytes": 52610,
-      "sha256": "72ba8b13feb2177b21c7a96c1f560c4c0610a3aee8d497a573caaf3582b75a16"
+      "bytes": 62005,
+      "sha256": "545721216e509cf8500b90c2da5f246f69f2df0b801e4f787eadde3d729e729a"
     },
     "models/sakura.png": {
       "bytes": 1248,
       "sha256": "c405173ac4ef1dd8f69d5f01b53526c2767fb7384e717fda2f80be6619ca7ec7"
     },
     "models/rover.json": {
-      "bytes": 36233,
-      "sha256": "9671aba8bb7338d38d3e262e7f769240de909ffad36dbf51bf3d7da240ff52c3"
+      "bytes": 75107,
+      "sha256": "3d5e59cdeb2655c088a443046db44644ad377582f416e60d5163ffd9675df249"
     },
     "models/rover.png": {
       "bytes": 1081,
       "sha256": "af9f0a56e9b4e7cdbe55ee363141d1a1ddcd36ffc5a59f1d7a82eaf53588a359"
     },
     "models/courier.json": {
-      "bytes": 33507,
-      "sha256": "40e3fbfe2c56be785acdc089a6c05adfab43057090ac8e79cc16d55d96f1747c"
+      "bytes": 59454,
+      "sha256": "3b3446b9096359b1afe0e91fd8c765c46023a98fed8fe848e709c9d7b48ee3ef"
     },
     "models/courier.png": {
       "bytes": 1197,
       "sha256": "5b0246fdcb0a523062710fc39933d87656625060dae3cbcea1e8080a377ff29c"
     },
     "models/fern.json": {
-      "bytes": 39075,
-      "sha256": "0421a3a020c0637f1ed881ef3dd16de8d9daede1041f31c7f78ba9970ac83146"
+      "bytes": 79518,
+      "sha256": "d6352646949531655e770d823284617e9a7e9a9b175f95adf58e2688a6960ab2"
     },
     "models/fern.png": {
       "bytes": 1237,
       "sha256": "11a8d675690efdf8dba65f9b9f34b47114961b00ecce8a7cdb109d2c928bb043"
     },
     "models/radio.json": {
-      "bytes": 37940,
-      "sha256": "fe9b97eb4fe043a98224a47094aeee4f426939376604ed8c315594a3f526f763"
+      "bytes": 68686,
+      "sha256": "ba6ef54879f098b93a08fc5b5c3fc3ae02644c2997fe2ae0ff0daf30ff5a71a8"
     },
     "models/radio.png": {
       "bytes": 1078,
       "sha256": "23e9119c796ff8f83cd2f1b079632c3dcb54fbcba225e75b307132173d0b768b"
     },
     "models/diadem.json": {
-      "bytes": 40774,
-      "sha256": "793ff941f0feeaf3f262b6d81000aff79b5c2c4ad76d501a0e672a45b59e25de"
+      "bytes": 64608,
+      "sha256": "a7d6ec5e7e0436fa1eda6d937ac1dbb8693fa91778ef38c79c69733c90637b26"
     },
     "models/briar.json": {
-      "bytes": 54388,
-      "sha256": "d673caa83c06e426cf4904c704cc1be268b90669fd85399cbe35398c8d428118"
+      "bytes": 72682,
+      "sha256": "b07f3ffd742f7692ae6ddfe042b3c542e1bba1aa9716021534899d0fd1d5e231"
     },
     "models/ivory.json": {
-      "bytes": 47543,
-      "sha256": "24cf961bb7f8ceee3ac0767caab282220220ca78535a4b7f806f41f2bd11592e"
+      "bytes": 58760,
+      "sha256": "29e48001b9506d4e098fcd922952d65bac53041d47dbb74083bcda4a1a6e844f"
     },
     "models/dusk.json": {
-      "bytes": 47541,
-      "sha256": "d1533d4eaec902d9c370ac1704db45bc8cb661ee98631c84f75acd181e6edc43"
+      "bytes": 64601,
+      "sha256": "e617402427af7607e057fdeb9141ac5360c984d82e89f42e5c2d7778f62e5632"
     },
     "models/saturn.json": {
-      "bytes": 37910,
-      "sha256": "5796fa3abbcb172207f58acb4d46a12275627ebf5def3004be9de52e63078d68"
+      "bytes": 69114,
+      "sha256": "b71e4b0b436e79c0ebc329a889ff13f1b9e2514dd7b9ec51373dfb0d834bcf36"
     },
     "models/umbra.json": {
-      "bytes": 65912,
-      "sha256": "29ab80afde572b4c84fff133c56893eee1378e40deae055e665be1911e899c3e"
+      "bytes": 64920,
+      "sha256": "914de01dbd68f00ad572d8f9c2e53adae8e66adfbb15844a674585288f06e9d3"
     },
     "models/wisp.json": {
-      "bytes": 24936,
-      "sha256": "0261952f9e0db45f134609f3bb96b3a9cbc7a0a7ba2f8e677c950f5385557c77"
+      "bytes": 41509,
+      "sha256": "a3128d6d75da04c5e8bcc733c148ab291e5b749f7fa3215b820411250b0facb8"
     },
     "models/prism.json": {
-      "bytes": 22040,
-      "sha256": "f2336883bd4dba87a35493513ef243ebea7578123d5d32b145e6d7578edd8606"
+      "bytes": 26325,
+      "sha256": "a89b7a34e154f229c07ada3a37470d80f208b3e434bbb5093ca0d6399552aa0e"
     },
     "models/cub.json": {
-      "bytes": 24456,
-      "sha256": "4622b3a114eab4bf5ceaf0c59d9f3aef617a6ef13cecae0dc6e0ef1d510926ee"
+      "bytes": 74973,
+      "sha256": "9b44fcf9da5230f06674854c4016e3b7183707830aa23802291c1f038844598b"
     },
     "models/kitsune.json": {
-      "bytes": 26286,
-      "sha256": "48519dee369ca2ddf817ec2cd92bd1c1d58de9770bd49ee62c9757969d5a3187"
+      "bytes": 61114,
+      "sha256": "36cdda4a73b6d8871bf26fdd126f6815e54e70c86d0cc1b47a58c121f8b5e5d9"
     },
     "models/owlet.json": {
-      "bytes": 25538,
-      "sha256": "7b6389eea39dfacc617b90ad13074d3051abbb80d92ca43d91c907346e62465d"
+      "bytes": 77465,
+      "sha256": "63f40ae9ef522d5030602b1381cefc615b419ea572f836cb9b2b690170b17d95"
     },
     "models/oni.json": {
-      "bytes": 14738,
-      "sha256": "131cc4a8642fcbb84e306ca11b71ccee48c29d5b85b112eb0b8a39c878ea6404"
+      "bytes": 47119,
+      "sha256": "ddf3b1450401db66a4ba87f178e98874743dadb32b71e82bfcbabf792b134140"
     },
     "models/visor.json": {
-      "bytes": 8131,
-      "sha256": "df389ce728bdd2212d430a61b1363dc9658ea2c904cff9148d970ede2a18506f"
+      "bytes": 37308,
+      "sha256": "45d6e87b9c90340c29490bb96aa6b530de33cc255da9f746ed0448dd91c52beb"
     },
     "models/band.json": {
-      "bytes": 5576,
-      "sha256": "a1f24a247c04f5e3c77d8eb4234fa70d05f1ec661eec37065aea946fa3d40459"
+      "bytes": 52727,
+      "sha256": "77e9dbb15a5533dc85a24df571326b61e9c32859f4739032bbff1afff308818e"
     },
     "models/guardian.json": {
       "bytes": 387209,
       "sha256": "d3a1a249750d28c6e0473a4f7c45fa45386ff60416d1d68f1ba28f7be9603b14"
+    },
+    "models/bed.json": {
+      "bytes": 46101,
+      "sha256": "1cacdbbde0a8b47201263feca73d3c444d0e3b0c7e4c67c7ab0e24dc6c53b0ae"
+    },
+    "models/void.json": {
+      "bytes": 48442,
+      "sha256": "0adc2fe031f2fa752a9dfd8f36f5e3bdb252ccff8f9dba1922aad71b56615932"
+    },
+    "models/ronin.json": {
+      "bytes": 48233,
+      "sha256": "f22ca98afb189fbf6efc347277928ecb7aa2dd99dab13927ee0f2dd09e4e9d35"
+    },
+    "models/isle.json": {
+      "bytes": 50476,
+      "sha256": "bae67abcbc333f73ab3b65752c8c1ad2fc90932930c12e646a3f7e8f462cd2de"
+    },
+    "models/carp.json": {
+      "bytes": 66199,
+      "sha256": "faba94c0980795ece983ec18629a32013bdec4a9b2cb66bf90af0231bb28797d"
+    },
+    "models/tnt.json": {
+      "bytes": 81551,
+      "sha256": "43dd990b470064c58110cdde5970acb14a144d75a4c17dcf11e17b014e387382"
+    },
+    "models/lumi.json": {
+      "bytes": 74289,
+      "sha256": "1f9cdacac2be74bc94206202a07c5ef9c891b3b56c4112177ef1ab96743a3dba"
+    },
+    "models/pole.json": {
+      "bytes": 68159,
+      "sha256": "c0ff4c701fe88980089bc8bf1235f67747436dc68620c7d7042ec595c7971782"
+    },
+    "models/bag.json": {
+      "bytes": 67933,
+      "sha256": "842c5fb789dd23503f6f65d11d4d97750e093ecacbf79c08a2ef7d20c7bb8f8d"
+    },
+    "models/rvn.json": {
+      "bytes": 70460,
+      "sha256": "6c7abea7e2cd55d482fc75c12f86dc336ee6205b9e34f386a075ea05564dfae2"
+    },
+    "models/fox.json": {
+      "bytes": 53685,
+      "sha256": "3922994ff1cadf0cbfae7baee6f80e608d4641d89cae5947e9dbe51bbe772dc7"
+    },
+    "models/sun.json": {
+      "bytes": 49493,
+      "sha256": "4ce4230087f8d47874a3dc9e5e3b00c9c50292aecde0da1d92b32e88ba6df7a1"
+    },
+    "models/sea.json": {
+      "bytes": 77266,
+      "sha256": "4b3d8a60df945a1b457b4ddababa3c1188ce113f552f48da2b70604772a1028d"
+    },
+    "models/nox.json": {
+      "bytes": 49526,
+      "sha256": "80dd092f07db4c242ed3ecd15938f71e7cbe0cdb758aab61e042bbfb2292cee7"
+    },
+    "models/hp.json": {
+      "bytes": 50144,
+      "sha256": "c3d44a86f63274b52ba73349c95f11402108d5d12bd0e7d68a5b267d24934298"
+    },
+    "models/luna.json": {
+      "bytes": 68081,
+      "sha256": "f14003981073d05d2496ff8525dfc364cd7a5f6a9d8b501d46d1412889a1f619"
+    },
+    "models/f01.json": {
+      "bytes": 48671,
+      "sha256": "a7469410b26beae0f163be3c9b96db2a9974a56852ef1ab7546c40bd69a0b4da"
+    },
+    "models/f02.json": {
+      "bytes": 51401,
+      "sha256": "d6bac45d94787e128d8b6af1225219792a7327921543f32bd6b85ce4dc308cad"
+    },
+    "models/f03.json": {
+      "bytes": 50890,
+      "sha256": "02b0fc460a11bd69b40e510e668f4ab602acd10af12cb438cb1ba6d7dd1c93e1"
+    },
+    "models/f04.json": {
+      "bytes": 54366,
+      "sha256": "dd756028f3d38cbab11a365abb7630c9c9428f0c9c2eb81f34937d18291e4985"
+    },
+    "models/f05.json": {
+      "bytes": 72682,
+      "sha256": "a7f6a4c6dba676896638faac9d198ec336a172aaea531f5b3018bf14d7b75eba"
+    },
+    "models/f06.json": {
+      "bytes": 56423,
+      "sha256": "a12553f59780a555fc26edcb4e1c6c5587bfc524c19c71b93a0fbf8c953bcb46"
+    },
+    "models/f07.json": {
+      "bytes": 41009,
+      "sha256": "986c77b0bce5443d05250b8b6e08989050e7c936e38d4ab22fd309163a2f1110"
+    },
+    "models/f08.json": {
+      "bytes": 55759,
+      "sha256": "89b2aac417cc9987dd3cb85799a59aff3022d0351fceadec894a9c9e050a611d"
+    },
+    "models/f09.json": {
+      "bytes": 60813,
+      "sha256": "bb7066afd2f45bf644f9929e18547099afa41b574d8aefaeb500a195af9f9e53"
+    },
+    "models/f10.json": {
+      "bytes": 64031,
+      "sha256": "fae36f9ea7916b9917e07f9330aa599c825994f0c40837d8e2249311c1f580e5"
+    },
+    "models/f11.json": {
+      "bytes": 39542,
+      "sha256": "6c54939d55332d8c7b1c279621f498cf0b65ef1d329f62aa8d289cc2e71dd52e"
+    },
+    "models/f12.json": {
+      "bytes": 40987,
+      "sha256": "752682eaa71f391a65eec5d46edb486c4f3ade3fa49534bb3cd96203fad76c2f"
+    },
+    "models/f13.json": {
+      "bytes": 70301,
+      "sha256": "22fb319c08b0548515fa312f0bb1fcf9bc4bb325c09c4efeebf9b800af4b22d3"
+    },
+    "models/f14.json": {
+      "bytes": 74061,
+      "sha256": "1798a16df611265d811a35dd61062f19882faf2847b8d020026c018a911ab228"
+    },
+    "models/f15.json": {
+      "bytes": 79172,
+      "sha256": "eb0731bf2a8478ee8b1e876f52d51fb89f6a08616435c1b1385f2084963df7b0"
+    },
+    "models/f16.json": {
+      "bytes": 67420,
+      "sha256": "eb1ec2fff10f1abb437a88cc7c32d7a451715c9e7806b1838c9af0171068da5d"
+    },
+    "models/c01.json": {
+      "bytes": 43521,
+      "sha256": "4d537a0b55b190c7312898ba3c48d919a2525c4bf19f141ffffb89165c033ab7"
+    },
+    "models/c02.json": {
+      "bytes": 68950,
+      "sha256": "f92c441dbd70160e5405903871e580cb7a8ca681889d0eac6411759f2447389d"
+    },
+    "models/c03.json": {
+      "bytes": 44968,
+      "sha256": "701b86b604ea7d67c8a2391e267700c8e53ca7e1f99bdd4a71a46b3187864fd9"
+    },
+    "models/c04.json": {
+      "bytes": 71581,
+      "sha256": "4e18032d0c47fbf32fbb8484eff906d5c276812b84c15878c276d6ae2f3e9599"
+    },
+    "models/c05.json": {
+      "bytes": 55424,
+      "sha256": "fcab8da0627550e6e2c27559e22ac6f70a06764cfa80d69c44caf9e040d5a2bb"
+    },
+    "models/c06.json": {
+      "bytes": 80315,
+      "sha256": "190019cc91fe7d7070180495caf3c488a26268831dd3f00eb7084c2e8c78910f"
+    },
+    "models/c07.json": {
+      "bytes": 66329,
+      "sha256": "09ec04e375645076df24886a22d05dbf1fd834676b6d07ea7c86d7b8b8ce5e8b"
+    },
+    "models/c08.json": {
+      "bytes": 56708,
+      "sha256": "20bd1b92ad380ec209e43b1afec8abe254c7c1cb96c59369d5e6aa124fcb44ec"
+    },
+    "models/c09.json": {
+      "bytes": 48993,
+      "sha256": "bc9062c24940f4e6f75ba2babd632dc5144fd43acf403dc2f67a7b8d050b0a84"
+    },
+    "models/c10.json": {
+      "bytes": 77084,
+      "sha256": "4256ae5fdb99109ca4b7abef20aaf00a676b0b6ecd10951656745d837598f642"
+    },
+    "models/c11.json": {
+      "bytes": 74833,
+      "sha256": "d3f3813e36cb6303e7fc76df2fb78b36c709cd532641f830eec17e6841e4d0fd"
+    },
+    "models/c12.json": {
+      "bytes": 76650,
+      "sha256": "c64b55d1bbb9154c10ad296c99633412b565cc2159a97fe87e16be7e7e7f1d7f"
+    },
+    "models/c13.json": {
+      "bytes": 67417,
+      "sha256": "35ae8acca30ff6639dab194b9128825f36983e611c7a896d1db71f752e557e80"
+    },
+    "models/c14.json": {
+      "bytes": 70186,
+      "sha256": "d707a1afbc93baa74cf2df8467e637d339852c0871a80f7756aef7ae5ca52960"
+    },
+    "models/c15.json": {
+      "bytes": 56013,
+      "sha256": "ba65e31cb5d82b183b084100a84bc71b38876d5c604dbf7f3d03b1bc0e17cec5"
+    },
+    "models/c16.json": {
+      "bytes": 65537,
+      "sha256": "30b77c08111602e22f8787ef53a19a53936ef536d8166efcb941a4c021485716"
+    },
+    "models/g01.json": {
+      "bytes": 43448,
+      "sha256": "120933362b42994020bdd4ba7f81fc8eeb0f08cab8c59576e8bd00f9ab0dc32d"
+    },
+    "models/g02.json": {
+      "bytes": 42751,
+      "sha256": "130e7e66d37b291147e81f05770b72281672af2343f667e340905717a1229eb9"
+    },
+    "models/g03.json": {
+      "bytes": 77367,
+      "sha256": "9a90e9296ae717f4cfb146532dd345a1955dc572a9dfc4a9766b36b015676dc7"
+    },
+    "models/g04.json": {
+      "bytes": 43832,
+      "sha256": "36b52411249548471787584e0e643789ca8decbc4527528ebae664c7382b7be3"
+    },
+    "models/g05.json": {
+      "bytes": 76096,
+      "sha256": "37dd34df1b8ae33b1e433cfb9a56983b674e81c94fc089c0c856d9091ab27488"
+    },
+    "models/g06.json": {
+      "bytes": 64092,
+      "sha256": "da19f7890c0bf4faf27e095508aba42eef8118c070a32a40f78aa27063709892"
+    },
+    "models/g07.json": {
+      "bytes": 32949,
+      "sha256": "768126c1ddc28059e18d707834b787bec1b37bd5c99d39f37f4456b90b3f0d8b"
+    },
+    "models/g08.json": {
+      "bytes": 52057,
+      "sha256": "9b636bc2b51eaf7813fc9819354afe01a4eecb3a07aa9cc904d0c314cc06c795"
+    },
+    "models/g09.json": {
+      "bytes": 62431,
+      "sha256": "b25fa07fbdae1be51c4312d437d3aba6c755678fb90074f9ef5cd6381c3ca0e5"
+    },
+    "models/g10.json": {
+      "bytes": 71351,
+      "sha256": "5b099cb4ed94a818628abd08a839959f683dabe42ec9264036025e93abe3c011"
+    },
+    "models/g11.json": {
+      "bytes": 75029,
+      "sha256": "5383d2f522fb165ac2a7cf5f186190f1af08c0fe012ad9c0835ed199bc7da108"
+    },
+    "models/g12.json": {
+      "bytes": 54303,
+      "sha256": "05b8d913aa783a2b17db4329df8d644bc30f5dd7bee28e8cd05a9cd94e02c7bc"
+    },
+    "models/gyro.json": {
+      "bytes": 59264,
+      "sha256": "33445ee3565b09470ff6259405c68477351944055add93049c71b99fc0e64bd6"
+    },
+    "models/cinder.json": {
+      "bytes": 44440,
+      "sha256": "83a77873813d5ae54bb94eff6136aae6e01acac597e0f49dc42934ad3a1ccd85"
+    },
+    "models/vesper.json": {
+      "bytes": 37883,
+      "sha256": "fdf581b663a60ffe77e528f3badfcb96411c54dd96a3b4f1ed6cffbb18ba1ce8"
+    },
+    "models/solstice.json": {
+      "bytes": 49038,
+      "sha256": "7d9cd24c7abb181fc8ba5380ab9175c8a3b65bcd089de9e4a7e1cf7fcc49f4cb"
+    },
+    "capes/s01.png": {
+      "bytes": 3172,
+      "sha256": "403c80a1965c3bd4a7289f2b8cc06934efc8069f301175f440d3f453ef89e697"
+    },
+    "capes/s01.strip.png": {
+      "bytes": 84828,
+      "sha256": "05a61d9868bbb0218a2e2911237406c18f67483fc5f33a6c6c9f2b4e6ac40d29"
+    },
+    "capes/s02.png": {
+      "bytes": 3651,
+      "sha256": "4b55b4a445b90b59d79c265b1053275e86f16b6c01db35398c07d7b8e5b33d85"
+    },
+    "capes/s02.strip.png": {
+      "bytes": 105924,
+      "sha256": "51ae44767906d5aaccce2c1ca5b95393ee920eadbdf7d4512e6804202228dfa9"
+    },
+    "capes/s03.png": {
+      "bytes": 2818,
+      "sha256": "f9ca073efb4f0d8f766002a3d705f9c73711033a6b1cb2e303f51b65ea9c63af"
+    },
+    "capes/s03.strip.png": {
+      "bytes": 70623,
+      "sha256": "3e04d39ce278152311927fe8b1a173838869b62311afab264ca2ec7abdb66bf4"
+    },
+    "capes/s04.png": {
+      "bytes": 2829,
+      "sha256": "7a7d243268daa55d20444b6502da463a37af0dcd6b03212318442c33362efec4"
+    },
+    "capes/s04.strip.png": {
+      "bytes": 74038,
+      "sha256": "9203a4b6f73f315fe9832ed244f943ec42a84b7c6d8683b4c5015f037ce0260e"
+    },
+    "capes/s05.png": {
+      "bytes": 3894,
+      "sha256": "054ab54c5993fce58ffbe941e19d2b8e16fe0ca35c623a15bb9ee5093656ae44"
+    },
+    "capes/s05.strip.png": {
+      "bytes": 113587,
+      "sha256": "7dfb372d36605d2753e0d6be9cfedd1bf03c49f481cc9d949bd79a0eda91f414"
+    },
+    "capes/s06.png": {
+      "bytes": 4244,
+      "sha256": "ee4feff032061d1f68fe3eacb4cd89ac646c93159792ff8c92489ec3a342b912"
+    },
+    "capes/s06.strip.png": {
+      "bytes": 112979,
+      "sha256": "1c76eb500f5cef36ef69e5217f497c4b490c51c4d5865a7ec148709149814140"
+    },
+    "capes/s07.png": {
+      "bytes": 2406,
+      "sha256": "049ff503f71e44d5eda00eacd3708c73c37eb70dcb256eaa7ccf58889b36407b"
+    },
+    "capes/s07.strip.png": {
+      "bytes": 59766,
+      "sha256": "3b488a878059d10d9ed0113290f964f748b7b99cae0fcff367949b442d7d9e1e"
+    },
+    "capes/s08.png": {
+      "bytes": 3654,
+      "sha256": "a664fea3f7ad84ac8671c49a26ca653b042b2e93f565bc39f683545c1630637d"
+    },
+    "capes/s08.strip.png": {
+      "bytes": 106061,
+      "sha256": "2e2f6960cce595463d5ed726ff427e999240e7efc75028e58d9460fbd118d8de"
+    },
+    "capes/s09.png": {
+      "bytes": 2690,
+      "sha256": "331fdc97ab6e0ec86ee35c15773edd0dafe16b5f8f08cf5f61789fd8c72f369c"
+    },
+    "capes/s09.strip.png": {
+      "bytes": 64653,
+      "sha256": "7160460e7bed675082fd691d3915634d5037a333b8909f6ed16fa5a974942fd5"
+    },
+    "capes/s10.png": {
+      "bytes": 3462,
+      "sha256": "cae9507cacc3fee6fd4fae9a43714634f5d6360cc162163b59df9efd09ded74e"
+    },
+    "capes/s10.strip.png": {
+      "bytes": 83619,
+      "sha256": "b34633c7f6c0f81a029020ec12ab9be5b7d0e1da75103c1e7cf01a6f781bcb98"
+    },
+    "models/d01.json": {
+      "bytes": 66924,
+      "sha256": "75b4ff69df2926725c9bd21a22971dee44aaea1acad844532918f005d1bf6c0b"
+    },
+    "models/d02.json": {
+      "bytes": 56098,
+      "sha256": "cc4d5435c6613265fa23f0abe72020e108529a0ec209f4f64904cb744dbb75f9"
+    },
+    "models/d03.json": {
+      "bytes": 56775,
+      "sha256": "25b205e4645336c0115a8bc5269243f21960aa13763c406cda1766d710bb3414"
+    },
+    "models/d04.json": {
+      "bytes": 78087,
+      "sha256": "42e00853737f576acc782d3aaba787e9979a440a025fbc4ff9d362f25d76f64c"
+    },
+    "models/d05.json": {
+      "bytes": 45791,
+      "sha256": "8ecaa14dbb325aa1530970906b17e89eee4324ac8e12423c87939231be038f23"
+    },
+    "models/d06.json": {
+      "bytes": 70159,
+      "sha256": "8172bbfefa93ed509e245d56ad835f194ac2202458b1bd2b2423031e1ea42a1d"
+    },
+    "models/d07.json": {
+      "bytes": 72134,
+      "sha256": "0574ba306f3ef72917724a6390b50353827e81ddb81eaa1608c6ae54e29c3fd2"
+    },
+    "models/d08.json": {
+      "bytes": 60632,
+      "sha256": "a3fe6ff20635a02e4ddcd06b8002241a6862bdf0bf6402b4959e773487d89561"
+    },
+    "models/w01.json": {
+      "bytes": 71613,
+      "sha256": "d854c1b95dff34afd171bed2c18acea1abcaaf997c7b53af60153770360647a5"
+    },
+    "models/w02.json": {
+      "bytes": 67955,
+      "sha256": "2e9798e78c20af4839c8b9dbb5c8521e18368a78b70355a0f2a20127851b17a2"
+    },
+    "models/w03.json": {
+      "bytes": 81356,
+      "sha256": "43d08f3fdb8e020c012ad6334478ebe8d6a5eb1924f833b207b5d6c79f2fd86b"
+    },
+    "models/w04.json": {
+      "bytes": 69748,
+      "sha256": "831c8213347188d6b3653809be64337e1b051214a30b21e5f505912c7c2e16a6"
+    },
+    "models/p01.json": {
+      "bytes": 69455,
+      "sha256": "d85648dbfdae75baae43058b1cd25861bf59af3195ff9d8dfa5e20b246dfa386"
+    },
+    "models/p02.json": {
+      "bytes": 80202,
+      "sha256": "08e35e6870b4e03f6b281502cdfe52a8c2eaed984a9acb645968e32fce4a4671"
+    },
+    "models/p03.json": {
+      "bytes": 78162,
+      "sha256": "c4ab96a72b859d95b3c1739d62756e21f69a017e16663915930f4ec66a5dcffe"
+    },
+    "models/p04.json": {
+      "bytes": 72787,
+      "sha256": "ddbcfbd0a7c7c69c8340bf39bd9a74faf21d11edc883e98693188160b0b69374"
+    },
+    "capes/yb.png": {
+      "bytes": 6290,
+      "sha256": "f88f538107c062eb6eab7974d562e3e900fcae533956a2c1fcd2384c5e94fb10"
+    },
+    "capes/yb.strip.png": {
+      "bytes": 184277,
+      "sha256": "8dafac967f7dec1bc3a274ecd6a57d51002bc87e928761544a4a3a48dc5f496c"
+    },
+    "capes/yc.png": {
+      "bytes": 5598,
+      "sha256": "6df820d32c86e2f6d737a9e03abafa0d4de617cf1ece56f1b7311cef9951ba7b"
+    },
+    "capes/yc.strip.png": {
+      "bytes": 159016,
+      "sha256": "6172c5fea072f04e44ef09f73fade0c59629bce2b8ff8abb66914fce2e4dc642"
+    },
+    "models/y1.json": {
+      "bytes": 75010,
+      "sha256": "0cfac05267e06f244c1c576571cb234ed70827e464535673db614552b79934b1"
+    },
+    "models/y2.json": {
+      "bytes": 51978,
+      "sha256": "79dcb0f8f2f30f0f8166bf9f90617bbc85c77035ec0f4006b5d0cba3ace63c3a"
+    },
+    "models/y3.json": {
+      "bytes": 71905,
+      "sha256": "1f7d841810d03fce92cbd541c8557ce9eef5129663eb4945a1d5f06178dcb321"
+    },
+    "models/y8.json": {
+      "bytes": 66591,
+      "sha256": "1864a263f909f41e874a262d3af57a3caf0c0fe6b0c8e1ff3ccaa3114159300c"
+    },
+    "models/y4.json": {
+      "bytes": 78372,
+      "sha256": "b0039bb81920207611cb4a95fe6ef72a31d88f07345b30288af5a5e371f85328"
+    },
+    "models/y5.json": {
+      "bytes": 79397,
+      "sha256": "d6908a5a4b78440de5c164507269b9afd401b3f60dd262f22a19eccda6644974"
+    },
+    "models/y6.json": {
+      "bytes": 79088,
+      "sha256": "d894185ba37ac0d331c7f94f5c60047e5355a9cf1a38763e374a3fc232fa5fc4"
+    },
+    "models/y7.json": {
+      "bytes": 78468,
+      "sha256": "f9f07185a23c19288503729309a9825277890eba116169d226131f109cc9b9b1"
+    },
+    "models/halo.json": {
+      "bytes": 40694,
+      "sha256": "cd3c3cc99bc6f8d315a8fbd820fd064672e643097140eb965e69e90d84b104eb"
+    },
+    "models/kestrel.json": {
+      "bytes": 70360,
+      "sha256": "5b74d2c948c676cf59f9bb40303469724a7cc3a50c94f0b9993e5d4a2f191d74"
+    },
+    "models/pip.json": {
+      "bytes": 69492,
+      "sha256": "fb96c97fa625abb9bd342b7d06b1721c608ad925269c32a064510199e01688e3"
+    },
+    "models/z01.json": {
+      "bytes": 58520,
+      "sha256": "0aa18eecf76443c0d9a84fdfad891646ed9c6ea03137405ae1f6be3b1f298668"
+    },
+    "models/z02.json": {
+      "bytes": 51774,
+      "sha256": "a7184922c9b439f04913da85525ffa386c90fe71250c0bbd5879d56075dd8c24"
+    },
+    "models/z03.json": {
+      "bytes": 55237,
+      "sha256": "a3bf1215e50f6a47f4ffeb7f9fdbb6d62ebea294315ad2398210f0307911ed80"
+    },
+    "models/z04.json": {
+      "bytes": 56496,
+      "sha256": "7f4c653a6a1d91ff11dd3a27f99f05cd4fe4c8bbfb08ef1dee763bf02b6222c0"
+    },
+    "models/z05.json": {
+      "bytes": 48398,
+      "sha256": "96a8a4391361b0c8d11492c68fe869c42d429760093dbf659bfcff80a8146fa7"
+    },
+    "models/z06.json": {
+      "bytes": 71577,
+      "sha256": "66efe3ff76e47e9544bfbf830236bdf33dd4c1fc1f49d17fd3d66b6b673c9919"
+    },
+    "models/z07.json": {
+      "bytes": 65452,
+      "sha256": "89d127501acc0a6bd32d61af75701ea15f5e422c9f9501ad3860b09a5ca638da"
+    },
+    "models/z08.json": {
+      "bytes": 63067,
+      "sha256": "4c490b5a557fdfb814cb3dd3ad56b9fb84e4496c786c0bdbf9d67350858ef1cd"
+    },
+    "models/z09.json": {
+      "bytes": 78555,
+      "sha256": "381df2d9b90db95a555cd3d488700c595ad3b5e0d7474d26e2f6ff00b99a6b26"
+    },
+    "models/z10.json": {
+      "bytes": 77515,
+      "sha256": "2747ad4d1c1b0de2786830efbd12711247ac58e9765c4f1f1cb3332e549bd7ad"
+    },
+    "models/z11.json": {
+      "bytes": 65810,
+      "sha256": "bf2e18dd065f0969ac59decf4bf79b9bf4775990dad7f48b0b571fabec618d1f"
+    },
+    "models/z12.json": {
+      "bytes": 60213,
+      "sha256": "427e9028022af406f6f961f860d489d75b30e4e022b974013e64b378d4cd5584"
+    },
+    "models/z13.json": {
+      "bytes": 67991,
+      "sha256": "4ec167e3938216b7c706f0dfe7efd8a03bee7044eec10a46c142177e8cd2c422"
+    },
+    "models/z14.json": {
+      "bytes": 53995,
+      "sha256": "c467523376d18241cc0af4066c4bbb0d289669e375e37aa1547a6111a0de0ed1"
+    },
+    "models/z15.json": {
+      "bytes": 79281,
+      "sha256": "94c7d03d6607184211da10acd6d82e5b2496086c4af5a39ea8ba003f4c0dd7af"
+    },
+    "models/z16.json": {
+      "bytes": 78858,
+      "sha256": "3c4f4e0825275033b71426974a0969e19fc3676426bf2f0493d028b9b066b801"
+    },
+    "models/z17.json": {
+      "bytes": 75851,
+      "sha256": "739d955d067654d4a544f604fa25afc86e202040fbecf5a96811fc7b061376c2"
+    },
+    "models/z18.json": {
+      "bytes": 55527,
+      "sha256": "6e41866adad3da6457d964f8a03dc474c7c120772650d4e26648e2029e52a02d"
+    },
+    "models/z19.json": {
+      "bytes": 56193,
+      "sha256": "6774c57235eb1b6343274b223049c5e8f7611af2d63e8478a643fe6fc8155bea"
+    },
+    "models/z20.json": {
+      "bytes": 68331,
+      "sha256": "11eaf259d41691bb295bc2357fb3586afdebf7cc13e1d7f8b57e3ee22f1e02a6"
+    },
+    "models/z21.json": {
+      "bytes": 70252,
+      "sha256": "472ecea05563c8c20b375c12aab77f9c86e42b247e7e7b91f211eb5a8dac4af8"
+    },
+    "models/z22.json": {
+      "bytes": 79231,
+      "sha256": "27637b2b9c35768ca56d6a1f8c77fc8dff6b0661858c892ceb89203004268c56"
+    },
+    "models/z23.json": {
+      "bytes": 58667,
+      "sha256": "b472b40eee40a7641705b266fc5071a67d6b53aa8decd5d787e7aba1aa8075bf"
+    },
+    "models/z24.json": {
+      "bytes": 48780,
+      "sha256": "0dee302d7bb7a4e719f36b70e3640e7bc7eb3488c32288bc6ef18f9a0e75adf5"
+    },
+    "models/z25.json": {
+      "bytes": 26621,
+      "sha256": "6f4990c24dc45e1f96cf22e0906c4ef68ad4cc7bbb9166c6d417004616100113"
+    },
+    "models/z26.json": {
+      "bytes": 49404,
+      "sha256": "428a76dc7628fdc009de87d36536714f5ad38ecd860752b173a1e8ddca08d642"
+    },
+    "models/z27.json": {
+      "bytes": 51409,
+      "sha256": "47933a94abe5d963dc6ab05a87f7aa9d43686597aec78ccdd74813ed15d1450c"
+    },
+    "models/z28.json": {
+      "bytes": 65496,
+      "sha256": "64705950003998588c0ca286810ca9a599ff55d561c710e9a109c440b88d1718"
+    },
+    "models/z29.json": {
+      "bytes": 67490,
+      "sha256": "5928fcd7516ce1609a7ea5d3f74d1cbbf399331760f464f7f5889965897b6240"
+    },
+    "models/z30.json": {
+      "bytes": 51623,
+      "sha256": "fe975a1f27d43cccc2f6118a29c4449027ad2872f76147577ea6586a055abcce"
     }
   },
   "categories": {

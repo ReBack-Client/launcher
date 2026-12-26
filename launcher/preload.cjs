@@ -1,6 +1,7 @@
 'use strict';
 const {contextBridge,ipcRenderer} = require('electron');
 contextBridge.exposeInMainWorld('reback',{
+  copyBuild:()=>ipcRenderer.invoke('copy-build'),
   startup:()=>ipcRenderer.invoke('startup'),
   locale:lang=>ipcRenderer.invoke('locale',lang),
   onReward:callback=>ipcRenderer.on('reward',(_,message)=>callback(message)),
@@ -18,10 +19,11 @@ contextBridge.exposeInMainWorld('reback',{
   onDismiss:f=>ipcRenderer.on('shop-dismiss',f),
   onStore:f=>ipcRenderer.on('shop-open',(_,page)=>f(page)),
   shopClose:()=>ipcRenderer.invoke('shop-close'),
-  skin:()=>ipcRenderer.invoke('skin'),
+  skin:slot=>ipcRenderer.invoke('skin',slot),
   authenticate:(mode,name,password,remember)=>ipcRenderer.invoke('authenticate',mode,name,password,remember),
   logout:()=>ipcRenderer.invoke('logout'),
   diagnostics:value=>ipcRenderer.invoke('diagnostics',value),
+  option:(key,value)=>ipcRenderer.invoke('launcher-option',{key,value}),
   supportLog:action=>ipcRenderer.invoke('support-log',action),
   remember:value=>ipcRenderer.invoke('remember',value),
   save:preferences=>ipcRenderer.invoke('save',preferences),

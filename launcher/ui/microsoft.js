@@ -47,9 +47,23 @@ const MicrosoftUI=(()=>{
     el('h2','',title).id='ms-title';
     if(desc)el('p','ms-desc',desc);
   }
+  function head(parent,slot,selected=false){
+    const canvas=el('canvas','ms-avatar','',parent);
+    canvas.width=canvas.height=80;canvas.setAttribute('aria-hidden','true');
+    const draw=look=>{
+      const ctx=canvas.getContext('2d');
+      ctx.clearRect(0,0,80,80);Character.avatar(ctx,look,0,0,80);
+    };
+    const active=selected&&(state.localLook||state.profiles?.[0]);
+    draw(active||{look:0});
+    if(active&&(state.localLook||active.skin))return;
+    api.skin(slot).then(Character.decodeSkin).then(skin=>{
+      if(skin&&canvas.isConnected)draw({skin});
+    }).catch(()=>{ /* Keep the fallback face while offline. */ });
+  }
   function profile(label,name,selected,action){
     const b=button('',action,'ms-profile'+(selected?' current':''));
-    el('b','ms-avatar',name.slice(0,2).toUpperCase(),b);
+    head(b,label==='Microsoft'?'microsoft':'reback',selected);
     const box=el('span','','',b);
     el('small','',label,box);el('strong','',name,box);
     el('span','ms-tick',selected?'✓':'›',b);b.setAttribute('aria-pressed',String(selected));
@@ -71,7 +85,8 @@ const MicrosoftUI=(()=>{
       el('small','ms-label',t('Сохранённые аккаунты','Saved accounts'));
       for(const row of state.saved){
         const line=el('div','ms-row');
-        button(row.nickname,()=>run({action:'switch',id:row.id}),'ms-switch',line);
+        const saved=button('',()=>run({action:'switch',id:row.id}),'ms-switch',line);
+        head(saved,row.id);el('span','',row.nickname,saved);
         button(t('Забыть','Forget'),()=>run({action:'forget',id:row.id}),'ms-forget',line);
       }
     }
@@ -82,7 +97,7 @@ const MicrosoftUI=(()=>{
     if(waiting)return;
     step='device';
     header(t('Вход через Microsoft','Sign in with Microsoft'),t('Запрашиваем код на сайте Microsoft…','Requesting a code from Microsoft…'));
-    el('div','ms-wait');
+    el('div','ms-wait');button(t('Отмена','Cancel'),close,'ms-alt');
     void run({action:'device',keep:state.remember});
   }
   api.onMicrosoft(({code,seconds})=>{

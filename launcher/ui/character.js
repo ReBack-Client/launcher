@@ -141,19 +141,64 @@ const Character = (() => {
     limb('head',[0,-12,0],[8,8,8],[0,-8,0],[.012,-.13,-.023]);
     return list.sort((a,b)=>a.depth-b.depth);
   }
-  function facePaint(ctx,s,part,face,layer,logo){
+  // Decode each skin once. All visible faces share one small texture upload
+  // per pose, instead of setting a CSS colour and drawing every texel.
+  const surfaces=new WeakMap();
+  function prepare(ctx,s){
+    let atlas=surfaces.get(ctx);
+    if(!atlas){
+      const sheet=document.createElement('canvas');
+      sheet.width=sheet.height=128;
+      const paint=sheet.getContext('2d');
+      atlas={sheet,paint,image:paint.createImageData(128,128),tiles:new Map()};
+      surfaces.set(ctx,atlas);
+    }
+    if(atlas.skin!==s.skin||atlas.look!==s.look||atlas.cape!==s.cape){
+      atlas.tiles.clear();atlas.blocks=null;
+      atlas.skin=s.skin;atlas.look=s.look;atlas.cape=s.cape;
+    }
+    if(atlas.blocks&&s.yaw===atlas.yaw&&s.walk===atlas.walk&&s.wave===atlas.wave)return atlas;
+    atlas.yaw=s.yaw;atlas.walk=s.walk;atlas.wave=s.wave;
+    const pixels=atlas.image.data;
+    pixels.fill(0);
+    let count=0;
+    atlas.blocks=makeBlocks(s,s.yaw);
+    for(const {part,faces,layer} of atlas.blocks)for(const face of faces){
+      const {index:f,w,h,nn}=face,key=part+':'+f+':'+layer;
+      let tile=atlas.tiles.get(key);
+      if(!tile){
+        tile=[];atlas.tiles.set(key,tile);
+        for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+          const orig=texture(s,part,f,x,y,layer);
+          if(!orig)continue;
+          const rgb=parseInt(orig.slice(1,7),16);
+          const shade=s.skin?1:part==='head'&&f<4&&y===4?.89:
+            (part==='body'||part.startsWith('leg'))&&y<2?.78:1;
+          tile.push({at:4*(y*128+x),r:rgb>>16,g:rgb>>8&255,b:rgb&255,shade,
+            variation:(noise(x,y,f)-.5)*(s.skin?.025:.18)});
+        }
+      }
+      if(!tile.length){face.empty=true;continue}
+      face.tx=(count%8)*16;face.ty=Math.floor(count++/8)*16;
+      const start=(face.ty*128+face.tx)*4;
+      const gain=.64+.34*Math.max(0,dot(nn,[-.5,-.35,.8]))+.13*Math.max(0,dot(nn,[.88,-.25,.25]));
+      const hot=Math.max(0,dot(nn,[.87,-.25,.34]))*10;
+      for(const p of tile){
+        const n=start+p.at,v=(gain+p.variation)*p.shade;
+        pixels[n]=p.r*v+hot;pixels[n+1]=p.g*v+hot*.64;pixels[n+2]=p.b*v+hot*.35;pixels[n+3]=255;
+      }
+    }
+    if(count)atlas.paint.putImageData(atlas.image,0,0,0,0,128,Math.ceil(count/8)*16);
+    return atlas;
+  }
+  function facePaint(ctx,s,part,face,layer,logo,sheet){
+    if(face.empty)return;
     const {A,B,C,index:f,nn,w,h}=face;
-    const gain=.64+.34*Math.max(0,dot(nn,[-.5,-.35,.8]))+.13*Math.max(0,dot(nn,[.88,-.25,.25]));
     const sunny=Math.max(0,dot(nn,[.87,-.25,.34]));
     ctx.save();ctx.transform((B[0]-A[0])/w,(B[1]-A[1])/w,(C[0]-A[0])/h,(C[1]-A[1])/h,A[0],A[1]);
     if(!layer){ctx.fillStyle='#252133';ctx.fillRect(-.01,-.01,w+.02,h+.02)}
-    for(let y=0;y<h;y++)for(let x=0;x<w;x++){
-      const orig=texture(s,part,f,x,y,layer);if(!orig)continue;
-      let v=gain+(noise(x,y,f)-.5)*(s.skin?.025:.18);
-      if(!s.skin&&part==='head'&&f<4&&y===4)v*=.89;
-      if((part==='body'||part.startsWith('leg'))&&y<2&&!s.skin)v*=.78;
-      ctx.fillStyle=tint(orig,v,sunny*10);ctx.fillRect(x-.021,y-.021,1.042,1.042);
-    }
+    ctx.imageSmoothingEnabled=false;
+    ctx.drawImage(sheet,face.tx,face.ty,w,h,0,0,w,h);
     if(!layer){
       const side=ctx.createLinearGradient(0,0,w,h*.15);
       side.addColorStop(0,'rgba(136,169,244,.14)');side.addColorStop(.25,'rgba(110,149,234,0)');
@@ -180,7 +225,8 @@ const Character = (() => {
       foot.addColorStop(0,'rgba(9,8,15,.7)');foot.addColorStop(1,'rgba(11,10,14,0)');
       ctx.fillStyle=foot;ctx.fillRect(-5,-5,10,10);ctx.restore();
     }
-    for(const block of makeBlocks(s,s.yaw))for(const face of block.faces)facePaint(ctx,s,block.part,face,block.layer,logo);
+    const atlas=prepare(ctx,s);
+    for(const block of atlas.blocks)for(const face of block.faces)facePaint(ctx,s,block.part,face,block.layer,logo,atlas.sheet);
     ctx.restore();
   }
   function avatar(ctx,s,x,y,n){
@@ -191,5 +237,21 @@ const Character = (() => {
     }
     ctx.restore();
   }
-  return {draw,avatar};
+  async function decodeSkin(raw){
+    if(!raw)return;
+    let data=raw.rgba;
+    if(raw.png){
+      const bitmap=await createImageBitmap(new Blob([raw.png],{type:'image/png'}));
+      try{
+        if(bitmap.width!==64||![32,64].includes(bitmap.height))return;
+        const layer=document.createElement('canvas');
+        layer.width=64;layer.height=bitmap.height;
+        const ctx=layer.getContext('2d',{willReadFrequently:true});
+        ctx.drawImage(bitmap,0,0);
+        data=ctx.getImageData(0,0,64,bitmap.height).data;
+      }finally{bitmap.close()}
+    }
+    if(data&&[8192,16384].includes(data.length))return {data,h:data.length/256,slim:raw.slim};
+  }
+  return {draw,avatar,decodeSkin};
 })();

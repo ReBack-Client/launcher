@@ -21,9 +21,9 @@ Use a GitHub integration for this repository only. Restrict signing to this work
 
 | Configuration slug | Expected single ZIP member | ProductName | ProductVersion |
 | --- | --- | --- | --- |
-| identity | reback-identity.exe | Reback Launcher | 0.3.16 |
-| launcher | Reback.exe | Reback Launcher | 0.3.16 |
-| setup | Reback-Setup-0.3.16.exe | Reback Launcher | 0.3.16 |
+| identity | reback-identity.exe | Reback Launcher | 0.3.27 |
+| launcher | Reback.exe | Reback Launcher | 0.3.27 |
+| setup | Reback-Setup-0.3.27.exe | Reback Launcher | 0.3.27 |
 
 Use package.json version for VERSION in the table. The numeric PE fixed record appends a fourth zero. Require the exact release version and original filename where available. Enforce file attributes in SignPath itself. For a version bump update the installer rule. Verify timestamping and the certificate fingerprint. Never submit unmodified third-party software for signature. The customized Electron host contains upstream code. Obtain explicit review of this target and embedded unsigned third-party DLLs and NSIS uninstaller.
 
