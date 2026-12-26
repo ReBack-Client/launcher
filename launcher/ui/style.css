@@ -92,3 +92,18 @@ button:disabled{cursor:wait}
 #download::-webkit-progress-value{background:#f21039}
 #cancel-assets{position:relative;color:white;border:1px solid #ffffff50;padding:.7cqw 1.8cqw;font-size:1.35cqw}
 #cancel-assets:hover,#cancel-assets:focus-visible{background:#ffffff21;border-color:white}
+
+#reward{
+  --accent:#ff4466;position:fixed;inset:13% 4% auto auto;margin:0;
+  width:min(385px,41vw);padding:1em;border-radius:1em;border:1px solid #ffffff24;
+  background:linear-gradient(112deg,#302034,#131827 56%);box-shadow:0 12px 42px #05081580;
+  color:#fff;font:400 clamp(13px,1.24vw,18px)/1.35 RbInter,Arial,sans-serif;
+  -webkit-app-region:no-drag;overflow-wrap:anywhere;box-sizing:border-box
+}
+#reward:popover-open{display:grid;align-items:center;gap:.8em;grid-template-columns:auto minmax(0,1fr) auto}
+#reward[data-kind=coins]{--accent:#ffcf65;background:linear-gradient(112deg,#3b2b24,#131827 56%)}
+.reward-icon{display:grid;place-items:center;width:2.85em;height:2.85em;border-radius:.9em;background:#ffffff0d;color:var(--accent)}
+.reward-icon svg{width:1.55em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+#reward p{margin:.22em 0 0;color:var(--accent);font-weight:700;max-height:5.4em;overflow:auto}
+#reward button{position:static;color:#abb4ca;width:1.4em;height:1.4em;font-size:1.5em}
+#reward button:hover,#reward button:focus-visible{background:#ffffff16;color:white}

@@ -12,6 +12,10 @@ With networking enabled, Reback restores saved accounts, checks the online count
 
 The signed manifest is verified with the [public verification key](launcher/update-key.json). A compatible launcher version and valid file size and SHA-256 are required to install game bytes. A new installation requires an available signed manifest. The launcher in this source snapshot does not automatically install a replacement launcher. Download launcher upgrades manually from a reviewed release of this same project. An online game release can change independently of the launcher. The game is outside the scope of any SignPath request for this project.
 
+## Notifications
+
+With online features enabled, closing the window keeps the launcher in the Windows notification area. Right-click its icon and select Exit to stop it. A tray-only launcher is excluded from the player count. The launcher checks for account rewards during its usual presence check. It keeps a per-account delivery position locally with Windows-protected storage. Coins, cosmetics, bundles and update notices appear in the active launcher or through Windows when it is in the background. Windows notification settings determine whether a banner is shown. Full exit stops delivery until the next start. Launcher upgrades require manual installation.
+
 ## Build from source
 
 On a Windows x64 build machine with Node.js 24 LTS, the Rust MSVC toolchain and Windows SDK installed, run the following in a fresh checkout.

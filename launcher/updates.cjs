@@ -128,6 +128,10 @@ function createUpdater({root,version,userData,report,quit,offer=()=>{},request=r
   const receipt=path.join(root,'.reback-release.json');
   let active=bundled,local,highest=0,proposed=null,probe;
   const proposal=data=>{
+    if(compare(data.launcher.version,version)>0){
+      const {version:next,bytes,sha256}=data.launcher;
+      return {id:'manual-'+sha256,version:next,bytes,kind:'launcher',manual:true};
+    }
     const kind=data.launcher.version===version&&(data.client.sha256!==active.sha256||data.client.version!==active.version)?'client':null;
     if(!kind)return null;
     const item=data[kind];
@@ -183,6 +187,7 @@ function createUpdater({root,version,userData,report,quit,offer=()=>{},request=r
     if(selected){
       if(!data)throw Error('Release unavailable');
       const next=proposal(data);
+      if(next?.manual)return 'failed';
       if(next?.id!==selected){announce(next);return 'changed'}
     }
     const compatible=data?.launcher.version===version;

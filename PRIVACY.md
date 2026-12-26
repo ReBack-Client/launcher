@@ -13,6 +13,8 @@ Reback Launcher · Политика конфиденциальности / Priva
 
 Для игры по запросу пользователя лаунчер может скачать и запустить отдельный закрытый игровой клиент. Эта игра не входит в установщик и не покрывается подписью лаунчера. Перед запуском лаунчер проверяет подпись манифеста и контрольную сумму загрузки. Лаунчер может читать и дополнять папку .minecraft ресурсами с серверов Mojang. Файлы игры и её сетевые взаимодействия имеют отдельные условия. При подключении к серверу с проверкой лицензии официальный сервис сессий получает запрос на вход.
 
+При включённых сетевых функциях закрытие окна сворачивает лаунчер в трей. Лаунчер проверяет обновления и выдачу наград, локально сохраняет номер последнего события и может показывать уведомления Windows. Чтобы остановить проверку, выбери «Выйти» в трее.
+
 Отправка статистики производительности добровольная. Управление доступно в настройках. Локальный отчёт поддержки можно предварительно просмотреть и передать самостоятельно. Платёжные данные обрабатывает платёжный сервис при переходе к оплате. Для вопросов о доступе, сроках хранения и удалении данных обращайтесь в поддержку через reback.pro.
 
 ENGLISH
@@ -26,6 +28,8 @@ With networking enabled, the launcher contacts Reback for news, configuration, p
 Optional Microsoft login contacts Microsoft, Xbox and Minecraft Services. Reback checks a short-lived Minecraft bearer with the official service and stores the link, UUID, game name and verification dates. Microsoft refresh credentials stay on this machine. Microsoft login and checkout pages open in the system browser when requested.
 
 When you choose to play or verify files, the launcher can download the separate proprietary game. Play starts it after manifest signature and file integrity checks. The game is outside this installer and the launcher's signature. The launcher can read and add resources in .minecraft from Mojang. Game networking and content are subject to separate terms. The official session service receives join requests when licensed multiplayer requires them.
+
+With networking enabled, closing the window keeps the launcher in the system tray. It checks for updates and rewards, stores the last event number locally and can show Windows notifications. Select Exit in the tray to stop checking.
 
 Optional performance reports can be turned off in settings. You can preview and manually share a local support report. Payment details are handled on the payment provider's page. Contact Reback support via https://reback.pro/ about access, retention and deletion.
 

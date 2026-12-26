@@ -23,7 +23,7 @@ else {
   app.on('second-instance',()=>{
     if(!win || win.isDestroyed() || playing)return;
     if(win.isMinimized())win.restore();
-    win.focus();
+    win.show();win.focus();
   });
   app.whenReady().then(start);
 }
@@ -35,10 +35,10 @@ function start() {
   app.once('will-quit',()=>{record('launcher.quit');history.flush()});
   const account=accounts(userData,safeStorage,local?port:null,undefined,onlineAllowed);
   const send=(channel,data)=>{if(win&&!win.isDestroyed())win.webContents.send(channel,data)};
-  let liveInstall=false;
+  let liveInstall=false,notices;
   const updater=onlineAllowed?require('./updates.cjs').createUpdater({
     root,userData,version:app.getVersion(),quit:()=>app.quit(),
-    offer:release=>send('release-offer',release),
+    offer:release=>notices.update(release),
     report:event=>send(liveInstall?'release-progress':'progress',event?{...event,lang:account.language()}:null)
   }):null;
   const currentBuild=()=>updater?.client()||require('./bootstrap.cjs');
@@ -46,7 +46,8 @@ function start() {
   const updateOnline=()=>{
     pulse=pulse.then(async()=>{
       if(quitting)return;
-      const {total}=await account.presence(playing?'game':'launcher');
+      const {total,rewards}=await account.presence(playing?'game':'launcher',!playing&&!win.isVisible());
+      if(rewards?.length&&!quitting)notices.reward(rewards);
       send('online',Number.isSafeInteger(total)&&total>=0?total:null);
     }).catch(()=>send('online',null));
   };
@@ -160,6 +161,8 @@ function start() {
       devTools:!app.isPackaged,webviewTag:false,spellcheck:false
     }
   });
+  notices=require('./notifications.cjs').notifications(require('electron'),win,account,send,()=>playing);
+  win.on('show',()=>{if(checkedStartup)updateOnline()});
   win.setAspectRatio(16/9);
   win.removeMenu();
   const wc=win.webContents;
@@ -306,8 +309,13 @@ function start() {
     if(action==='close')win.close();
   });
   win.on('close',event=>{
+    if(game.running()){event.preventDefault();send('shop-dismiss');win.hide();return}
+    if((onlineAllowed||local)&&notices.hide()){
+      event.preventDefault();
+      if(checkedStartup)updateOnline();
+      return;
+    }
     resourceDownload?.abort();
-    if(game.running()){event.preventDefault();send('shop-dismiss');win.hide();}
   });
   win.once('ready-to-show',()=>win.show());
   win.loadURL(entry);

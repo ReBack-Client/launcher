@@ -26,6 +26,7 @@
   "launcher/installation.cjs",
   "launcher/main.cjs",
   "launcher/minecraft.cjs",
+  "launcher/notifications.cjs",
   "launcher/preload.cjs",
   "launcher/shapes.json",
   "launcher/skin.cjs",

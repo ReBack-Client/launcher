@@ -66,6 +66,11 @@
     $('release-actions').hidden=working||done;
     nowButton.textContent=Lang.t(phase==='failed'?'Повторить':'Обновить сейчас');
     laterButton.textContent=Lang.t('Позже');
+    laterButton.hidden=!!release.manual;
+    if(release.manual){
+      $('release-hint').textContent=Lang.current==='en'?'Update the launcher manually from a verified release.':'Обнови лаунчер вручную из проверенного выпуска.';
+      nowButton.textContent=Lang.current==='en'?'Got it':'Понятно';
+    }
     track.hidden=!working;
     if(percent===null){
       track.removeAttribute('aria-valuenow');track.firstElementChild.style.removeProperty('transform');
@@ -91,6 +96,7 @@
   chip.onclick=()=>{collapsed=false;showRelease();if(keyboard)nowButton.focus()};
   nowButton.onclick=async()=>{
     if(!release||s.pending||s.busy||s.running||phase==='installing'||$('microsoft').open||$('shop').open)return;
+    if(release.manual){collapsed=true;showRelease();return}
     const target=release;
     phase='installing';step='updates';percent=null;s.pending=true;
     $('languages').inert=true;paintRelease();schedule();
@@ -119,6 +125,18 @@
     $('warning').hidden=false;
     warningTimer=setTimeout(()=>$('warning').hidden=true,code?14000:6500);
   }
+  const reward=$('reward');
+  let rewardTimeout;
+  reward.querySelector('button').onclick=()=>reward.hidePopover();
+  native.onReward(message=>{
+    reward.dataset.kind=message.kind;
+    reward.querySelector('strong').textContent=message.title;
+    reward.querySelector('p').textContent=message.body;
+    reward.querySelector('button').ariaLabel=Lang.t('Закрыть');
+    reward.showPopover();
+    clearTimeout(rewardTimeout);
+    rewardTimeout=setTimeout(()=>reward.hidePopover(),7500);
+  });
   native.onOnline(total=>{
     $('online').hidden=!Number.isSafeInteger(total);
     $('online-total').textContent=String(total??'');

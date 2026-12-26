@@ -34,7 +34,7 @@ function accounts(directory, safeStorage, devPort, invoke, onlineAllowed=true) {
   const operations=new Map([['me','restore'],['login','login'],['register','register'],['minecraft','auth'],
     ['config','config'],['launch','launch'],['launch/consume','renew'],['cosmetics','wardrobe']]);
   let pulseStatus='';
-  async function request(route, data, token, trace=devPort?{route:'local'}:{},link) {
+  async function request(route, data, token, trace=devPort?{route:'local'}:{},link,pulseHeaders) {
     if(!onlineAllowed&&!devPort)return {error:'offline'};
     const op=operations.get(route)||(route==='online'||route.startsWith('presence/')?'presence':null);
     const done=measure(op);
@@ -54,6 +54,7 @@ function accounts(directory, safeStorage, devPort, invoke, onlineAllowed=true) {
         redirect:'error',signal:AbortSignal.timeout(route==='minecraft'?22000:route==='config'?11000:12000),
         headers:{'content-type':'application/json',...(token?{authorization:'Bearer '+token}:{}),
           ...(['config','minecraft/config','minecraft','launch/consume','launch'].includes(route)||link?{'x-reback-minecraft':'1'}:{}),
+          ...pulseHeaders,
           ...(link?{'x-reback-link':link}:{}),
           ...(route==='launch/consume'?{'x-reback-badges':'1'}:{}),
           ...proof(route,route==='register'?data.nickname+(link?'\n'+link:''):token)},
@@ -218,9 +219,33 @@ function accounts(directory, safeStorage, devPort, invoke, onlineAllowed=true) {
     if(reply.nickname!==user?.nickname||!validToken(reply.badgeToken))return {error:'unauthorized'};
     return {badgeToken:reply.badgeToken};
   }
-  function presence(state){
+  const cursors=new Map();
+  async function presence(state,tray=false){
     const key=user?token:state!=='game'&&ms.waitingToken();
-    return validToken(key)?request('presence/'+state,null,key):request('online');
+    if(!validToken(key))return request('online');
+    if(!user||state==='leave')return request('presence/'+state,null,key);
+    const id=user.id;
+    const file='rewards-'+id;
+    const saved=cursors.get(id)??read(file)?.seq;
+    const after=Number.isSafeInteger(saved)&&saved>0?saved:0;
+    const result=await request('presence/'+state,null,key,undefined,undefined,{
+      'x-reback-rewards':String(after),...(tray?{'x-reback-tray':'1'}:{})
+    });
+    const rewards=[];
+    if(token===key&&user?.id===id&&Array.isArray(result.rewards)){
+      let seq=cursors.get(id)??after;
+      for(const row of result.rewards.slice(0,10)){
+        if(!Number.isSafeInteger(row?.seq)||row.seq<=seq||!['item','coins','set'].includes(row.kind)||
+            typeof row.label!=='string'||!row.label.length||row.label.length>120)continue;
+        rewards.push({kind:row.kind,label:row.label});
+        seq=row.seq;
+      }
+      if(rewards.length){
+        cursors.set(id,seq);
+        write(file,{seq});
+      }
+    }
+    return {...result,rewards};
   }
   function cosmetics(data){
     if(!user||!validToken(token))return {error:'unauthorized'};

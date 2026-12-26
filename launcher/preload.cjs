@@ -3,6 +3,7 @@ const {contextBridge,ipcRenderer} = require('electron');
 contextBridge.exposeInMainWorld('reback',{
   startup:()=>ipcRenderer.invoke('startup'),
   locale:lang=>ipcRenderer.invoke('locale',lang),
+  onReward:callback=>ipcRenderer.on('reward',(_,message)=>callback(message)),
   onOnline:callback=>ipcRenderer.on('online',(_,total)=>callback(total)),
   onProgress:callback=>ipcRenderer.on('progress',(_,event)=>callback(event)),
   onVersion:callback=>ipcRenderer.on('version',(_,version)=>callback(version)),
