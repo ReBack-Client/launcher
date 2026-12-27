@@ -115,16 +115,36 @@
     warningTimer=setTimeout(()=>$('warning').hidden=true,code?14000:6500);
   }
   const reward=$('reward');
+  const dismissReward=reward.querySelector('.reward-close'),giftButton=reward.querySelector('.reward-action');
   let rewardTimeout;
-  reward.querySelector('button').onclick=()=>reward.hidePopover();
+  function closeReward(){clearTimeout(rewardTimeout);reward.hidePopover()}
+  function expireReward(){
+    clearTimeout(rewardTimeout);
+    if(reward.matches(':popover-open')&&!reward.matches(':hover,:focus-within'))
+      rewardTimeout=setTimeout(closeReward,giftButton.hidden?7500:15000);
+  }
+  reward.onpointerenter=()=>clearTimeout(rewardTimeout);
+  reward.onpointerleave=expireReward;
+  reward.addEventListener('focusin',()=>clearTimeout(rewardTimeout));
+  reward.addEventListener('focusout',()=>queueMicrotask(expireReward));
+  dismissReward.onclick=closeReward;
+  giftButton.onclick=()=>{
+    if(!s.account||s.busy||s.pending||s.running)return;
+    closeReward();
+    if(!$('advent').open)execute('advent');
+  };
   native.onReward(message=>{
     reward.dataset.kind=message.kind;
     reward.querySelector('strong').textContent=message.title;
     reward.querySelector('p').textContent=message.body;
-    reward.querySelector('button').ariaLabel=Lang.t('Закрыть');
+    dismissReward.ariaLabel=Lang.t('Закрыть');
+    giftButton.hidden=!message.advent;
+    if(message.advent){
+      giftButton.querySelector('span').textContent=Lang.current==='en'?'Open Advent':'Открыть адвент';
+      if(s.account&&!$('advent').open)Advent.watch(s,schedule);
+    }
     reward.showPopover();
-    clearTimeout(rewardTimeout);
-    rewardTimeout=setTimeout(()=>reward.hidePopover(),7500);
+    expireReward();
   });
   native.onOnline(total=>{
     s.online=Number.isSafeInteger(total)?total:null;schedule();
@@ -152,6 +172,7 @@
     $('updating').textContent=Lang.t(label)+'  '+event.percent+'%';
   });
   const messages={
+    ...Lang.authErrors,
     rejected:'Запусти игру через лаунчер Reback. Если он уже открыт, проверь файлы.',
     gameParent:'Windows не распознала лаунчер. Перезапусти Reback.',
     gameFrame:'Игра не получила данные запуска. Проверь файлы.',
@@ -184,6 +205,7 @@
     networkLogout:'Локальный выход. Сервер недоступен.'
   };
   async function bindProfile(result){
+    if(s.account&&s.account.name!==result.user?.nickname)closeReward();
     const name=result.user?.nickname||'Player';
     s.offline=!!result.offline||result.error==='offline';
     s.account=result.user?{name,provider:result.user.provider,minecraft:result.user.minecraft}:null;
@@ -196,6 +218,10 @@
     s.story=Math.max(0,Hub.stories.findIndex(t=>!s.read.includes(t.id)));
     s.remember=result.remember!==false;
     s.diagnostics=result.diagnostics===true;
+    s.reportOwner=result.user?.id;
+    s.extendedReports=!!s.reportOwner&&result.extendedReports===true;
+    $('extended-reports').hidden=!s.reportOwner;
+    $('extended-reports').setAttribute('aria-checked',String(s.extendedReports));
     Hub.open(s,'home');
     Advent.watch(s,schedule);
     if(result.error||result.warning)s.invalid=s.notice=messages[result.error||result.warning]||'';
@@ -238,6 +264,19 @@
     native.shopClose();schedule();
   }});
   native.onStore(shop);
+  $('extended-reports').onclick=async()=>{
+    const button=$('extended-reports'),owner=s.reportOwner,accept=!s.extendedReports;
+    if(!owner||button.disabled)return;
+    button.disabled=true;
+    try{
+      if(!await native.option('extended-reports',{owner,accept}))throw Error();
+      if(owner===s.reportOwner){
+        s.extendedReports=accept;
+        button.setAttribute('aria-checked',String(accept));
+      }
+    }catch{ $('log-status').textContent=Lang.t(messages.storage) }
+    finally{button.disabled=false}
+  };
   native.onDismiss(()=>{if($('shop').open)$('shop').requestClose()});
   async function execute(key){
     if(key==='min'||key==='close'){native.window(key);return}

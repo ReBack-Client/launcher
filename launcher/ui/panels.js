@@ -56,7 +56,7 @@ const t=(ru,en)=>Lang.current==='en'?en:ru;
         btn('news',icon('news')+t('Новости','News'),news?'selected':'')+btn('store',icon('bag')+t('Магазин','Shop'))+'</nav>'+closeWin()+'</header>';
     }
     function lobby(name,provider){
-      const gift=s.advent?btn('advent',icon('gift')+(s.advent.taken?'':t('Подарок дня','Daily gift')),s.advent.taken?'':'new',t('Адвент-календарь','Advent calendar'))+sep:'';
+      const gift=s.advent?btn('advent',icon('gift')+(s.advent.taken?'':s.advent.bonus?t('Ещё подарок','Bonus gift'):t('Подарок дня','Daily gift')),s.advent.taken?'':'new',t('Адвент-календарь','Advent calendar'))+sep:'';
       return '<canvas id="model" data-key="model" tabindex="0" aria-label="'+t('Повернуть персонажа','Rotate character')+'" width="776" height="936"></canvas>'+
         btn('edit',icon('shirt'),'glass',t('Мой скин','My skin'),'skin')+btn('play','','','','launch')+
         btn('version',icon('cube')+'Minecraft 1.8.9'+icon('down'),'','','version')+
@@ -81,7 +81,8 @@ const t=(ru,en)=>Lang.current==='en'?en:ru;
           title=t('Настройки','Settings');
           body='<div class="gear5">'+option('tray',t('Сворачивать в трей','Minimize to tray'),t('При закрытии окна','When closing the window'))+
             option('notifications',t('Уведомления Windows','Windows notifications'),t('О подарках и обновлениях','Gifts and updates'))+
-            (s.account?option('diagnostics',t('Отправлять диагностику','Send diagnostics'),t('После игры · FPS, пинг и версии','After play · FPS, ping and versions'))+btn('about','<span>'+t('О лаунчере','About')+'<small>v'+esc(s.launcherVersion)+'</small></span>'+icon('go'),'option'):'')+
+            (s.account?option('diagnostics',t('Производительность','Performance'),t('После игры · FPS, пинг и версии','After play · FPS, ping and versions'))+
+              btn('about','<span>'+t('О лаунчере','About')+'<small>v'+esc(s.launcherVersion)+'</small></span>'+icon('go'),'option'):'')+
             '</div><div class="spread">'+btn('support-log',icon('help')+t('Логи для поддержки','Support logs'))+btn('done',t('Готово','Done'))+'</div>';break;
         case 'details':
           place=s.detailsOrigin==='settings'?'right':'top';title=t('О лаунчере','About');

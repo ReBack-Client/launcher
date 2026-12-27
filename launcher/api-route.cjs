@@ -120,16 +120,32 @@ function send(socket,route,path,{signal,method='GET',headers={},body}){
 // Probe a cold path without credentials. A short lease avoids an extra
 // round trip for every heartbeat. Never replay a failed business request.
 const healthy=new Map();
-async function connect(route,signal,probe=false){
+// Sample only our authenticated, uncached health response. Never use a PC
+// clock offset across restarts, a sleep/wake clock jump or different routes.
+const samples=new Map();
+function serverTime(route){
+  const sample=samples.get(route);
+  if(!sample)return;
+  const elapsed=performance.now()-sample.tick;
+  if(elapsed>=60000||Math.abs(Date.now()-sample.wall-elapsed)>5000)return;
+  return Math.floor(sample.utc+elapsed);
+}
+const clockError=()=>Object.assign(Error('Missing server time'),{code:'REBACK_TIME'});
+async function connect(route,signal,probe=false,needsTime=false){
   const done=measure('connect'),trace={};
   let socket;
   try{
     socket=await dial(route,signal,trace);
-    if(probe&&!(healthy.get(route)>Date.now())){
+    if(probe&&(!(healthy.get(route)>Date.now())||(needsTime&&!serverTime(route)))){
       trace.phase='http';
       const check=AbortSignal.any([signal,AbortSignal.timeout(3200)]);
-      const res=await send(socket,route,'/health',{signal:check});
-      if(!res.ok||(await res.json())?.ok!==true)throw Error('Invalid health response');
+      const res=await send(socket,route,'/health',{signal:check,headers:{'cache-control':'no-cache'}});
+      if(!res.ok)throw Object.assign(Error('Health status'),{status:res.status});
+      if((await res.json())?.ok!==true)throw Object.assign(Error('Invalid health response'),{code:'REBACK_RESPONSE'});
+      const date=res.headers.get('date'),utc=Date.parse(date);
+      if(Number.isFinite(utc)&&new Date(utc).toUTCString()===date&&Number(res.headers.get('age'))===0){
+        samples.set(route,{utc,tick:performance.now(),wall:Date.now()});
+      }else if(needsTime)throw clockError();
       healthy.set(route,Date.now()+60000);
       signal.throwIfAborted();
       socket=await dial(route,signal,trace);
@@ -161,11 +177,17 @@ async function apiRequest(path,options={},edgeOnly=false){
   const first=preferredRoute();
   const order=[first,...['primary','reserve','regional'].filter(r=>r!==first)];
   const {socket,route}=fixed?{socket:await connect(fixedRoute,signal),route:fixedRoute}:
-    await selectRoute(order,signal,(r,s)=>connect(r,s,true));
+    await selectRoute(order,signal,(r,s)=>connect(r,s,true,!!options.proofAt));
   if(options.trace){options.trace.route=route;options.trace.phase='http'}
   if(['/v1/launch','/v1/login','/v1/register','/health'].includes(path))record('connect',{route,result:'ok',ms:Math.round(performance.now()-started)});
   try{
     signal?.throwIfAborted();
+    // Generate the nonce and signature only for the winning connection.
+    if(options.proofAt){
+      const stamp=serverTime(route);
+      if(!stamp)throw clockError();
+      options={...options,headers:{...options.headers,...options.proofAt(stamp)}};
+    }
     const res=await send(socket,route,path,options);
     if(!fixed){
       if(res.status>=500)rememberFailure(route);

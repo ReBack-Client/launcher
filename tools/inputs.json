@@ -30,6 +30,7 @@
   "launcher/preload.cjs",
   "launcher/shapes.json",
   "launcher/skin.cjs",
+  "launcher/support-events.cjs",
   "launcher/support-log.cjs",
   "launcher/ui/Inter.txt",
   "launcher/ui/advent.css",

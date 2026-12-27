@@ -16,6 +16,10 @@ html[lang=ru] :is(#warning-log,#boot-log) [lang=en],html[lang=en] :is(#warning-l
 }
 #support-log[open]{display:flex;flex-direction:column;gap:1em}
 #support-log::backdrop{background:#040919b0;backdrop-filter:blur(8px)}
+#support-log #extended-reports[hidden]{display:none}
+#support-log #extended-reports{position:static;height:auto;align-self:flex-start;border:0;background:transparent;color:#dae0f2;font:inherit;font-weight:700;min-height:1.75em;padding:0;cursor:pointer;text-align:left;white-space:normal}
+#extended-reports::before{content:'';flex:none;width:2.45em;height:1.38em;border-radius:1em;background:radial-gradient(circle at .7em 50%,white .46em,transparent .51em),#454961}
+#extended-reports[aria-checked=true]::before{background:radial-gradient(circle at 1.75em 50%,white .46em,transparent .51em),#f5103c}
 #support-log :is(header,footer,.log-icon,.log-head,button){display:flex;align-items:center;gap:.75em}
 #support-log button{position:relative;justify-content:center;min-height:3em;border-radius:.72em;padding:0 1.15em;background:#ffffff0f;color:white;font:700 1em RbInter,Arial,sans-serif}
 #support-log button:hover{background:#ffffff20}

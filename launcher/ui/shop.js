@@ -301,7 +301,7 @@ const restore=()=>fromHex(hex);
       if(closed)return;
       if(frames?.length===prefs.durations.length*10240){
         items.set(mine,imported);fit.setCustom({frames,durations:prefs.durations});
-        if(prefs.custom)s.saved=[...s.saved.filter(r=>group(items.get(r[0]))!=='back'),prefs.custom];
+        if(prefs.custom)s.saved=[...s.saved.filter(r=>items.get(r[0])?.slot!=='cape'),prefs.custom];
       }
     }
     async function importCape(){
@@ -330,7 +330,7 @@ const restore=()=>fromHex(hex);
       navigation();
       shopTab.classList.toggle('picked',page==='store');wardTab.classList.toggle('picked',page==='locker');
       const list=[...items.values(),...bundles].filter(i=>wearing?!i.items&&equipped(i):(page==='store'||available(i))&&
-        (category==='all'||!!search.value.trim()||i.slot===category)&&i.name.toLowerCase().includes(search.value.trim().toLowerCase())&&
+        (category==='all'||!!search.value.trim()||i.slot===category)&&[i.name,i.house,i.mythic?'Mythic Мифик':'',i.house==='Seraphim'?'Рай':i.house==='Abyss'?'Ад':''].join(' ').toLowerCase().includes(search.value.trim().toLowerCase())&&
         ({all:true,free:i.slot==='cape',paid:i.access==='paid',owned:available(i),fav:favorite(i),equipped:equipped(i)})[ownership.value]);
       sort.hidden=list.length<=1;
       list.sort((a,b)=>({popular:b.rank-a.rank,new:b.release-a.release,low:price(a)-price(b),high:price(b)-price(a)})[sort.value]);
@@ -351,6 +351,7 @@ const restore=()=>fromHex(hex);
         img.width=img.height=320;img.dataset.thumb=i.items?.[1]||i.id;
         b.append(img,make('strong','',i.name),make('span','cost',wearing?t(labels[i.slot]):equipped(i)?t('Надето|Equipped'):cost(i)));
         wrap.append(b);
+        if(i.mythic)wrap.append(make('span','discount','MYTHIC'));
         if(i.discount)wrap.append(make('span','discount','−'+i.discount+'%'));
         if(!i.items)wrap.append(tool(t('Избранное|Favorite'),async()=>{
           const ok=i.id===mine?await pref('favoriteCustom',!favorite(i)):
@@ -372,6 +373,7 @@ const restore=()=>fromHex(hex);
       row.append(input);return row;
     }
     function pane(title,subtitle,back=false){
+      s.grab=null;canvas.title='';
       refreshPane=null;balance.classList.remove('picked');
       dock.querySelector('.try')?.remove();
       const head=make('div','heading'),body=make('div','props'),footer=make('div','cta');
@@ -546,19 +548,21 @@ const restore=()=>fromHex(hex);
       body.append(promo,button(t('Рассчитать стоимость|Check price'),quote),summary,amount);
       footer.append(state,spend,pay);refreshPane=draw;changed();if(!gift||draft)quote();
     }
-    function choose(i,removed=false){
+    function choose(i,removed=false,draft=null){
       if(busy||closed)return;
       selected=i;s.compare=false;cmp.classList.remove('picked');
       for(const c of grid.children)c.classList.toggle('chosen',c.dataset.id===i.id);
       const ids=i.items||[i.id],slots=ids.map(k=>group(items.get(k)));
-      const base=()=>s.saved.filter(r=>!slots.includes(group(items.get(r[0]))));
-      const rows=ids.map(k=>structuredClone(s.saved.find(r=>r[0]===k)||s.defaultRow(items.get(k))));
+      const cape=ids.some(k=>items.get(k).slot==='cape');
+      const source=draft||s.saved;
+      const base=()=>source.filter(([id])=>!ids.includes(id)&&(!cape||items.get(id)?.slot!=='cape'));
+      const rows=ids.map(k=>structuredClone(source.find(r=>r[0]===k)||s.defaultRow(items.get(k))));
       const isOn=equipped(i);
       const explain={
         cape:i.id===mine?'Личный плащ хранится на этом устройстве.|Your custom cape stays on this device.':
           i.animation?'Анимированный плащ с физикой ткани|Animated cape with cloth physics':
           'Плащ с физикой ткани|Cape with cloth physics',
-        wings:'Раскрываются за спиной вместо плаща|Worn on your back in place of a cape',
+        wings:'Можно носить с плащом и рюкзаком|Wear with a cape and backpack',
         kill:'Вспышка при устранении соперника|A burst when you defeat an opponent',
         celebration:'Эффект после победы|Plays after a win',head:'Скрывается под шлемом|Hidden under a helmet',
         face:'Скрывается под шлемом|Hidden under a helmet',trail:'След за персонажем в движении|Follows you as you move',
@@ -568,11 +572,27 @@ const restore=()=>fromHex(hex);
         aura:'Анимация вокруг персонажа|Surrounds your character',
         particles:'Светящиеся частицы вокруг персонажа|Glowing particles around you',
         emote:'Приветственный взмах рукой|A friendly wave',
-        back:'На спине, вместо крыльев или плаща|Worn instead of wings or a cape',
+        back:'Можно носить с плащом и крыльями|Wear with a cape and wings',
         accessory:'Украшение для запястья|A wrist accessory',
         shield:'Декоративный щит без защиты|Decorative shield without protection'
       };
       const {body,footer,head}=pane(i.name,t(explain[i.slot]||labels[i.slot]));
+      if(i.mythic){
+        const kills=data.mythic?.[i.id]||0,level=i.mythic.filter(n=>kills>=n).length-1;
+        const show=idx=>{(globalThis.RebackStage??={})[i.id]=idx};
+        const active=available(i)?level:4;show(active);
+        const block=make('div','mythic-progress');
+        const info=make('strong','');
+        const update=idx=>{info.textContent='MYTHIC  ·  '+t('Примерка |Preview ')+(idx+1)+'/5  ·  '+kills+' / '+(i.mythic[level+1]??5000)+' '+t('убийств|kills')};
+        update(active);block.append(info);
+        const forms=make('div','mythic-stages');
+        for(const [idx,n] of i.mythic.entries()){
+          const b=button(String(n),()=>{show(idx);update(idx);for(const el of forms.children)el.classList.toggle('on',b===el)});
+          b.classList.toggle('on',idx===active);b.title=t('Примерить стадию |Try form ')+(idx+1);forms.append(b)
+        }
+        block.append(forms,make('span','',t('Примерь стадию. Для прокачки надень предмет и совершай убийства в сети.|Preview a form. Get kills online while wearing the item to advance.')));
+        body.replaceChildren(block)
+      }
       const status=()=>removed?t('Снято|Removed'):isOn?t('Надето|Equipped'):t('Примерка|Preview');
       const category=make('span','tag',status());
       category.classList.toggle('on',isOn);
@@ -595,7 +615,7 @@ const restore=()=>fromHex(hex);
         s.compare=false;cmp.classList.remove('picked');
         removed=false;category.textContent=status();
         s.preview=[...base(),...rows];ids.forEach(k=>fit.replay(k));
-        fit.turn(slots.includes('back')?1:slots.includes('shield')?3:0);
+        if(!draft)fit.turn(slots.includes('back')?1:slots.includes('shield')?3:0);
       };
       if(removed)s.preview=structuredClone(s.saved);else preview();
       const row=rows[0],actions=make('div','actions');
@@ -608,26 +628,50 @@ const restore=()=>fromHex(hex);
       const gift=tool(t('Подарить|Gift'),()=>checkout(i,true),'gift');
       actions.append(button(i.items?t('Состав набора|Bundle items'):t('Настроить|Customize'),configure,'edit','adjust'));if(i.access==='paid')actions.append(gift);
       const saveLabel=t('Сохранить изменения|Save changes');
-      let dirty=!!(upload&&i.id===mine);
+      let dirty=!!(upload&&i.id===mine)||!!draft&&JSON.stringify(draft)!==JSON.stringify(s.saved);
       const apply=button(isOn?(dirty?saveLabel:t('Снять|Remove')):wear,async()=>{
         if(isOn&&!dirty){
           if(aside.classList.contains('expanded'))return;
-          if(!await save(base(),undefined,undefined,false,slots.includes('back')?true:prefs.noCape))return;
+          if(!await save(base(),undefined,undefined,false,cape?true:prefs.noCape))return;
           if(page==='wearing'||ownership.value==='equipped')filter();
           else{browse();choose(i,true)}
           toast(t('Снято|Removed')+' · '+i.name);return;
         }
-        if(!await save([...base(),...rows],undefined,undefined,i.id===mine,slots.includes('back')?false:prefs.noCape))return;
+        if(!await save([...base(),...rows],undefined,undefined,i.id===mine,cape?false:prefs.noCape))return;
         browse();choose(i);toast(t('Образ сохранён|Look saved'));
       },isOn&&!dirty?'remove':'primary apply');
-      const changed=()=>{dirty=true;s.compare=false;cmp.classList.remove('picked');s.preview=[...base(),...rows];apply.disabled=false};
+      const changed=()=>{
+        dirty=true;s.compare=false;cmp.classList.remove('picked');s.preview=[...base(),...rows];apply.disabled=false;
+        if(isOn){apply.className='primary apply';apply.textContent=saveLabel}
+      };
+      let syncFit;
+      canvas.title=t('Тяни вещь мышью. ПКМ — глубина, колёсико — размер.|Drag an item. Right drag for depth, scroll to resize.');
+      s.grab=id=>{
+        const part=items.get(id);
+        if(!part||!Fitting.movable(part.slot)||busy||closed||!head.isConnected)return;
+        if(id!==i.id){
+          if(!equipped(part))return;
+          const edits=new Map(s.preview.map(r=>[r[0],r]));
+          const draft=s.saved.map(r=>edits.get(r[0])||r);
+          const expanded=aside.classList.contains('expanded');
+          choose(part,false,draft);
+          if(expanded)aside.querySelector('.edit')?.click();
+          return s.grab?.(id);
+        }
+        return {row,change:()=>{
+          changed();
+          const size=body.querySelector('[data-index="4"]');
+          if(size){size.value=row[4];size.oninput()}
+          syncFit?.();
+        }};
+      };
       if(i.items){
         body.append(make('h3','',t('Скидка|Discount')+' '+i.discount+'%'));
         for(const k of ids)body.append(button(items.get(k).name+'  ·  '+cost(items.get(k)),()=>choose(items.get(k)),'part'));
       }else{
         const params={speed:'Скорость|Speed',size:'Размер|Size',intensity:'Интенсивность|Intensity',radius:['pet','companion'].includes(i.slot)?'Расстояние|Distance':'Радиус|Radius',density:'Плотность|Density'};
         Object.entries(params).forEach(([key,title],n)=>{
-          if(key==='size'&&i.slot==='cape'||key==='radius'&&!['orbit','pet','companion','particles','aura','trail'].includes(i.slot)||key==='density'&&!(i.fx||['particles','trail','kill'].includes(i.slot)))return;
+          if(key==='size'&&i.slot==='cape'||key==='radius'&&!['orbit','pet','companion','particles','aura','trail'].includes(i.slot)||key==='density'&&!(i.fx||['particles','aura','trail','kill','celebration'].includes(i.slot)))return;
           const [min,max,step]=catalog.parameters[key],label=make('label','slider',t(title)),range=make('input'),v=make('span');
           Object.assign(range,{type:'range',min,max,step,value:row[3+n]});
           range.dataset.index=String(n+3);
@@ -643,16 +687,25 @@ const restore=()=>fromHex(hex);
 function editor(){
         const before=row.slice(),motion=make('div','motion-page'),paint=make('div','paint-page');
         const params=[...body.querySelectorAll('.slider,.toggle')];
-        const description=body.querySelector('.desc');
+        const description=body.querySelector('.desc,.mythic-progress');
         body.replaceChildren();
         const tabs=make('div','editor-tabs');
-        const colors=button(t('Цвета|Colors'),()=>show(false),'picked','adjust');
-        const effects=button(t('Параметры|Parameters'),()=>show(true),'','adjust');
-        function show(other){
-          colors.classList.toggle('picked',!other);effects.classList.toggle('picked',other);
-          paint.hidden=other;motion.hidden=!other;body.scrollTop=0;
+        const fitPage=make('div','motion-page fit-page');
+        const pages=[[paint,t('Цвета|Colors')],[motion,t('Параметры|Parameters')]];
+        if(Fitting.movable(i.slot))pages.unshift([fitPage,t('Посадка|Placement')]);
+        const show=chosen=>{
+          for(const [j,[page]] of pages.entries()){
+            const active=page===chosen;
+            page.hidden=!active;tabs.children[j].classList.toggle('picked',active);
+            tabs.children[j].setAttribute('aria-pressed',String(active));
+          }
+          body.scrollTop=0;
+        };
+        body.append(tabs);
+        for(const [page,label] of pages){
+          tabs.append(button(label,()=>show(page)));body.append(page);
         }
-        tabs.append(colors,effects);body.append(tabs,paint,motion);motion.hidden=true;
+        show(pages[0][0]);
         const compare=button(t('До изменений|Before'),()=>{
           comparing=!comparing;compare.classList.toggle('picked',comparing);
           s.compare=false;cmp.classList.remove('picked');
@@ -711,6 +764,32 @@ function editor(){
           motion.append(make('span','',t('Физика ткани|Cloth physics')),physics);
         }
         motion.append(...params);
+        if(Fitting.movable(i.slot)){
+          const axes=Fitting.placement(row);
+          const controls=['Влево / вправо|Left / right','Вниз / вверх|Down / up','Назад / вперёд|Back / forward'].map((title,axis)=>{
+            const label=make('label','slider',t(title)),range=make('input'),out=make('span');
+            Object.assign(range,{type:'range',min:-12,max:12,step:.5,value:axes[axis]});
+            range.dataset.axis=String(axis);range.setAttribute('aria-label',t(title));
+            const draw=()=>{
+              range.value=axes[axis];out.textContent=(axes[axis]>0?'+':'')+axes[axis];
+              range.style.setProperty('--level',((axes[axis]+12)/24*100)+'%');
+            };
+            range.oninput=()=>{axes[axis]=+range.value;Fitting.placeItem(row,axes);draw();touch()};
+            label.append(out,range);fitPage.append(label);draw();return draw;
+          });
+          const size=motion.querySelector('[data-index="4"]');
+          fitPage.append(size.closest('.slider'));
+          fitPage.addEventListener('input',touch);
+          fitPage.append(button(t('Сбросить посадку|Reset placement'),()=>{
+            axes.fill(0);Fitting.placeItem(row,axes);controls.forEach(draw=>draw());
+            size.value=1;size.oninput();touch();
+          },'reset-fit'));
+          syncFit=()=>{
+            axes.splice(0,3,...Fitting.placement(row));controls.forEach(draw=>draw());
+            show(fitPage);touch();
+          };
+          fitPage.resetAxes=()=>{axes.fill(0);controls.forEach(draw=>draw())};
+        }
         if(description)motion.append(description);
         motion.addEventListener('input',touch);
         const reset=button(t('Сбросить|Reset'),()=>{
@@ -718,7 +797,8 @@ function editor(){
           row.splice(0,row.length,...def);
           pad.set(row[current]);
           for(const [j,g] of [modes,physics].entries())if(g)g.children[def[j+8]].click();
-          for(const slider of motion.querySelectorAll('input[type=range]')){
+          fitPage.resetAxes?.();
+          for(const slider of body.querySelectorAll('input[data-index]')){
             slider.value=def[Number(slider.dataset.index)];slider.oninput();
           }
           motion.querySelector('input[type=checkbox]').checked=!!def[10];

@@ -42,6 +42,11 @@ function start() {
     report:event=>send(liveInstall?'release-progress':'progress',event?{...event,lang:account.language()}:null)
   }):null;
   const currentBuild=()=>updater?.client()||require('./bootstrap.cjs');
+  const events=require('./support-events.cjs').stream({owner:account.owner,extended:account.supportOwner,post:account.postSupport,
+    launcher:app.getVersion(),build:()=>currentBuild().version});
+  support.observe(events.log);
+  account.gameEvent=events.fromGame;
+  account.assetError=events.assetError;
   let pulse=Promise.resolve(),quitting=false,checkedStartup=false;
   const updateOnline=()=>{
     pulse=pulse.then(async()=>{
@@ -289,8 +294,14 @@ function start() {
   bind('authenticate',withOnline(account.authenticate),true);
   bind('remember',v=>!operation&&!game.running()&&account.remember(v));
   bind('diagnostics',value=>!game.running() && account.setStats(value));
+  bind('launcher-option',v=>{
+    if(v?.key!=='extended-reports')return account.setOption(v?.key,v?.value);
+    if(operation||game.running()||!account.setSupport(v.value?.owner,v.value?.accept))return false;
+    events.reset();
+    if(v.value.accept)events.log({name:'launcher.ready',result:'ok'});
+    return true;
+  });
   bind('logout',withOnline(()=>game.running()?{error:'busy'}:account.logout()),true);
-  bind('launcher-option',v=>account.setOption(v?.key,v?.value));
   bind('copy-build',()=>{require('electron').clipboard.writeText('ReBack '+app.getVersion()+' · Minecraft 1.8.9 · '+currentBuild().version+' · Windows x64');return true});
   bind('save',account.save);
   bind('game',async(command,name)=>{

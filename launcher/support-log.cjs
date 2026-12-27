@@ -14,6 +14,7 @@ const events=new Set([
 const outcomes=new Set(('start ok error failed closed timeout invalid cancelled offline busy unavailable credentials taken unauthorized '+
   'rate_limit missing mismatch assets space sound checked updateFailed running installed restarting changed rejected '+
   'updates mirror files verify restart install account config opening ready loading failed-ui unresponsive responsive fallback cached verified '+
+  'authDenied authService authRejected clock certDate authTLS authDNS authRefused authReset authResponse authNetwork authConnection '+
   'gameParent gameFrame gamePipe gameNetwork gameTicket gameResponse gameService storage corrupt limited').split(' '));
 const reasons=new Set(('EACCES EPERM ENOENT ENOSPC EBUSY EPIPE ECONNRESET ECONNREFUSED ECONNABORTED ENETUNREACH EHOSTUNREACH '+
   'EAI_AGAIN ENOTFOUND ETIMEDOUT EHOSTDOWN ENETDOWN EIO UNKNOWN ERR_TLS_CERT_ALTNAME_INVALID CERT_HAS_EXPIRED '+
@@ -78,6 +79,7 @@ function journal(directory,storage,now=Date.now){
     const row=sanitized(name,details,now());
     if(!row)return;
     rows.push(row);
+    try{observer?.(row)}catch{/* Optional support sharing is best effort. */}
     if(rows.length>limit)rows.shift();
     dirty=true;
     if(!timer)timer=setTimeout(flush,450).unref();
@@ -107,7 +109,8 @@ function journal(directory,storage,now=Date.now){
   }
   return {add,flush,report};
 }
-let current;
+let current,observer;
+function observe(callback){observer=callback}
 function start(directory,storage,version,build){
   current=journal(directory,storage);
   record('launcher.start',{version,build});
@@ -145,4 +148,4 @@ async function checkConnections(request=require('./api-route.cjs').apiRequest){
   const backup=regional.ok&&(!relay.ok||regional.ms<relay.ms)?regional:relay;
   return [direct,{...backup,route:'reserve'}];
 }
-module.exports={start,journal,record,measure,exportFile,checkConnections};
+module.exports={start,journal,record,measure,exportFile,checkConnections,observe};

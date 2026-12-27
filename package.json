@@ -2,7 +2,7 @@
   "name": "reback-launcher",
   "productName": "Reback Launcher",
   "private": true,
-  "version": "0.3.27",
+  "version": "0.3.39",
   "main": "launcher/main.cjs",
   "scripts": {
     "start": "electron .",

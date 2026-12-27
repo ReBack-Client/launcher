@@ -31,6 +31,8 @@ When you choose to play or verify files, the launcher can download the separate 
 
 With networking enabled, closing the window keeps the launcher in the system tray. It checks for updates and rewards, stores the last event number locally and can show Windows notifications. Select Exit in the tray to stop checking.
 
+When online and signed in, the launcher sends account-linked technical error codes, component versions and connection results to Reback for troubleshooting. Previously enabled extended reports may include public game server domains and activity. Use Support logs to turn off extended reporting. Disable online features in setup to stop all network reporting.
+
 Optional performance reports can be turned off in settings. You can preview and manually share a local support report. Payment details are handled on the payment provider's page. Contact Reback support via https://reback.pro/ about access, retention and deletion.
 
 External policies

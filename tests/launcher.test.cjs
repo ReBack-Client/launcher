@@ -8,6 +8,49 @@ const version=require('../package.json').version;
 const {publicKey,privateKey}=generateKeyPairSync('ed25519');
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const sample=Buffer.from('test fixture, no executable');
+test('sign-up uses verified server time with skewed clocks and does not retry rejected posts',async t=>{
+  const {EventEmitter}=require('node:events');
+  const {Readable}=require('node:stream');
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),'rb-clock-'));
+  t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+  const server=Date.now(),sent=[];
+  let wall=server+3600000;
+  t.mock.method(Date,'now',()=>wall);
+  t.mock.method(require('node:dns').promises,'lookup',async()=>({address:'127.0.0.1'}));
+  t.mock.method(require('node:tls'),'connect',opts=>{
+    assert.equal(opts.rejectUnauthorized,true);
+    const socket=Object.assign(new EventEmitter(),{authorized:true,destroy(){}});
+    queueMicrotask(()=>socket.emit('secureConnect'));
+    return socket;
+  });
+  t.mock.method(require('node:https'),'request',(opts,reply)=>{
+    const req=new EventEmitter();
+    req.end=body=>{
+      const check=opts.path==='/health';
+      if(check){
+        assert.equal(body,undefined);
+        assert.equal(opts.headers['x-reback-proof'],undefined);
+      }else{
+        assert.equal(opts.path,'/v1/register');
+        sent.push(opts.headers['x-reback-stamp']);
+      }
+      const stream=Readable.from([Buffer.from(check?'{"ok":true}':'{"error":"forbidden"}')]);
+      stream.statusCode=check?200:403;
+      stream.headers={date:new Date(server).toUTCString()};
+      reply(stream);
+    };
+    return req;
+  });
+  const account=require('../launcher/account.cjs').accounts(root,{isEncryptionAvailable:()=>false});
+  for(const skew of [3600000,-43200000]){
+    wall=server+skew;
+    const result=await account.authenticate('signup','ClockTest','fixture-only',false);
+    assert.equal(result.error,'authDenied');
+  }
+  assert.equal(sent.length,2);
+  assert.notEqual(sent[0],sent[1]);
+  for(const value of sent)assert.ok(Math.abs(Number(value.split('.')[0])-server)<5000);
+});
 function metadata() {
   const item={bytes:sample.length,sha256:sha(sample)};
   const payload=JSON.stringify({platform:'win32-x64',schema:1,channel:'stable',revision:1,

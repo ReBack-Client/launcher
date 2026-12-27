@@ -377,7 +377,22 @@
 #shop .motion-page .slider input{grid-column:2;grid-row:1}
 #shop .motion-page .toggle{padding:.6em 1em}
 #shop .motion-page .desc{font-size:.88em}
+#shop .editor-tabs button{min-width:0;padding:0 .4em}
+#shop .fit-page .reset-fit{justify-self:center;color:var(--quiet);padding:.6em 1em}
+#shop .fit-page .slider{grid-template-columns:9em minmax(4em,1fr) 3.2em;column-gap:.6em}
+#shop .fit-page input[data-axis]{background-image:linear-gradient(to right,transparent 49.6%,#ffffffa6 49.6% 50.4%,transparent 50.4%)}
 #shop .filters input,#shop .filters select,#shop .filters .find{background:#ffffff0d;border-radius:.8em}
 #shop .filters .find input{background:none}
 #shop .filters select{font-size:.88em}
 #shop .filters select::picker(select){background:#211d30}
+
+#shop .mythic-progress{display:grid;gap:7px;padding:12px;border-radius:12px;background:linear-gradient(115deg,#49243488,#362a5688);color:#ffd68b;font-size:12px}
+#shop .mythic-progress span{color:#d5cfe3;line-height:1.35}
+#shop .mythic-stages{display:flex;gap:4px}
+#shop .mythic-stages button{padding:5px 2px;flex:1;background:#15152399;color:#eee;border-radius:6px;min-width:0;font:inherit}
+#shop .mythic-stages button.on{background:#ffcf80;color:#302235}
+
+#shop .detail:not(.expanded) .props>.mythic-progress{display:grid;grid-template-columns:1fr;gap:.45em;padding:.5em .7em;font-size:.92em}
+#shop .detail:not(.expanded) .mythic-progress span{font-size:.92em}
+#shop .detail:not(.expanded) .mythic-stages button{padding:.32em 0;min-height:1.75em}
+@media(max-height:650px){#shop .detail:not(.expanded) .mythic-progress span{display:none}}

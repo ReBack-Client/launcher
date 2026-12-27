@@ -8,7 +8,7 @@ const {record,measure}=require('./support-log.cjs');
 
 // The ticket and shop share the anonymous parent/child pipes. No renderer
 // navigation, service credentials or arbitrary URLs cross this boundary.
-function bindShop(proc,handle,join){
+function bindShop(proc,handle,join,tech){
   const seen=new Set(),recent=[];
   let joining=false;
   async function connect(line){
@@ -37,6 +37,16 @@ function bindShop(proc,handle,join){
   }
   let buffer='',discard=false,busy=false;
   async function request(line){
+    if(line.startsWith('RBMYTH1 ')){
+      try{
+        const {items,count}=JSON.parse(line.slice(8));
+        if(!Array.isArray(items)||!Number.isInteger(count)||count<1||count>4)return;
+        const event={action:'mythic',items,count,request:require('node:crypto').randomUUID()};
+        await handle(event);
+      }catch{}
+      return;
+    }
+    if(line.startsWith('RBTECH1 ')){tech?.(line.slice(8));return}
     if(line.startsWith('RBJOIN1 '))return connect(line);
     if(busy||!line.startsWith('RBSHOP1 '))return;
     busy=true;
@@ -53,14 +63,14 @@ function bindShop(proc,handle,join){
     finally{
       busy=false;
       const frame=JSON.stringify(reply);
-      if(proc.stdin.writable)proc.stdin.write((Buffer.byteLength(frame)<32760?frame:'{"error":"invalid"}')+'\n');
+      if(proc.stdin.writable)proc.stdin.write((Buffer.byteLength(frame)<65528?frame:'{"error":"invalid"}')+'\n');
     }
   }
   proc.stdout.setEncoding('utf8');
   proc.stdout.on('data',chunk=>{
     const parts=chunk.split('\n');
     for(let i=0;i<parts.length;i++){
-      if(buffer.length+parts[i].length>4096)discard=true;
+      if(buffer.length+parts[i].length>65536)discard=true;
       if(!discard)buffer+=parts[i];
       if(i+1<parts.length){
         if(!discard)void request(buffer.trimEnd());
@@ -118,6 +128,8 @@ function gameController(root, account, notify, prepare=async()=>require('./boots
       const owner=account.statsOwner?.();
       const session=owner?require('./diagnostics.cjs').collector(build.version):null;
       const env={};
+      const supportId=account.owner?.();
+      if(supportId&&build.gameShop)env.REBACK_SUPPORT_EVENTS='1';
       if(reserve)env.REBACK_RESERVE=route==='regional'?'regional':'1';
       if(build.gameShop)env.REBACK_SHOP='1';
       if(build.wear)env.REBACK_WEAR=build.wear;
@@ -132,7 +144,7 @@ function gameController(root, account, notify, prepare=async()=>require('./boots
         const proc=spawn(result.file,[],{cwd:result.cwd,env,stdio:['pipe',session||build.gameShop?'pipe':'ignore','ignore'],shell:false});
         child=proc;
         if(session)proc.stdout.on('data',session.read);
-        if(build.gameShop)bindShop(proc,build.gameShop,join);
+        if(build.gameShop)bindShop(proc,build.gameShop,join,supportId?line=>account.gameEvent?.(supportId,line):null);
         proc.stdin.on('error',error=>record('game.pipe',{result:'error',error}));
         proc.once('spawn',()=>{
           const id=build.version;

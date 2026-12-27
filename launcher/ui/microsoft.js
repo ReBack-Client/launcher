@@ -4,6 +4,7 @@ const MicrosoftUI=(()=>{
   let state,done,step,waiting=false,generation=0,timer;
   const t=(ru,en)=>Lang.current==='en'?en:ru;
   function message(code){
+    if(Object.hasOwn(Lang.authErrors,code))return Lang.t(Lang.authErrors[code]);
     return ({
       mc_conflict:t('Профиль уже привязан. Проверь выбранные аккаунты.','This profile is already linked. Check both accounts.'),
       mc_profile_mismatch:t('Выбери тот аккаунт Microsoft, который привязан к этому профилю.','Choose the Microsoft account already linked to this profile.'),

@@ -13,7 +13,7 @@ function bridge(account,userData,openPayment=url=>require('electron').shell.open
   // Only an authenticated response may supply a balance. Local files contain the look only.
   function cacheLook(file,state){
     const {revision,active,favorites,owned,published,catalogRevision}=state;
-    write(file,{revision,active,favorites,owned,published,catalogRevision});
+    write(file,{revision,active,favorites,owned,published,catalogRevision,mythic:state.mythic});
   }
   const directory=()=>path.join(userData,'cosmetics',account.owner()||'guest');
   const current=()=>{
@@ -32,9 +32,9 @@ function bridge(account,userData,openPayment=url=>require('electron').shell.open
     try{return JSON.parse(fs.readFileSync(path.join(dir,'visibility.json'),'utf8'))}catch{return {}}
   }
   function exportLook(dir,data){
-    const prefs=local(dir),active=data.active.filter(r=>!prefs.custom||!['cape','wings','back'].includes(catalog.items.find(i=>i.id===r[0])?.slot));
+    const prefs=local(dir),active=data.active.filter(r=>!prefs.custom||catalog.items.find(i=>i.id===r[0])?.slot!=='cape');
     if(prefs.custom)active.push(prefs.custom);
-    write(path.join(dir,'active.json'),{...prefs,active});
+    write(path.join(dir,'active.json'),{...prefs,active,mythic:data.mythic});
   }
   async function sync(){
     const {dir,data,cache}=current();
@@ -54,6 +54,17 @@ function bridge(account,userData,openPayment=url=>require('electron').shell.open
   }
   async function handle(d){
     if(!d)return {error:'invalid'};
+    if(d.action==='mythic'){
+      const owner=account.owner();
+      if(!owner)return {error:'unauthorized'};
+      for(let j=0;j<3;j++){
+        if(account.owner()!==owner)return {error:'unauthorized'};
+        const res=await account.cosmetics(d).catch(()=>null);
+        if(res?.mythic||res?.error==='not_equipped')return res;
+        await new Promise(resolve=>setTimeout(resolve,900*(j+1)));
+      }
+      return {error:'offline'};
+    }
     if(d.action==='advent'||d.action==='advent-claim'){
       const owner=account.owner();
       if(!owner)return {error:'unauthorized'};
@@ -81,8 +92,12 @@ function bridge(account,userData,openPayment=url=>require('electron').shell.open
     if(d.action==='asset'){
       const name=d.name;
       if(typeof name!=='string'||!Object.hasOwn(catalog.files,name)||!name.endsWith('.png'))return;
-      const b=fs.readFileSync(path.join(__dirname,'../public/cosmetics/v2',name));
-      return createHash('sha256').update(b).digest('hex')===catalog.files[name].sha256?b:null;
+      try{
+        const b=fs.readFileSync(path.join(__dirname,'../public/cosmetics/v2',name));
+        if(createHash('sha256').update(b).digest('hex')===catalog.files[name].sha256)return b;
+        account.assetError?.(name,'corrupt');
+      }catch{account.assetError?.(name,'missing')}
+      return null;
     }
     const {dir,data,cache}=current();
     if(d.action==='custom')return fs.existsSync(path.join(dir,'custom.rgba'))?fs.readFileSync(path.join(dir,'custom.rgba')):null;
@@ -103,9 +118,14 @@ function bridge(account,userData,openPayment=url=>require('electron').shell.open
       const body=saveBody(active.filter(r=>r!==custom),revision,published,favorites);
       if(!body)return {error:'invalid'};
       const owner=account.owner();
-      const result=await account.cosmetics(body);
-      if(account.owner()!==owner)return {error:'unauthorized'};
-      if(result.error)return result;
+      let result;
+      for(const part of Array.isArray(body)?body:[body]){
+        result=await account.cosmetics(part);
+        if(account.owner()!==owner)return {error:'unauthorized'};
+        if(result.error)return result;
+        if(part.action==='save-part'&&result.received!==part.part)return {error:'invalid'};
+      }
+      if(!Array.isArray(result.active))return {error:'invalid'};
       if(d.frames){write(path.join(dir,'custom.rgba'),Buffer.from(d.frames));prefs.durations=d.durations}
       prefs.custom=custom||null;
       prefs.noCape=d.noCape===true;
@@ -138,15 +158,23 @@ function bridge(account,userData,openPayment=url=>require('electron').shell.open
 function saveBody(active,revision,published,favorites){
   const body={action:'save',active,revision,published,favorites};
   if(Buffer.byteLength(JSON.stringify(body))<=2000)return body;
-  if(!favorites.length||favorites.length>catalog.items.length||
+  if(active.length>catalog.items.length||favorites.length>catalog.items.length||
      !favorites.every(id=>typeof id==='string'&&/^(rb|legacy)\.[a-z0-9_-]+$/.test(id)))return;
   body.favorites=favorites.map(id=>id.replace(/^rb\./,'')).join(',');
   if(Buffer.byteLength(JSON.stringify(body))<=2000)return body;
   // Keep the order and the actual IDs when even the compact list overflows.
   const raw=Buffer.from(JSON.stringify([active,favorites]));
-  if(raw.length>16384)return;
+  if(raw.length>65536)return;
   const packed=require('node:zlib').deflateRawSync(raw).toString('base64url');
   const small={action:'save',revision,published,packed};
-  if(Buffer.byteLength(JSON.stringify(small))<=2000)return small;
+  if(raw.length<=16384&&Buffer.byteLength(JSON.stringify(small))<=2000)return small;
+  // Keep each request below the proxy limit. Only the final save commits.
+  const transfer=randomUUID(),parts=[];
+  const size=Math.min(1770,Math.ceil(packed.length/2));
+  for(let i=0;i<packed.length;i+=size)parts.push(packed.slice(i,i+size));
+  if(parts.length>32)return;
+  return parts.map((value,part)=>part===parts.length-1
+    ?{...small,packed:value,transfer,part}
+    :{action:'save-part',transfer,part,packed:value});
 }
 module.exports={bridge,saveBody};

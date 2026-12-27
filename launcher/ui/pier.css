@@ -176,3 +176,4 @@ body:has(#microsoft[open]) #gate .welcome{visibility:hidden}
 #shop .filters .find input{padding:0 .45em}
 #advent:not(:has(.days)) .pier-bar{display:none}
 @media(prefers-reduced-motion:reduce){#controls #pier [data-key=update][aria-busy=true]::before,#pier .wait{animation:none}}
+

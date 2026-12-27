@@ -5,7 +5,7 @@ const {createHash,createPrivateKey,createPublicKey,generateKeyPairSync,randomByt
 // The private part stays in the launcher main process and safeStorage only.
 function installation(read,write){
   let key;
-  return function proof(route,subject){
+  return function proof(route,subject,now=Date.now()){
     if(!['register','installations'].includes(route))return {};
     if(!key){
       const saved=read('installation');
@@ -18,7 +18,7 @@ function installation(read,write){
       }
     }
     const tag=createPublicKey(key).export({format:'jwk'}).x;
-    const stamp=Date.now()+'.'+randomBytes(16).toString('base64url');
+    const stamp=now+'.'+randomBytes(16).toString('base64url');
     const version=require('../package.json').version;
     const build=require('./bootstrap.cjs').version;
     const digest=createHash('sha256').update(subject).digest('base64url');

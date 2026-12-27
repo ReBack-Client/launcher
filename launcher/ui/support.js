@@ -36,7 +36,11 @@ const SupportLog=(()=>{
   async function open(){
     if(dialog.open||busy||$('shop')?.open)return;
     $('log-title').textContent=t('title');
-    $('log-hint').textContent=t('hint');
+    const en=document.documentElement.lang==='en';
+    $('extended-reports').textContent=en?'Also share game modes and public server domains':'Также передавать режимы игры и домены публичных серверов';
+    $('log-hint').textContent=$('extended-reports').hidden?t('hint'):en?
+      'Only you can send this TXT file. During beta, error codes and versions are sent automatically. The ReBack owner can see these reports with your nickname for up to 7 days.':
+      'TXT отправляешь только ты. В бете коды сбоев и версии отправляются автоматически. Владелец ReBack видит отчёты вместе с ником до 7 дней.';
     close.setAttribute('aria-label',t('close'));
     save.querySelector('span').textContent=t('save');
     copy.querySelector('span').textContent=t('copy');

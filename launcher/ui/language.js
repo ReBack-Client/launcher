@@ -168,6 +168,22 @@ PNG не больше 512 КБ|PNG files up to 512 KB
 Предпросмотр в лаунчере|Launcher preview
 `;
   const dict=new Map(lines.trim().split('\n').map(line=>line.split('|')));
+  const authErrors={};
+  for(const [code,ru,en] of [
+    ['authDenied','Сервер отклонил запрос (403). Открой «Логи для поддержки».','Request denied (403). Open Support logs.'],
+    ['authNetwork','Сеть недоступна. Проверь подключение к интернету.','Network unreachable. Check your internet connection.'],
+    ['authConnection','Не удалось подключиться к Reback. Проверь связь в «Логах для поддержки».','Could not connect to Reback. Run the connection test in Support logs.'],
+    ['authService','Сервис входа временно недоступен. Попробуй позже.','Sign-in is temporarily unavailable. Try again later.'],
+    ['authRejected','Сервер не принял запрос. Проверь данные и попробуй снова.','Request rejected. Check your details and try again.'],
+    ['clock','Не удалось получить время Reback. Повтори попытку.','Could not get Reback server time. Try again.'],
+    ['certDate','Проверь дату и время Windows. Сертификат вне срока действия.','Check the Windows date and time. The certificate is outside its validity period.'],
+    ['authTLS','Не удалось проверить защищённое соединение с Reback.','Could not verify the secure connection to Reback.'],
+    ['authDNS','Не удалось найти адрес Reback. Проверь DNS.','Could not find the Reback server address. Check DNS.'],
+    ['authRefused','Сервер отказал в подключении. Попробуй позже.','Connection refused. Try again later.'],
+    ['authReset','Соединение с Reback прервалось. Проверь сеть.','Connection to Reback was interrupted. Check your network.'],
+    ['timeout','Reback не ответил вовремя. Проверь сеть и попробуй снова.','Reback timed out. Check your connection and try again.'],
+    ['authResponse','Не удалось прочитать ответ Reback. Попробуй позже.','Could not read the Reback response. Try again later.']
+  ]){authErrors[code]=ru;dict.set(ru,en)}
   const select=id=>document.getElementById(id);
   const names={ru:'Язык',en:'Language'};
   function t(s){
@@ -204,5 +220,5 @@ PNG не больше 512 КБ|PNG files up to 512 KB
       }
     });
   }
-  return {get current(){return language},t,set,bind};
+  return {get current(){return language},t,set,bind,authErrors};
 })();

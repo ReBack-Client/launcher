@@ -10,6 +10,25 @@ const validToken = s => typeof s==='string' && /^[\w-]{43}$/.test(s);
 const validUser = u => u && /^[\da-f-]{36}$/.test(u.id) && validNick(u.nickname);
 const errors = new Set(['mc_expired','mc_conflict','mc_unavailable','balance','duplicate','unknown_order','overlap','invalid_recipient','invalid_promo','unavailable_item','stale','payments_disabled','unavailable','taken','credentials','invalid','unauthorized','rate_limit','busy','mc_denied','mc_profile','mc_unconfigured']);
 
+function authFailure(status,error){
+  if(status===403)return 'authDenied';
+  if(status===429)return 'rate_limit';
+  if(status===408||status===504)return 'timeout';
+  if(status>=500)return 'authService';
+  if(status>=400)return 'authRejected';
+  const reason=error?.cause?.code||error?.code;
+  if(reason==='REBACK_TIME')return 'clock';
+  if(['CERT_HAS_EXPIRED','CERT_NOT_YET_VALID'].includes(reason))return 'certDate';
+  if(/CERT|TLS|SSL|UNABLE_TO_VERIFY/.test(reason))return 'authTLS';
+  if(error?.name==='TimeoutError'||['ETIMEDOUT','UND_ERR_CONNECT_TIMEOUT','UND_ERR_HEADERS_TIMEOUT'].includes(reason))return 'timeout';
+  if(['ENOTFOUND','EAI_AGAIN'].includes(reason))return 'authDNS';
+  if(['ENETUNREACH','EHOSTUNREACH','ENETDOWN','EHOSTDOWN'].includes(reason))return 'authNetwork';
+  if(reason==='ECONNREFUSED')return 'authRefused';
+  if(['ECONNRESET','EPIPE','UND_ERR_SOCKET'].includes(reason))return 'authReset';
+  if(status||error instanceof SyntaxError||reason==='REBACK_RESPONSE')return 'authResponse';
+  return 'authConnection';
+}
+
 function accounts(directory, safeStorage, devPort, invoke, onlineAllowed=true) {
   const transport=devPort?(url,options)=>fetch('http://127.0.0.1:'+devPort+url,options):apiRequest;
   const file = name => path.join(directory,name+'.bin');
@@ -47,25 +66,30 @@ function accounts(directory, safeStorage, devPort, invoke, onlineAllowed=true) {
       }
       done(result,{...trace,error});
     }
+    const auth=['register','login','minecraft','minecraft/config'].includes(route);
+    const signed=route==='register'||route==='installations';
+    const proofAt=now=>proof(route,route==='register'?data.nickname+(link?'\n'+link:''):token,now);
+    const signal=AbortSignal.timeout(route==='minecraft'?22000:route==='config'?11000:12000);
     try {
       const response = await transport('/v1/'+route,{
         trace,
+        proofAt:signed&&!devPort?proofAt:undefined,
         method:['me','minecraft/config','config','online'].includes(route)?'GET':'POST',
-        redirect:'error',signal:AbortSignal.timeout(route==='minecraft'?22000:route==='config'?11000:12000),
+        redirect:'error',signal,
         headers:{'content-type':'application/json',...(token?{authorization:'Bearer '+token}:{}),
           ...(['config','minecraft/config','minecraft','launch/consume','launch'].includes(route)||link?{'x-reback-minecraft':'1'}:{}),
           ...pulseHeaders,
           ...(link?{'x-reback-link':link}:{}),
           ...(route==='launch/consume'?{'x-reback-badges':'1'}:{}),
-          ...proof(route,route==='register'?data.nickname+(link?'\n'+link:''):token)},
+          ...(signed&&devPort?proofAt(Date.now()):{})},
         body:data && JSON.stringify(data)
       });
       trace.http=response.status;
       trace.phase='body';
       const result = await response.json();
       delete trace.phase;
-      if (!response.ok){
-        const code=errors.has(result.error)?result.error:'offline';
+      if (!response.ok||!result||typeof result!=='object'||Array.isArray(result)){
+        const code=errors.has(result?.error)?result.error:auth?authFailure(response.status):'offline';
         finish(code);
         return {error:code};
       }
@@ -73,7 +97,9 @@ function accounts(directory, safeStorage, devPort, invoke, onlineAllowed=true) {
       return result;
     } catch(error) {
       if(!devPort&&trace.route&&trace.phase==='body')rememberFailure(trace.route);
-      finish('offline',error);return {error:'offline'};
+      const cause=signal.aborted?signal.reason:error;
+      const code=auth?authFailure(trace.http||error?.status,cause):'offline';
+      finish(code,cause);return {error:code};
     }
   }
 
@@ -87,6 +113,23 @@ function accounts(directory, safeStorage, devPort, invoke, onlineAllowed=true) {
     await request('diagnostics',data,token);
   }
   const statsOwner=()=>shareStats()?user.id:null;
+  // Only previously approved extended reports may include server names.
+  const terms='beta-tech-v1';
+  let supportId=null,supportEnabled=false;
+  const supportOwner=()=>{
+    const id=user?.id||null;
+    if(supportId!==id){
+      supportId=id;
+      supportEnabled=!!id&&read(terms+'-'+id)?.owner===id;
+    }
+    return supportEnabled?id:null;
+  };
+  function setSupport(id,enabled){
+    if(!user||user.id!==id||typeof enabled!=='boolean'||
+      !write(terms+'-'+id,enabled?{owner:id,accepted:Date.now()}:null))return false;
+    supportId=user.id;supportEnabled=enabled;
+    return true;
+  }
   const roster=()=>{const saved=read('accounts');return Array.isArray(saved)?saved.filter(row=>validUser(row)&&validToken(row.token)):[]};
   function keepAccount(yes){
     const rows=roster().filter(r=>r.id!==user.id);
@@ -96,7 +139,7 @@ function accounts(directory, safeStorage, devPort, invoke, onlineAllowed=true) {
     }
     return write('accounts',rows.length?rows:null);
   }
-  const view = () => ({user,licensed:ms.selected(),connected:ms.connected(),
+  const view = () => ({user,licensed:ms.selected(),connected:ms.connected(),extendedReports:!!supportOwner(),
     saved:roster().filter(r=>r.id!==user?.id).map(({id,nickname})=>({id,nickname})),diagnostics:shareStats(),remember:user?remembered:true,preferences:user?read(profile()):null});
   const {microsoft,same}=require('./minecraft.cjs');
   const ms=microsoft({read,write,request,accept,view,invoke,current:()=>({user,token,remembered}),replace:u=>{
@@ -180,7 +223,7 @@ function accounts(directory, safeStorage, devPort, invoke, onlineAllowed=true) {
   }
   function accept(result,keep){
     if (result.error) return result;
-    if (!validToken(result.token)||!validUser(result.user)) return {error:'offline'};
+    if (!validToken(result.token)||!validUser(result.user)) return {error:'authResponse'};
     token=result.token; user=result.user;
     ms.restore();
     void request('installations',null,token);
@@ -245,7 +288,7 @@ function accounts(directory, safeStorage, devPort, invoke, onlineAllowed=true) {
       for(const row of result.rewards.slice(0,10)){
         if(!Number.isSafeInteger(row?.seq)||row.seq<=seq||!['item','coins','set'].includes(row.kind)||
             typeof row.label!=='string'||!row.label.length||row.label.length>120)continue;
-        rewards.push({kind:row.kind,label:row.label});
+        rewards.push({kind:row.kind,label:row.label,...(row.advent===true?{advent:true}:{})});
         seq=row.seq;
       }
       if(rewards.length){
@@ -264,7 +307,9 @@ function accounts(directory, safeStorage, devPort, invoke, onlineAllowed=true) {
     if(prefs&&!read('original-'+profile()))write('original-'+profile(),prefs);
     return prefs?.players?.[0]?.cape;
   }
-  return {cancelMicrosoft:ms.cancel,
+  return {cancelMicrosoft:ms.cancel,supportOwner,setSupport,
+    postSupport:data=>user&&validToken(token)&&(data.mode==='faults'||supportOwner()===user.id)
+      ?request('support-events',data,token):null,
     hasPresence:()=>!!user||!!ms.waitingToken(),renewBadge,cosmetics,migrateCape,owner:()=>user?.id,startup,authenticate,remember,logout,refresh,save,launch,minecraft,locale,presence,statsOwner,setStats,reportStats,nickname:()=>user?.nickname,
     skinProfile(slot){
       const current=slot===undefined||slot==='reback'||slot==='microsoft';

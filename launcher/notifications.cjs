@@ -63,7 +63,7 @@ function notifications({app,shell,Tray,Menu,Notification},win,account,send,isPla
       const notice=new Notification({...message,icon});
       pending.add(notice);
       const release=()=>pending.delete(notice);
-      notice.once('click',open);
+      notice.once('click',()=>{open();if(message.advent&&!isPlaying())fallback()});
       notice.once('close',release);
       notice.once('failed',()=>{release();fallback()});
       notice.show();
@@ -77,10 +77,15 @@ function notifications({app,shell,Tray,Menu,Notification},win,account,send,isPla
       item:t('Новая косметика','New cosmetic'),
       set:t('Новый набор','New bundle')
     };
-    const first=events[0];
-    const title=events.length===1?labels[first.kind]:t('Новые награды','New rewards')+' · '+events.length;
-    const body=events.map(event=>event.label+(event.kind==='coins'?' RC':'')).join(' · ');
-    const message={title,body};
+    const gift=events.find(event=>event.advent);
+    const first=gift||events[0];
+    const title=gift?t('Подарок в адвенте','Advent gift'):events.length===1?labels[first.kind]:t('Новые награды','New rewards')+' · '+events.length;
+    const line=event=>event.label+(event.kind==='coins'?' RC':'');
+    const lines=events.filter(event=>!event.advent).map(line);
+    let body=gift?t(gift.label,'We’re giving you one more cosmetic of your choice. Pick any accessory you like for free!'):lines.join(' · ');
+    if(gift&&lines.length)body+='\n'+t('Другие награды','Other rewards')+' · '+lines.length;
+    if(!gift&&body.length>120)body=t('Награды получены','Rewards received')+' · '+events.length;
+    const message={title,body,...(gift?{advent:true}:{})};
     show(message,()=>{
       if(owner===account.owner())send('reward',{...message,kind:first.kind});
     });
